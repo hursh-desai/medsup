@@ -1,4 +1,7 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
+import { useMotionPermission } from "./hooks/useMotionPermission";
+import { useGameTimer } from "./hooks/useGameTimer";
+import { useHeadsUpController } from "./hooks/useHeadsUpController";
 
 export type GameCard = {
   id: number;
@@ -11,110 +14,109 @@ type HeadsUpGameProps = {
   onExit?: () => void;
 };
 
-const DEBOUNCE_MS = 1500; // Prevents double triggering during single tilt
-const NEUTRAL_THRESHOLD = 10; // Degrees considered "centered" around baseline
-const NEUTRAL_HOLD_MS = 250; // Time to remain centered before advancing
-const FOREHEAD_THRESHOLD = 15; // Degrees for forehead detection (close to vertical)
-const FOREHEAD_STABILITY_MS = 2000; // Time to hold forehead position before countdown
-const COUNTDOWN_SECONDS = 3; // 3-second countdown before game starts
-const GAME_DURATION_MS = 60000; // 60-second game timer
-
-// Improved tilt detection constants
-const DEADZONE = 5;        // degrees ignored around 0
-const TILT_ON = 12;        // declare forward/back beyond this
-const TILT_OFF = 8;        // hysteresis to release
-const SMOOTHING_ALPHA = 0.12; // low-pass filter smoothing factor
-
-// Screen orientation angle helper (0, 90, 180, 270)
+// Local orientation helpers (previously from utils/orientation)
 function getOrientationAngle(): number {
   const scr: any = (window as any)?.screen?.orientation || (window as any)?.screen;
   const angle = scr?.angle ?? (typeof (window as any).orientation === "number" ? (window as any).orientation : 0);
-  // Normalize negative values into [0, 360)
   return ((angle % 360) + 360) % 360;
 }
-
-// Compute baseline pitch for Heads Up pose (phone sideways on forehead)
-// In landscape orientation: baseline is ~90° (gamma ≈ ±90°)
-// In portrait orientation: baseline is ~0° (beta ≈ 90°)
-function getBaselinePitch(angle: number): number {
-  // Landscape orientations (90° or 270°): phone sideways on forehead
-  if (angle === 90 || angle === 270) {
-    return 90; // gamma ≈ ±90° when sideways on forehead
-  }
-  // Portrait orientations (0° or 180°): phone upright in front of face
-  return 0; // beta ≈ 90° when upright
+function toRad(deg: number): number { return (deg * Math.PI) / 180; }
+function toDeg(rad: number): number { return (rad * 180) / Math.PI; }
+function angleDiffDeg(aDeg: number, bDeg: number): number {
+  const a = toRad(aDeg);
+  const b = toRad(bDeg);
+  const d = Math.atan2(Math.sin(a - b), Math.cos(a - b));
+  return toDeg(d);
 }
 
-/**
- * Normalize deviceorientation into a "forward/back" tilt that means the same thing to players:
- *  - Positive  => phone tilts FORWARD (top edge toward face)
- *  - Negative  => phone tilts BACKWARD (top edge away from face)
- *
- * Mapping depends on screen rotation:
- *   portrait-primary (0°):        use  beta
- *   landscape-primary (90°):      use -gamma
- *   portrait-secondary (180°):    use -beta
- *   landscape-secondary (270°):   use  gamma
- */
-function computePitch(beta: number, gamma: number, angle: number): number {
-  switch (angle) {
-    case 0:   return beta;        // portrait-primary: beta = forward/back
-    case 90:  return -gamma;      // landscape-primary: gamma maps to forward/back
-    case 180: return -beta;       // portrait-secondary
-    case 270: return gamma;       // landscape-secondary
-    default:  return beta;        // fallback
-  }
-}
+// Local sensor constants (previously from constants/sensors)
+const DEBOUNCE_MS = 700;
+const NEUTRAL_HOLD_MS = 140;
+const FOREHEAD_BETA_ABS = 20;
+const FOREHEAD_GAMMA_MIN = 70;
+const FOREHEAD_GAMMA_MAX = 110;
+const FOREHEAD_STABILITY_MS = 1000;
+const COUNTDOWN_SECONDS = 3;
+const GAME_DURATION_MS = 60000;
+// Simple absolute-γ thresholds with hysteresis
+const GAMMA_ACTION_ENTER_ABS = 78; // trigger when |gamma| drops below this (toward 0°)
+const GAMMA_NEUTRAL_EXIT_ABS = 84; // re-arm when |gamma| rises back near ±90°
+const BASELINE_GAMMA_DEG = 90;
 
-// Low-pass filter for smoothing tilt values
-function lowpass(prev: number, next: number, alpha: number = SMOOTHING_ALPHA): number {
-  return prev + alpha * (next - prev);
-}
+// (legacy) adaptive low-pass removed; gamma zones reduce need for heavy smoothing
 
-// Determine tilt direction with hysteresis
-function getTiltDirection(tilt: number, prevDirection: string): string {
-  const mag = Math.abs(tilt);
-  const on = mag >= TILT_ON;
-  const off = mag <= TILT_OFF;
-  if (on) return tilt < 0 ? "forward" : "backward"; // negative = toward face
-  if (off) return "neutral";
-  return prevDirection; // keep previous state (hysteresis)
-}
+// Velocity-assisted hysteresis implemented inline in handler
 
 export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [status, setStatus] = useState<"playing" | "correct" | "pass">("playing");
-  const [permissionStatus, setPermissionStatus] = useState<"unknown" | "granted" | "denied">("unknown");
+  const { enableMotion, isGranted, isDenied } = useMotionPermission();
   const [isSupported, setIsSupported] = useState<boolean>(true);
-  const [introStep, setIntroStep] = useState<"click" | "forehead" | "countdown" | "playing" | "done">("click");
-  const [countdownValue, setCountdownValue] = useState<number | null>(null);
-  const [gameStartTime, setGameStartTime] = useState<number | null>(null);
-  const [foreheadStableStart, setForeheadStableStart] = useState<number | null>(null);
-  const [correctCount, setCorrectCount] = useState<number>(0);
-  const [passCount, setPassCount] = useState<number>(0);
-  const [totalCardsPlayed, setTotalCardsPlayed] = useState<number>(0);
 
+  const {
+    currentIndex,
+    status,
+    correctCount,
+    passCount,
+    totalCardsPlayed,
+    introStep,
+    setIntroStep,
+    advanceToNextCard,
+    resetGame,
+    recordCorrect,
+    recordPass,
+    lastTriggerRef,
+    pendingAdvanceRef,
+    neutralStartRef,
+    dirRef,
+    statusRef,
+  } = useHeadsUpController({
+    cards,
+    onGameFinished: () => setIntroStep("done"),
+  });
 
-  const [baselinePitch, setBaselinePitch] = useState<number>(() => getBaselinePitch(getOrientationAngle()));
-  const [nowTick, setNowTick] = useState<number>(Date.now());
-  const [filteredTilt, setFilteredTilt] = useState<number>(0);
-  const [currentTiltDirection, setCurrentTiltDirection] = useState<string>("neutral");
+  // Stable callback functions to prevent useEffect re-runs
+  const handleCountdownFinished = useCallback(() => {
+    setIntroStep("playing");
+  }, [setIntroStep]);
 
-  const lastTriggerRef = useRef<number>(0);
-  const pendingAdvanceRef = useRef<boolean>(false);
-  const neutralStartRef = useRef<number | null>(null);
+  const handleGameFinished = useCallback(() => {
+    setIntroStep("done");
+  }, [setIntroStep]);
 
-  const nextCard = useCallback(() => {
-    if (cards.length === 0) return;
-    const nextIndex = (currentIndex + 1) % cards.length;
-    setCurrentIndex(nextIndex);
-    setStatus("playing");
+  const {
+    countdownValue,
+    getTimeRemainingLabel,
+    startCountdown,
+    startGame,
+  } = useGameTimer({
+    introStep,
+    onCountdownFinished: handleCountdownFinished,
+    onGameFinished: handleGameFinished,
+    countdownSeconds: COUNTDOWN_SECONDS,
+    gameDurationMs: GAME_DURATION_MS,
+  });
 
-    // Check if we've completed the deck
-    if (nextIndex === 0) {
-      setIntroStep("done");
+  // Start the game timer when gameplay begins
+  useEffect(() => {
+    if (introStep === "playing") {
+      startGame();
     }
-  }, [cards.length, currentIndex]);
+  }, [introStep, startGame]);
+
+  // Removed beta baseline; gamma-only gesture detection
+  const foreheadSinceRef = useRef<number | null>(null);
+  const filtTiltRef = useRef<number>(0);
+  const prevTiltRef = useRef(0);
+  const prevTimeRef = useRef<number | null>(null);
+
+  // Live diagnostics refs (updated on each sensor event)
+  const latestAngleRef = useRef<number>(0);
+  const latestBetaRef = useRef<number>(0);
+  const latestGammaRef = useRef<number>(0);
+  const latestRawTiltRef = useRef<number>(0);
+  const latestVelocityRef = useRef<number>(0);
+
+  // Diagnostics overlay removed for production
+
 
   // Check if device orientation is supported
   useEffect(() => {
@@ -123,134 +125,76 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
     }
   }, []);
 
-  // Countdown timer effect
+  // Disable page scrolling while on the game screen
   useEffect(() => {
-    if (countdownValue !== null && countdownValue > 0) {
-      const timer = setTimeout(() => {
-        setCountdownValue(countdownValue - 1);
-      }, 1000);
-      return () => clearTimeout(timer);
-    } else if (countdownValue === 0) {
-      // Countdown finished, start the game
-      setIntroStep("playing");
-      setGameStartTime(Date.now());
-      setCountdownValue(null);
-    }
-  }, [countdownValue]);
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, []);
 
-  // Game timer effect
-  useEffect(() => {
-    if (gameStartTime !== null) {
-      const timer = setTimeout(() => {
-        // Game over - time's up
-        setIntroStep("done");
-      }, GAME_DURATION_MS);
-      return () => clearTimeout(timer);
-    }
-  }, [gameStartTime]);
 
-  // Tick to refresh remaining time display
-  useEffect(() => {
-    if (introStep === "playing" && gameStartTime !== null) {
-      const id = setInterval(() => setNowTick(Date.now()), 250);
-      return () => clearInterval(id);
-    }
-  }, [introStep, gameStartTime]);
-
-  const getTimeRemainingLabel = (): string | null => {
-    if (introStep !== "playing" || gameStartTime === null) return null;
-    const remainingMs = Math.max(0, GAME_DURATION_MS - (nowTick - gameStartTime));
-    const totalSeconds = Math.ceil(remainingMs / 1000);
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
-    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
-  };
-
-  // Request permission - must be called from a user gesture on iOS
-  const enableMotion = async (): Promise<boolean> => {
-    try {
-      // iOS specific permission flow
-      if (typeof (DeviceMotionEvent as any)?.requestPermission === "function") {
-        const response = await (DeviceMotionEvent as any).requestPermission();
-        if (response === "granted") {
-          setPermissionStatus("granted");
-          return true;
-        } else {
-          setPermissionStatus("denied");
-          return false;
-        }
-      }
-
-      // iOS 13+ sometimes requires DeviceOrientationEvent permission instead
-      if (typeof (DeviceOrientationEvent as any)?.requestPermission === "function") {
-        const response = await (DeviceOrientationEvent as any).requestPermission();
-        if (response === "granted") {
-          setPermissionStatus("granted");
-          return true;
-        } else {
-          setPermissionStatus("denied");
-          return false;
-        }
-      }
-
-      // Other browsers (Android/Chrome) do not need explicit permission
-      setPermissionStatus("granted");
-      return true;
-    } catch (err) {
-      setPermissionStatus("denied");
-      return false;
-    }
-  };
 
   // No separate start screen; first card handles intro via click
 
   // Main accelerometer event handler
   useEffect(() => {
-    if (!isSupported || permissionStatus !== "granted") return;
+    if (!isSupported || !isGranted) return;
 
     const handleMotion = (event: DeviceOrientationEvent) => {
       const now = Date.now();
 
-      // Use pitch relative to a fixed baseline (0°)
         const angle = getOrientationAngle();
         const beta = event.beta ?? 0;
         const gamma = event.gamma ?? 0;
-        const pitch = computePitch(beta, gamma, angle);
-        const relativePitch = pitch - baselinePitch; // Normalize to baseline (0°)
 
-        // Forehead detection during calibration phase
+        // Update live diagnostics (raw values)
+        latestAngleRef.current = angle;
+        latestBetaRef.current = beta;
+        latestGammaRef.current = gamma;
+
+        // Forehead detection during calibration phase: |beta| small and |gamma| ~ 90
         if (introStep === "forehead") {
-          // Check if phone is in forehead position (close to vertical, tilted slightly backward)
-          const isForeheadPosition = Math.abs(relativePitch) > FOREHEAD_THRESHOLD;
+          const onForeheadPose =
+            Math.abs(beta) <= FOREHEAD_BETA_ABS &&
+            Math.abs(gamma) >= FOREHEAD_GAMMA_MIN &&
+            Math.abs(gamma) <= FOREHEAD_GAMMA_MAX;
 
-          if (isForeheadPosition) {
-            if (foreheadStableStart === null) {
-              setForeheadStableStart(now);
-            } else if (now - foreheadStableStart >= FOREHEAD_STABILITY_MS) {
-              // Stable forehead position detected, start countdown
+          if (onForeheadPose) {
+            if (foreheadSinceRef.current == null) foreheadSinceRef.current = now;
+            if (now - (foreheadSinceRef.current ?? 0) >= FOREHEAD_STABILITY_MS) {
+              // Baseline no longer needed for gamma-only; proceed to countdown
               setIntroStep("countdown");
-              setCountdownValue(COUNTDOWN_SECONDS);
-              setForeheadStableStart(null);
+              startCountdown();
+              foreheadSinceRef.current = null;
             }
           } else {
-            // Moved away from forehead position, reset stability timer
-            setForeheadStableStart(null);
+            foreheadSinceRef.current = null;
           }
           return; // Don't process tilt gestures during calibration
         }
 
-        // If we are waiting to advance, require a return to neutral
-        if (pendingAdvanceRef.current && (status === "pass" || status === "correct")) {
-          if (Math.abs(relativePitch) <= NEUTRAL_THRESHOLD) {
+        // Decide axis for nod tilt: gamma-only with baseline of ±90 depending on side
+        const sideways = Math.abs(gamma) >= 60 && Math.abs(gamma) <= 120;
+        const s = (Math.sign(gamma) || 1);
+        const rawTilt = angleDiffDeg(gamma, s * BASELINE_GAMMA_DEG);
+        // Normalize so "chin down" is positive regardless of left/right placement
+        let tilt = -rawTilt * s;
+        latestRawTiltRef.current = tilt;
+
+        // If we already triggered, wait until we’re back on the forehead (±90°) to advance
+        if (pendingAdvanceRef.current && (statusRef.current === "pass" || statusRef.current === "correct")) {
+          const inNeutralZone = Math.abs(gamma) >= GAMMA_NEUTRAL_EXIT_ABS; // near ±90°
+          if (inNeutralZone) {
             if (neutralStartRef.current === null) neutralStartRef.current = now;
             if (now - (neutralStartRef.current ?? 0) >= NEUTRAL_HOLD_MS) {
               pendingAdvanceRef.current = false;
               neutralStartRef.current = null;
               lastTriggerRef.current = now;
-              nextCard();
+              advanceToNextCard();
             }
           } else {
-            // Left neutral zone; reset hold timer
             neutralStartRef.current = null;
           }
           return;
@@ -259,75 +203,63 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
         // Only process gestures during actual gameplay
         if (introStep !== "playing") return;
 
+        // Sideways guard: ignore gestures unless the phone is roughly sideways across the forehead
+        if (!sideways) return;
+
         // Debounce gesture triggers
         if (now - lastTriggerRef.current < DEBOUNCE_MS) return;
 
-        // Improved tilt detection with deadzone, smoothing, and hysteresis
-        let rawTilt = relativePitch;
+        // ----- SIMPLE ACTION ZONE -----
+        // Your rule: if |gamma| < threshold => action; sign(gamma) picks which one.
+        const absG = Math.abs(gamma);
+        const inAction = absG < GAMMA_ACTION_ENTER_ABS;
 
-        // Apply deadzone around 0
-        if (Math.abs(rawTilt) < DEADZONE) {
-          rawTilt = 0;
-        }
+        if (introStep !== "playing") return;
+        if (!sideways) return; // still keep the sideways-on-forehead requirement
+        if (now - lastTriggerRef.current < DEBOUNCE_MS) return;
 
-        // Apply smoothing filter
-        const smoothedTilt = lowpass(filteredTilt, rawTilt);
-        setFilteredTilt(smoothedTilt);
+        if (inAction) {
+          // Choose action by sign of gamma. Swap mapping if you want the opposite.
+          const isPositive = gamma >= 0;
+          const action = isPositive ? "correct" : "pass";
 
-        // Determine direction with hysteresis
-        const newDirection = getTiltDirection(smoothedTilt, currentTiltDirection);
-
-        // "hold" means keep previous state (hysteresis zone)
-        const effectiveDirection = newDirection === "hold" ? currentTiltDirection : newDirection;
-
-        // Only trigger when direction changes and we're not in neutral
-        if (effectiveDirection !== currentTiltDirection && effectiveDirection !== "neutral") {
-          setCurrentTiltDirection(effectiveDirection);
-
-          // Trigger actions based on direction
-          if (effectiveDirection === "backward" && status === "playing") {
-            // Backward = away from face = toward forehead = CORRECT
-            setStatus("correct");
-            setCorrectCount(prev => prev + 1);
-            setTotalCardsPlayed(prev => prev + 1);
-            (navigator as any).vibrate?.(60);
+          if (statusRef.current === "playing") {
+            if (action === "correct") {
+              recordCorrect();
+              dirRef.current = "forward";
+              (navigator as any).vibrate?.(50);
+            } else {
+              recordPass();
+              dirRef.current = "backward";
+              (navigator as any).vibrate?.(30);
+            }
+            pendingAdvanceRef.current = true; // now wait for return-to-forehead to advance card
             lastTriggerRef.current = now;
-            pendingAdvanceRef.current = true;
             neutralStartRef.current = null;
-          } else if (effectiveDirection === "forward" && status === "playing") {
-            // Forward = toward face = toward chin = PASS
-            setStatus("pass");
-            setPassCount(prev => prev + 1);
-            setTotalCardsPlayed(prev => prev + 1);
-            (navigator as any).vibrate?.(30);
-            lastTriggerRef.current = now;
-            pendingAdvanceRef.current = true;
-            neutralStartRef.current = null;
+            return;
           }
-        } else if (effectiveDirection !== currentTiltDirection) {
-          // Update direction state even when going to neutral
-          setCurrentTiltDirection(effectiveDirection);
+        } else {
+          // Not in action band → neutral
+          dirRef.current = "neutral";
         }
+
+        // Keep diagnostics updated for velocity but not used for zone logic
+        const nowMs = now;
+        const prevTilt = prevTiltRef.current;
+        const prevTime = prevTimeRef.current ?? nowMs;
+        const dt = Math.max(1, nowMs - prevTime) / 1000;
+        const dTiltDt = (tilt - prevTilt) / dt;
+        latestVelocityRef.current = dTiltDt;
+        prevTiltRef.current = tilt;
+        prevTimeRef.current = nowMs;
     };
 
     window.addEventListener("deviceorientation", handleMotion);
 
-    // Handle orientation changes to keep mapping correct
-    const handleOrientationChange = () => {
-      // Orientation change events ensure getOrientationAngle() returns correct values
-      // Update baseline pitch for the new orientation
-      setBaselinePitch(getBaselinePitch(getOrientationAngle()));
-    };
-    window.addEventListener("orientationchange", handleOrientationChange, { passive: true });
-    const screenOrientation = (window as any)?.screen?.orientation;
-    screenOrientation?.addEventListener?.("change", handleOrientationChange);
-
     return () => {
       window.removeEventListener("deviceorientation", handleMotion);
-      window.removeEventListener("orientationchange", handleOrientationChange);
-      screenOrientation?.removeEventListener?.("change", handleOrientationChange);
     };
-  }, [permissionStatus, isSupported, baselinePitch, status, nextCard, introStep, foreheadStableStart, filteredTilt, currentTiltDirection]);
+  }, [isGranted, isSupported, introStep, dirRef, statusRef, advanceToNextCard, lastTriggerRef, neutralStartRef, pendingAdvanceRef, recordCorrect, recordPass, setIntroStep, startCountdown]);
 
 
   // No countdown; start plays immediately with calibrated baseline for landscape
@@ -378,18 +310,13 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
   return (
     <>
       {/* Game content (always visible). Card is auto-rotated to stay horizontal. */}
-      <div className="flex flex-col min-h-screen bg-gray-900 text-white p-6">
+      <div className="flex flex-col min-h-screen bg-gray-900 text-white p-6 overflow-hidden">
       <div className="w-full max-w-xl mx-auto flex items-center justify-between">
         <div className="text-left">
           {title && <h1 className="text-2xl font-bold">{title}</h1>}
           <p className="text-sm opacity-75">Card {currentIndex + 1} of {cards.length}</p>
         </div>
         <div className="flex items-center gap-3">
-          {introStep === "playing" && (
-            <div className="px-2 py-1 rounded bg-gray-800 font-mono text-sm" aria-label="time remaining">
-              {getTimeRemainingLabel()}
-            </div>
-          )}
           {onExit && (
             <button
               className="px-3 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm"
@@ -401,27 +328,32 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
         </div>
       </div>
 
-      <div className="flex-1 flex items-center justify-center">
+      <div className="flex-1 flex flex-col items-center justify-center gap-4">
       {(() => {
         const angle = getOrientationAngle();
-        const rotateDeg = (angle === 0 || angle === 180) ? 90 : 0; // keep card horizontal
+        const isPortrait = (angle === 0 || angle === 180);
+        const rotateDeg = isPortrait ? 90 : 0; // keep card horizontal
         return (
       <div
+        className="relative w-[clamp(320px,85vmin,600px)] max-w-full"
+        style={{ aspectRatio: isPortrait ? "1 / 1" : "16 / 6" }}
+      >
+        <div
         onClick={async () => {
           if (introStep === "click") {
             // Request motion permissions first if not already granted
-            if (permissionStatus === "unknown") {
+            if (!isGranted) {
               const granted = await enableMotion();
               if (granted) {
                 setIntroStep("forehead");
               }
-            } else if (permissionStatus === "granted") {
+            } else {
               setIntroStep("forehead");
             }
             // If permission was denied, do nothing (stay on click screen)
           }
         }}
-        className={`w-80 h-48 flex items-center justify-center rounded-2xl text-4xl font-bold shadow-2xl transition-all duration-300 transform ${
+        className={`absolute inset-0 flex items-center justify-center rounded-2xl text-5xl font-bold shadow-2xl transition-all duration-300 transform ${
           introStep === "click" || introStep === "forehead" || introStep === "countdown"
             ? "bg-blue-600 scale-100"
             : introStep === "done"
@@ -436,7 +368,7 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
       >
         <div className="text-center">
           {introStep === "click"
-            ? (permissionStatus === "denied" ? "Permission denied - try again" : "Click to begin")
+            ? (isDenied ? "Permission denied - try again" : "Click to begin")
             : introStep === "forehead"
             ? "Place on forehead"
             : introStep === "countdown"
@@ -453,17 +385,8 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
                   <button
                     className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium"
                     onClick={() => {
-                      // Reset game state
-                      setIntroStep("click");
-                      setCurrentIndex(0);
-                      setStatus("playing");
-                      setCorrectCount(0);
-                      setPassCount(0);
-                      setTotalCardsPlayed(0);
-                      setGameStartTime(null);
-                      setCountdownValue(null);
-                      setForeheadStableStart(null);
-                      setBaselinePitch(getBaselinePitch(getOrientationAngle()));
+                      resetGame();
+                      foreheadSinceRef.current = null;
                     }}
                   >
                     Play Again
@@ -475,7 +398,22 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
           {introStep === "playing" && status === "pass" && <div className="text-2xl mt-2">❌</div>}
         </div>
       </div>
+      </div>
         );
+      })()}
+      {introStep === "playing" && (() => {
+        const label = getTimeRemainingLabel();
+        const angle = getOrientationAngle();
+        const isPortrait = (angle === 0 || angle === 180);
+        const timerRotateDeg = isPortrait ? 90 : 0; // rotate timer to match card
+        return label ? (
+          <div 
+            className="text-4xl text-white font-mono"
+            style={{ transform: `rotate(${timerRotateDeg}deg)` }}
+          >
+            {label}
+          </div>
+        ) : null;
       })()}
       </div>
       </div>

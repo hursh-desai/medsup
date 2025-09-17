@@ -13,10 +13,11 @@ A React-based Progressive Web App (PWA) that demonstrates accelerometer-driven u
 ### Game Mechanics
 - **Landscape play**: Hold phone sideways (landscape) to play
 - **Timed challenge**: 60-second rounds with automatic game over
-- **Forehead calibration**: Place phone on forehead for 2 seconds to start countdown
+  - The remaining time is displayed below the card in large white text during gameplay.
+- **Forehead calibration**: Place phone on forehead for ~1 second to start countdown
 - **3-second countdown**: Visual countdown before gameplay begins
-- **Tilt gestures**: Tilt down = ✅ Correct, Tilt up = ❌ Pass (relative to baseline 0°)
-- **Neutral reset required**: After a pass/correct, you must return to center before the next card appears. This prevents multiple cards from advancing if the phone remains tilted.
+- **Tilt gestures**: **Chin down** = ✅ Correct, **Chin up** = ❌ Pass (simple absolute-γ rule)
+- **Neutral reset required**: After a pass/correct, you must return the phone back to the forehead pose (|γ| ≥ ~86°) before the next card appears. This prevents multiple cards from advancing if the phone remains tilted.
 - **Visual feedback**: Card color changes instantly (blue → green/red) with scale animation
 - **Smooth transitions**: Advance occurs after a brief neutral hold instead of a fixed timeout
 - **Game over screen**: Shows final score with option to play again
@@ -33,26 +34,46 @@ A React-based Progressive Web App (PWA) that demonstrates accelerometer-driven u
 ### Key Components
 
 ```typescript
-// Orientation-aware pitch mapping with fixed baseline (0°)
-function getOrientationAngle() { /* 0/90/180/270 */ }
-function computePitch(beta: number, gamma: number, angle: number) { /* map beta/gamma by angle */ }
+// Orientation helpers and thresholds are now inlined in `src/HeadsUpGame.tsx`.
+// Use γ (gamma) around ±90° for nods when sideways (gamma-only logic), with
+// wrap-safe math and a neutral band + hysteresis to avoid flicker.
 
-// Forehead detection with stability check
-const isForeheadPosition = Math.abs(relativePitch) > FOREHEAD_THRESHOLD;
-if (isForeheadPosition && foreheadStableStart === null) {
-  setForeheadStableStart(Date.now());
-} else if (isForeheadPosition && Date.now() - foreheadStableStart >= FOREHEAD_STABILITY_MS) {
-  // Start countdown
-  setIntroStep("countdown");
-  setCountdownValue(3);
+// Refs
+const foreheadSinceRef = useRef<number|null>(null);
+const filtTiltRef = useRef(0);
+const dirRef = useRef<'neutral'|'forward'|'backward'>('neutral');
+
+// Forehead detection with stability check (|beta| small; |gamma| ~ 90°)
+// Constants are inlined within `HeadsUpGame.tsx`.
+
+if (introStep === 'forehead') {
+  const onForeheadPose =
+    Math.abs(beta) <= FOREHEAD_BETA_ABS &&
+    Math.abs(gamma) >= FOREHEAD_GAMMA_MIN &&
+    Math.abs(gamma) <= FOREHEAD_GAMMA_MAX;
+  if (onForeheadPose) {
+    if (foreheadSinceRef.current == null) foreheadSinceRef.current = now;
+    if (now - foreheadSinceRef.current >= FOREHEAD_STABILITY_MS) {
+      setIntroStep('countdown'); setCountdownValue(3);
+      foreheadSinceRef.current = null;
+    }
+  } else {
+    foreheadSinceRef.current = null;
+  }
 }
 
-// In handler during gameplay
-const angle = getOrientationAngle();
-const pitch = computePitch(event.beta ?? 0, event.gamma ?? 0, angle);
-const relativePitch = pitch - 0; // baseline is 0°
-if (relativePitch > TILT_THRESHOLD) setStatus("correct"); // down = correct
-else if (relativePitch < -TILT_THRESHOLD) setStatus("pass"); // up = pass
+// During gameplay: simple absolute-γ trigger with hysteresis
+// Trigger when |γ| < 78°; re-arm when |γ| ≥ 86° (near ±90°)
+const sideways = Math.abs(gamma) >= 60 && Math.abs(gamma) <= 120;
+if (!sideways) return;
+if (now - lastTriggerRef.current < DEBOUNCE_MS) return;
+const inAction = Math.abs(gamma) < 78;
+if (inAction) {
+  const isPositive = gamma >= 0;
+  if (isPositive) recordCorrect(); else recordPass();
+  pendingAdvanceRef.current = true; // wait for |γ| ≥ 86° to advance
+  lastTriggerRef.current = now;
+}
 ```
 
 ### iOS Permission Flow
@@ -72,11 +93,11 @@ async function enableMotion() {
 ```
 
 ### Debouncing & Neutral Strategy
-- **1.5 second debounce window** prevents accidental double triggers
-- **Neutral zone**: ±10° around baseline; device must be within this range briefly to confirm reset
-- **Neutral hold**: ~250ms in neutral required before advancing to the next card
-- **Timestamp tracking** using `useRef` for performance
-- **Immediate feedback** with controlled state transitions
+- **700ms debounce window** prevents accidental double triggers
+- **Action band (γ)**: trigger when |γ| < 78° (toward the center/face)
+- **Re-arm band (γ)**: require |γ| ≥ 86° (back near ±90° forehead pose)
+- **Neutral hold**: ~220ms at |γ| ≥ 86° before advancing to next card
+- **Timestamp tracking** using refs for performance
 
 ## 🚀 Getting Started
 
@@ -96,7 +117,7 @@ npm run dev
 2. **Rotate device to landscape mode** - the game only displays in landscape orientation
 3. Select a deck from the home screen
 4. Tap "Click to begin" and grant motion permissions when prompted
-5. **Place phone on forehead** and hold steady for 2 seconds
+5. **Place phone on forehead** and hold steady for ~1 second
 6. **Wait for 3-second countdown** to complete
 7. **60-second timer starts** - quickly tilt down for ✅ Correct, tilt up for ❌ Pass
 8. Game ends automatically at 60 seconds or when deck is completed
@@ -109,7 +130,7 @@ npm run dev
 - **Landscape orientation lock**
 - **Touch icon support**
 - **Theme color integration**
-- **Service worker ready** (can be added with `npm run build`)
+- **Service worker**: Enabled in production builds only. Disabled during `vite` dev to avoid stale caches and white screens. Dev auto-unregisters any existing SW.
 
 ## 🔧 Browser Compatibility
 
@@ -130,8 +151,8 @@ npm run dev
 3. **Place phone on forehead** and hold steady for 2 seconds
 4. **Wait for countdown** (3-2-1)
 5. **60-second timer starts** - race against time!
-6. **Tilt forward** (toward forehead) = ✅ Correct
-7. **Tilt backward** (toward chin) = ❌ Pass
+6. **Chin down** (tilt down) = ✅ Correct
+7. **Chin up** (tilt up) = ❌ Pass
 8. **Return to neutral** after each gesture to advance cards
 9. **Game ends** at 60 seconds or when deck completes
 10. **Score shown** with option to play again
@@ -146,7 +167,7 @@ npm run dev
 - `isSupported`: Device capability detection
 - `countdownValue`: 3-second countdown timer
 - `gameStartTime`: Timestamp when 60-second timer starts
-- `foreheadStableStart`: Timestamp for forehead stability detection
+- Forehead stability tracked via refs; no beta baseline required (gamma-only)
 - `correctCount/passCount/totalCardsPlayed`: Score tracking
 
 ### Event Handling
@@ -161,6 +182,17 @@ npm run dev
 - Debug information shown in development
 - Permission status indicators
 - Console logging for troubleshooting
+
+### Diagnostics Overlay
+Removed for production to provide a clean gameplay UI.
+
+### Timer Placement
+- During the `playing` phase, the countdown timer is shown directly under the card in large white text for better visibility.
+- The card uses a responsive wrapper with reserved space so that, even with orientation lock enabled (portrait), the rotated card does not overlap the timer. The timer will remain immediately below the card across orientations and screen sizes.
+
+### Scrolling Behavior
+- The deck list screen is scrollable.
+- The game screen disables page scrolling to avoid accidental swipes and keep focus on the card.
 
 ### Production Mode
 - Clean UI without debug information
@@ -214,14 +246,7 @@ npm run dev
 - `gamma`: Left-to-right tilt (-90° to 90°)
 
 ### Thresholds
-- **Relative pitch**: ±20° from 0° baseline (tilt up/down during gameplay)
-- **Forehead threshold**: ±15° from 0° baseline (detects forehead position)
-- **Forehead stability**: 2000ms hold required before countdown
-- **Countdown duration**: 3 seconds
-- **Game duration**: 60 seconds
-- **Neutral zone**: ±10° around 0° baseline
-- **Neutral hold**: 250ms
-- **Debounce window**: 1500ms
+- Threshold values (neutral band, hysteresis, timing) are inlined inside `src/HeadsUpGame.tsx` for simplicity.
 
 ---
 
