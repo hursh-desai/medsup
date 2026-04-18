@@ -27,11 +27,13 @@ A React-based Progressive Web App (PWA) that demonstrates accelerometer-driven u
 - **Neutral reset**: After a pass/correct, return the phone to the forehead pose (|γ| ≥ ~86°) before the next card appears.
 - **End of round**: Game over shows score. Optional **Review flashcard backs** lists every card you touched this round with high-yield **signs/symptoms, etiology, diagnostics, and treatment** (plus a note if the round ended before you scored the current card).
 
-**Individual** (`src/IndividualGame.tsx`)
+**Individual** (`src/IndividualGame.tsx` + `src/components/IndividualGameTextMode.tsx`)
 
 - **Timed challenge**: **3-minute** rounds (or until the deck is finished).
-- **Card content**: Shows the **back** of the flashcard (clues only)—say the disease out loud; no typing.
-- **After each tilt**: The **answer** (disease name) appears briefly, then the next clue.
+- **No accelerometer**: Works on desktop and mobile; no motion permission or device tilt.
+- **Card content**: Shows the **back** of the flashcard (clues: signs/symptoms, etiology, diagnostics, treatment).
+- **Answer flow**: Type your guess in the search-style field under the clues and tap **Check answer**. The app uses **case-insensitive regex** with **flexible spacing** against the official disease name (`src/utils/answerMatch.ts`). Wrong guesses show a hint; you can **Skip** to reveal the answer and count as a pass.
+- **After the answer is shown**: Tap **Next card** to continue (the round no longer auto-advances on a timer after each card).
 - **End of round**: Same score + optional review of flashcard backs as in collaborative mode.
 
 ### Home Screen & Decks
@@ -165,11 +167,11 @@ npm run build:decks
 
 1. **Hold phone in landscape** mode
 2. Choose a **deck**, then a **mode** (Collaborative or Individual)
-3. **Tap "Click to begin"** and grant permissions
-4. **Place phone on forehead** and hold steady (~1 second)
+3. **Collaborative**: **Tap "Click to begin"** and grant motion permissions · **Individual**: **Start** (no sensors)
+4. **Collaborative only**: **Place phone on forehead** and hold steady (~1 second)
 5. **Wait for countdown** (3-2-1)
 6. **Timer starts** — 60s (collaborative) or 3 minutes (individual), unless the deck finishes first
-7. **Chin down** = ✅ got it / correct · **Chin up** = ❌ pass
+7. **Collaborative**: **Chin down** = ✅ got it / correct · **Chin up** = ❌ pass · **Individual**: type the answer (**Check answer** / **Skip**), then **Next card** after the answer appears
 8. **Collaborative**: return to forehead neutral after each tilt before the next card
 9. **Game over** shows score; use **Review flashcard backs** to study the round
 
