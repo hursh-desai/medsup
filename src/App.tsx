@@ -1,16 +1,11 @@
-import React, { useMemo, useState } from 'react';
-import HeadsUpGame, { GameCard } from './HeadsUpGame';
-import DeckList, { Deck } from './components/DeckList';
-import './App.css';
-import decksData from '../decks.json';
-
-type DeckJson = {
-  decks: {
-    deck_name: string;
-    num_cards?: number;
-    cards: { text: string }[];
-  }[];
-};
+import React, { useMemo, useState } from "react";
+import HeadsUpGame from "./HeadsUpGame";
+import IndividualGame from "./IndividualGame";
+import DeckList from "./components/DeckList";
+import ModeSelect, { GameMode } from "./components/ModeSelect";
+import { deckRowToGameCard, type DeckJson, type GameCard } from "./types/deck";
+import decksData from "../decks.json";
+import "./App.css";
 
 // Fisher-Yates shuffle algorithm
 function shuffleArray<T>(array: T[]): T[] {
@@ -23,25 +18,61 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 function App() {
-  const decks = useMemo(() => (decksData as DeckJson).decks, []);
+  const decks = useMemo(() => (decksData as { decks: DeckJson[] }).decks, []);
   const [selectedDeckIndex, setSelectedDeckIndex] = useState<number | null>(null);
+  const [mode, setMode] = useState<GameMode | null>(null);
+
+  const gameProps = useMemo(() => {
+    if (selectedDeckIndex === null) return null;
+    const deck = decks[selectedDeckIndex];
+    const shuffled = shuffleArray(deck.cards);
+    const cards: GameCard[] = shuffled.map((c, idx) => deckRowToGameCard(c, idx));
+    return { deck, cards };
+  }, [decks, selectedDeckIndex]);
+
+  if (selectedDeckIndex !== null && mode !== null && gameProps) {
+    const { deck, cards } = gameProps;
+    const onExit = () => {
+      setMode(null);
+      setSelectedDeckIndex(null);
+    };
+    if (mode === "collaborative") {
+      return (
+        <HeadsUpGame
+          title={deck.deck_name}
+          cards={cards}
+          onExit={onExit}
+        />
+      );
+    }
+    return (
+      <IndividualGame
+        title={deck.deck_name}
+        cards={cards}
+        onExit={onExit}
+      />
+    );
+  }
 
   if (selectedDeckIndex !== null) {
     const deck = decks[selectedDeckIndex];
-    // Shuffle the cards before creating GameCard objects
-    const shuffledCards = shuffleArray(deck.cards);
-    const cards: GameCard[] = shuffledCards.map((c, idx) => ({ id: idx + 1, word: c.text }));
     return (
-      <HeadsUpGame
-        title={deck.deck_name}
-        cards={cards}
-        onExit={() => setSelectedDeckIndex(null)}
+      <ModeSelect
+        deckName={deck.deck_name}
+        onSelect={(m) => setMode(m)}
+        onBack={() => setSelectedDeckIndex(null)}
       />
     );
   }
 
   return (
-    <DeckList decks={decks as Deck[]} onSelect={setSelectedDeckIndex} />
+    <DeckList
+      decks={decks}
+      onSelect={(index) => {
+        setSelectedDeckIndex(index);
+        setMode(null);
+      }}
+    />
   );
 }
 

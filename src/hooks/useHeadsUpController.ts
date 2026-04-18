@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from "react";
-import { GameCard } from "../HeadsUpGame";
+import type { GameCard } from "../types/deck";
 
 export type GameStatus = "playing" | "correct" | "pass";
 export type IntroStep = "click" | "forehead" | "countdown" | "playing" | "done";

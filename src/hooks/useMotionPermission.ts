@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export type PermissionStatus = "unknown" | "granted" | "denied";
+export type PermissionStatus = "unknown" | "granted" | "denied" | "insecure";
 
 /**
  * Custom hook for managing device motion/orientation permissions
@@ -12,35 +12,42 @@ export function useMotionPermission() {
    * Request motion permissions - must be called from a user gesture on iOS
    */
   const enableMotion = async (): Promise<boolean> => {
+    if (typeof window !== "undefined" && !window.isSecureContext) {
+      setPermissionStatus("insecure");
+      return false;
+    }
+
     try {
-      // iOS specific permission flow
-      if (typeof (DeviceMotionEvent as any)?.requestPermission === "function") {
-        const response = await (DeviceMotionEvent as any).requestPermission();
+      const orientReq = (DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<PermissionState> })
+        .requestPermission;
+      const motionReq = (DeviceMotionEvent as unknown as { requestPermission?: () => Promise<PermissionState> })
+        .requestPermission;
+
+      // We listen to `deviceorientation` — request that permission first on iOS
+      if (typeof orientReq === "function") {
+        const response = await orientReq.call(DeviceOrientationEvent);
         if (response === "granted") {
           setPermissionStatus("granted");
           return true;
-        } else {
-          setPermissionStatus("denied");
-          return false;
         }
+        setPermissionStatus("denied");
+        return false;
       }
 
-      // iOS 13+ sometimes requires DeviceOrientationEvent permission instead
-      if (typeof (DeviceOrientationEvent as any)?.requestPermission === "function") {
-        const response = await (DeviceOrientationEvent as any).requestPermission();
+      if (typeof motionReq === "function") {
+        const response = await motionReq.call(DeviceMotionEvent);
         if (response === "granted") {
           setPermissionStatus("granted");
           return true;
-        } else {
-          setPermissionStatus("denied");
-          return false;
         }
+        setPermissionStatus("denied");
+        return false;
       }
 
-      // Other browsers (Android/Chrome) do not need explicit permission
+      // Other browsers (Android/Chrome desktop) do not need explicit permission
       setPermissionStatus("granted");
       return true;
-    } catch (err) {
+    } catch {
       setPermissionStatus("denied");
       return false;
     }
@@ -51,6 +58,7 @@ export function useMotionPermission() {
     enableMotion,
     isGranted: permissionStatus === "granted",
     isDenied: permissionStatus === "denied",
+    isInsecure: permissionStatus === "insecure",
     isUnknown: permissionStatus === "unknown",
   };
 }

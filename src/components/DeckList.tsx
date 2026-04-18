@@ -1,10 +1,7 @@
 import React from 'react';
+import type { DeckJson } from '../types/deck';
 
-export type Deck = {
-  deck_name: string;
-  num_cards?: number;
-  cards: { text: string }[];
-};
+export type Deck = DeckJson;
 
 type DeckListProps = {
   decks: Deck[];

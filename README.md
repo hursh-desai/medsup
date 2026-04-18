@@ -12,22 +12,36 @@ A React-based Progressive Web App (PWA) that demonstrates accelerometer-driven u
 
 ### Game Mechanics
 - **Landscape play**: Hold phone sideways (landscape) to play
-- **Timed challenge**: 60-second rounds with automatic game over
-  - The remaining time is displayed below the card in large white text during gameplay.
 - **Forehead calibration**: Place phone on forehead for ~1 second to start countdown
 - **3-second countdown**: Visual countdown before gameplay begins
-- **Tilt gestures**: **Chin down** = ✅ Correct, **Chin up** = ❌ Pass (simple absolute-γ rule)
-- **Neutral reset required**: After a pass/correct, you must return the phone back to the forehead pose (|γ| ≥ ~86°) before the next card appears. This prevents multiple cards from advancing if the phone remains tilted.
-- **Visual feedback**: Card color changes instantly (blue → green/red) with scale animation
-- **Smooth transitions**: Advance occurs after a brief neutral hold instead of a fixed timeout
-- **Game over screen**: Shows final score with option to play again
-- **Shuffled decks**: Cards are randomized each game for variety
+- **Tilt gestures**: **Chin down** = ✅ Correct / got it, **Chin up** = ❌ Pass (simple absolute-γ rule)
+- **Neutral card styling**: During play the card stays a single neutral color (no green/red full-card flashes). ✅ / ❌ indicate how you scored the last gesture.
+- **Shuffled decks**: Cards are shuffled when you choose a deck and a mode
+
+### Two modes (after you pick a deck)
+
+**Collaborative Med’s Up** (`src/HeadsUpGame.tsx`)
+
+- **Timed challenge**: **60-second** rounds (or until the deck is finished). Remaining time appears below the card in large monospace text.
+- **Card front**: Disease name (say it; your group scores with tilts).
+- **Neutral reset**: After a pass/correct, return the phone to the forehead pose (|γ| ≥ ~86°) before the next card appears.
+- **End of round**: Game over shows score. Optional **Review flashcard backs** lists every card you touched this round with high-yield **signs/symptoms, etiology, diagnostics, and treatment** (plus a note if the round ended before you scored the current card).
+
+**Individual** (`src/IndividualGame.tsx`)
+
+- **Timed challenge**: **3-minute** rounds (or until the deck is finished).
+- **Card content**: Shows the **back** of the flashcard (clues only)—say the disease out loud; no typing.
+- **After each tilt**: The **answer** (disease name) appears briefly, then the next clue.
+- **End of round**: Same score + optional review of flashcard backs as in collaborative mode.
 
 ### Home Screen & Decks
-- **Decks list**: The app now opens to a home screen that lists available decks from `decks.json`.
-- **Deck source**: Decks are defined in the repository root `decks.json` (bundled via `resolveJsonModule`). Each deck has a `deck_name` and `cards: { text: string }[]`.
-- **Start game**: Tap a deck to launch the game with that deck’s cards.
-- **Back navigation**: A Back button returns to the deck list from the game.
+- **Flow**: Choose a deck → choose **Collaborative** or **Individual** → play.
+- **Decks list**: Home screen lists decks from `decks.json`.
+- **Deck source**: `decks.json` at the repo root (bundled via `resolveJsonModule`). Decks are generated from `Meds_Up_Filled.xlsx` (one sheet per specialty). Each deck has `deck_name`, `num_cards`, and `cards` with structured fields:
+  - `text` — disease name (front / answer)
+  - `symptoms`, `etiology`, `diagnostics`, `treatment` — high-yield back content
+- **Regenerating decks**: After editing the spreadsheet, run `npm run build:decks` (see `scripts/build-decks.mjs`) and commit the updated `decks.json`.
+- **Back navigation**: Back returns from the game or mode screen to the previous step.
 
 ## 🛠 Technical Implementation
 
@@ -112,17 +126,20 @@ npm install
 npm run dev
 ```
 
+### Regenerate `decks.json` from the spreadsheet
+```bash
+npm run build:decks
+```
+
 ### Mobile Testing
-1. Open on mobile device
-2. **Rotate device to landscape mode** - the game only displays in landscape orientation
-3. Select a deck from the home screen
-4. Tap "Click to begin" and grant motion permissions when prompted
+1. Open on mobile device using **https://** (e.g. the ngrok URL). Opening **`http://` + your computer’s LAN IP** is *not* a [secure context](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts), so motion APIs will not work and the app will tell you to use HTTPS instead of showing the iOS permission prompt.
+2. **Rotate device to landscape mode** — the game is intended for landscape play
+3. Select a deck, then **Collaborative** or **Individual**
+4. Tap "Click to begin" and grant motion/orientation permission when prompted (iOS)
 5. **Place phone on forehead** and hold steady for ~1 second
 6. **Wait for 3-second countdown** to complete
-7. **60-second timer starts** - quickly tilt down for ✅ Correct, tilt up for ❌ Pass
-8. Game ends automatically at 60 seconds or when deck is completed
-9. View your score and tap "Play Again" to restart
-10. Install as PWA for full-screen experience
+7. Play until the timer ends or the deck completes; optionally open **Review flashcard backs** after the round
+8. Install as PWA for full-screen experience
 
 ## 📱 PWA Configuration
 
@@ -147,15 +164,14 @@ npm run dev
 ## 🎮 Game Rules
 
 1. **Hold phone in landscape** mode
-2. **Tap "Click to begin"** and grant permissions
-3. **Place phone on forehead** and hold steady for 2 seconds
-4. **Wait for countdown** (3-2-1)
-5. **60-second timer starts** - race against time!
-6. **Chin down** (tilt down) = ✅ Correct
-7. **Chin up** (tilt up) = ❌ Pass
-8. **Return to neutral** after each gesture to advance cards
-9. **Game ends** at 60 seconds or when deck completes
-10. **Score shown** with option to play again
+2. Choose a **deck**, then a **mode** (Collaborative or Individual)
+3. **Tap "Click to begin"** and grant permissions
+4. **Place phone on forehead** and hold steady (~1 second)
+5. **Wait for countdown** (3-2-1)
+6. **Timer starts** — 60s (collaborative) or 3 minutes (individual), unless the deck finishes first
+7. **Chin down** = ✅ got it / correct · **Chin up** = ❌ pass
+8. **Collaborative**: return to forehead neutral after each tilt before the next card
+9. **Game over** shows score; use **Review flashcard backs** to study the round
 
 ## 🏗 Architecture
 

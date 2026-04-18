@@ -5,217 +5,472 @@
       "num_cards": 26,
       "cards": [
         {
-          "text": "Horshoe Kidney"
+          "text": "Horshoe Kidney",
+          "symptoms": "Usually asymptomatic; fused lower poles, hydronephrosis/UPJ obstruction, recurrent UTIs/stones; Turner association.",
+          "etiology": "Congenital fusion of inferior poles; ascent blocked by IMA.",
+          "diagnostics": "Prenatal/renal US or CT urogram showing midline fused kidneys.",
+          "treatment": "Usually observation; treat complications (UTI/obstruction/stones)."
         },
         {
-          "text": "Renal Agenesis"
+          "text": "Renal Agenesis",
+          "symptoms": "Oligohydramnios/Potter sequence if bilateral; unilateral often incidental with compensatory hypertrophy.",
+          "etiology": "Failure of ureteric bud/metanephric mesenchyme interaction.",
+          "diagnostics": "Prenatal US; postnatal renal US; elevated Cr if bilateral.",
+          "treatment": "Supportive; dialysis/transplant for bilateral disease."
         },
         {
-          "text": "Polycystic Kidney Disease"
+          "text": "Polycystic Kidney Disease",
+          "symptoms": "HTN, flank pain, hematuria, enlarged kidneys; liver cysts, berry aneurysm (ADPKD); childhood renal failure/hepatic fibrosis (ARPKD).",
+          "etiology": "PKD1/PKD2 mutations (AD) or PKHD1 (AR).",
+          "diagnostics": "Renal US is first-line; CT/MRI if equivocal; family/genetic testing.",
+          "treatment": "BP control (ACEi/ARB), tolvaptan for rapidly progressive ADPKD, dialysis/transplant when ESRD"
         },
         {
-          "text": "Acute Tubular Necrosis"
+          "text": "Acute Tubular Necrosis",
+          "symptoms": "Muddy brown casts, oliguria, rising Cr after ischemia/nephrotoxins.",
+          "etiology": "Ischemic tubular injury or toxins (aminoglycosides, radiocontrast, myoglobin, cisplatin).",
+          "diagnostics": "UA: muddy brown granular casts; FeNa >2%; BMP/Cr trend.",
+          "treatment": "Supportive care, remove insult, optimize volume; dialysis if severe"
         },
         {
-          "text": "Acute Interstitial Nephritis"
+          "text": "Acute Interstitial Nephritis",
+          "symptoms": "Fever, rash, eosinophilia, hematuria/pyuria, WBC casts after new drug.",
+          "etiology": "Hypersensitivity reaction, classically to NSAIDs, penicillins, PPIs, rifampin, diuretics; also infection/autoimmune.",
+          "diagnostics": "UA with WBC casts/eosinophils, rising Cr; biopsy if unclear.",
+          "treatment": "Stop offending agent; corticosteroids if persistent/severe."
         },
         {
-          "text": "Renal Papillary Necrosis"
+          "text": "Renal Papillary Necrosis",
+          "symptoms": "Hematuria, colicky pain, tissue passage; may complicate pyelo.",
+          "etiology": "Ischemic necrosis of papillae: NSAIDs, sickle cell, diabetes, acute pyelo (SAAD).",
+          "diagnostics": "Urinalysis; CT urogram/IV pyelogram may show sloughed papillae.",
+          "treatment": "Treat cause, hydration/analgesia; antibiotics if infection."
         },
         {
-          "text": "Minimal Change Disease"
+          "text": "Minimal Change Disease",
+          "symptoms": "Child with sudden edema, selective albuminuria, hyperlipidemia; bland LM, podocyte effacement.",
+          "etiology": "Often idiopathic; can follow URI/immunization; T-cell mediated; associated with Hodgkin.",
+          "diagnostics": "Urine protein, low albumin; kidney biopsy if atypical/adult.",
+          "treatment": "High-dose corticosteroids"
         },
         {
-          "text": "Focal Segmental Glomerulosclerosis"
+          "text": "Focal Segmental Glomerulosclerosis",
+          "symptoms": "Nephrotic syndrome, HTN, hematuria, progressive CKD; common in Black/HIV patients.",
+          "etiology": "Podocyte injury; idiopathic or secondary (HIV, heroin, obesity, sickle cell).",
+          "diagnostics": "Biopsy: segmental sclerosis on LM, IF negative, foot process effacement.",
+          "treatment": "ACEi/ARB, steroids if primary, calcineurin inhibitor if resistant; treat cause."
         },
         {
-          "text": "Membranous Nephropathy"
+          "text": "Membranous Nephropathy",
+          "symptoms": "Nephrotic syndrome in adults; renal vein thrombosis risk.",
+          "etiology": "Primary anti-PLA2R autoantibody or secondary to HBV/HCV, malignancy, SLE, drugs.",
+          "diagnostics": "Biopsy: diffuse capillary wall thickening, subepithelial deposits/spike-dome; PLA2R Ab.",
+          "treatment": "ACEi/ARB and risk-factor control; immunosuppression if high-risk."
         },
         {
-          "text": "Membranoproliferative Glomerulonephritis"
+          "text": "Membranoproliferative Glomerulonephritis",
+          "symptoms": "Mixed nephritic/nephrotic picture, low complement, hematuria.",
+          "etiology": "Immune-complex disease (HBV/HCV, cryoglobulinemia) or C3 nephritic factor/complement dysregulation.",
+          "diagnostics": "Biopsy: tram-track GBM splitting; complement levels; hepatitis workup.",
+          "treatment": "Treat underlying cause; immunosuppression in selected cases"
         },
         {
-          "text": "Diabetes Mellitus"
+          "text": "Diabetes Mellitus",
+          "symptoms": "Proteinuria progressing to nephrotic syndrome, CKD; diabetic retinopathy often coexists.",
+          "etiology": "Nonenzymatic glycosylation causing mesangial expansion, GBM thickening, nodular glomerulosclerosis.",
+          "diagnostics": "Urine albumin/Cr ratio; eGFR; biopsy only if atypical.",
+          "treatment": "Strict glycemic/BP control, ACEi/ARB, SGLT2 inhibitor; dialysis/transplant if ESRD."
         },
         {
-          "text": "Systemic Amyloidosis"
+          "text": "Systemic Amyloidosis",
+          "symptoms": "Nephrotic syndrome, enlarged kidneys, multi-organ findings (macroglossia, cardiomyopathy, neuropathy).",
+          "etiology": "AL (plasma cell dyscrasia) or AA amyloid deposition.",
+          "diagnostics": "Kidney/fat-pad biopsy with Congo red apple-green birefringence; serum/urine light chains.",
+          "treatment": "Treat underlying amyloid source; supportive renal care."
         },
         {
-          "text": "Poststreptococcal Glomerulonephritis"
+          "text": "Poststreptococcal Glomerulonephritis",
+          "symptoms": "Tea-colored urine, periorbital edema, HTN after strep throat/impetigo.",
+          "etiology": "Immune-complex deposition after nephritogenic group A strep infection.",
+          "diagnostics": "Low C3, elevated ASO/anti-DNase B; biopsy if atypical shows subepithelial humps.",
+          "treatment": "Supportive: salt restriction, diuretics, BP control; antibiotics for active infection."
         },
         {
-          "text": "Rapidly Progressive Glomerulonephritis"
+          "text": "Rapidly Progressive Glomerulonephritis",
+          "symptoms": "Rapid renal failure with nephritic syndrome and crescents.",
+          "etiology": "Can be anti-GBM, immune-complex, or pauci-immune ANCA vasculitis.",
+          "diagnostics": "Urgent kidney biopsy; serologies: anti-GBM, ANCA, complements.",
+          "treatment": "High-dose steroids + cyclophosphamide/rituximab; plasmapheresis for anti-GBM/severe pulmonary hemorrhage."
         },
         {
-          "text": "IgA Nephropathy (Berger Disease)"
+          "text": "IgA Nephropathy (Berger Disease)",
+          "symptoms": "Recurrent gross hematuria within days of URI/GI infection; episodic flank pain.",
+          "etiology": "Mesangial IgA deposition, often after mucosal infection.",
+          "diagnostics": "UA with RBC casts/proteinuria; biopsy shows mesangial IgA on IF.",
+          "treatment": "ACEi/ARB; steroids if persistent significant proteinuria."
         },
         {
-          "text": "Alport Syndrome"
+          "text": "Alport Syndrome",
+          "symptoms": "Hematuria progressing to CKD with hearing loss and ocular defects.",
+          "etiology": "Inherited type IV collagen mutation, usually X-linked.",
+          "diagnostics": "Family history, UA; genetic testing; biopsy/electron microscopy with basket-weave GBM.",
+          "treatment": "ACEi/ARB to slow CKD; transplant if ESRD."
         },
         {
-          "text": "Cystitis"
+          "text": "Cystitis",
+          "symptoms": "Dysuria, frequency, urgency, suprapubic pain, no flank pain/fever.",
+          "etiology": "Usually ascending E. coli infection.",
+          "diagnostics": "Urinalysis and urine culture if complicated/recurrent/pregnant.",
+          "treatment": "Nitrofurantoin, TMP-SMX, or fosfomycin depending on setting."
         },
         {
-          "text": "Pyelonephritis"
+          "text": "Pyelonephritis",
+          "symptoms": "Fever, flank pain, CVA tenderness, nausea/vomiting, pyuria +/- WBC casts.",
+          "etiology": "Ascending bacterial infection, usually E. coli.",
+          "diagnostics": "UA/urine culture; CT if severe, obstruction suspected, or not improving.",
+          "treatment": "Fluoroquinolone or IV ceftriaxone/cefepime then tailored therapy; relieve obstruction."
         },
         {
-          "text": "Chronic Pyelonephritis"
+          "text": "Chronic Pyelonephritis",
+          "symptoms": "Recurrent UTIs, flank pain, HTN, progressive CKD, coarse asymmetric kidneys.",
+          "etiology": "Reflux nephropathy or chronic obstruction with recurrent infection.",
+          "diagnostics": "Renal US/CT shows scarring and blunted calyces; urine culture.",
+          "treatment": "Correct reflux/obstruction; suppress/treat infections"
         },
         {
-          "text": "Nephrolithiasis"
+          "text": "Nephrolithiasis",
+          "symptoms": "Sudden colicky flank pain radiating to groin, hematuria, nausea.",
+          "etiology": "Calcium oxalate most common; also uric acid, struvite, cystine stones.",
+          "diagnostics": "Noncontrast CT is most sensitive; UA/crystal analysis.",
+          "treatment": "NSAIDs, hydration, tamsulosin for passage; lithotripsy/ureteroscopy if large/obstructing."
         },
         {
-          "text": "Angiomyolipoma"
+          "text": "Angiomyolipoma",
+          "symptoms": "Often incidental; flank pain/hematuria if bleeding; tuberous sclerosis association.",
+          "etiology": "Benign hamartoma of vessels, smooth muscle, fat.",
+          "diagnostics": "CT/MRI shows fat-containing renal mass.",
+          "treatment": "Observe if small/asymptomatic; embolization or partial nephrectomy if symptomatic/large; mTOR inhibitor in TSC."
         },
         {
-          "text": "Renal Cell Carcinoma"
+          "text": "Renal Cell Carcinoma",
+          "symptoms": "Hematuria, flank pain, palpable mass, weight loss; may cause EPO, PTHrP, renin, ACTH.",
+          "etiology": "Clear cell most common; smoking, obesity, VHL, acquired cystic disease.",
+          "diagnostics": "CT abdomen with contrast is test of choice; biopsy if needed for metastatic disease.",
+          "treatment": "Partial/radical nephrectomy for localized disease; IO/TKI for metastatic."
         },
         {
-          "text": "Wilms Tumor"
+          "text": "Wilms Tumor",
+          "symptoms": "Child with painless abdominal mass, hematuria, HTN.",
+          "etiology": "WT1/WT2-related nephroblastoma; associated with WAGR, Denys-Drash, Beckwith-Wiedemann.",
+          "diagnostics": "Abdominal US then CT/MRI for staging.",
+          "treatment": "Nephrectomy + chemotherapy; radiation in selected cases."
         },
         {
-          "text": "Urothelial (transition cell) Carcinoma"
+          "text": "Urothelial (transition cell) Carcinoma",
+          "symptoms": "Painless hematuria; may arise in bladder/renal pelvis.",
+          "etiology": "Smoking, aniline dyes, cyclophosphamide; multifocal field effect.",
+          "diagnostics": "CT urogram and cystoscopy with biopsy/urine cytology.",
+          "treatment": "TURBT +/- intravesical therapy for non–muscle invasive; cystectomy/systemic therapy if invasive."
         },
         {
-          "text": "Squamous Cell Carcinoma"
+          "text": "Squamous Cell Carcinoma",
+          "symptoms": "Painless hematuria, irritative voiding; often bladder cancer linked to chronic irritation.",
+          "etiology": "Chronic inflammation: Schistosoma haematobium, stones, chronic catheterization.",
+          "diagnostics": "Cystoscopy with biopsy; imaging for staging.",
+          "treatment": "Radical cystectomy/systemic therapy depending stage."
         },
         {
-          "text": "Adenocarcinoma"
+          "text": "Adenocarcinoma",
+          "symptoms": "Hematuria, mucinuria or dome/anterior wall bladder mass if urachal origin.",
+          "etiology": "Urachal remnant or glandular metaplasia from chronic irritation.",
+          "diagnostics": "Cystoscopy/biopsy and cross-sectional imaging.",
+          "treatment": "Surgical excision/partial or radical cystectomy depending site/stage"
         }
       ]
     },
     {
       "deck_name": "Cardio",
-      "num_cards": 43,
+      "num_cards": 40,
       "cards": [
         {
-          "text": "Giant Cell"
+          "text": "Giant Cell",
+          "symptoms": "Older adult with unilateral headache, jaw claudication, vision symptoms, tender temporal artery, high ESR.",
+          "etiology": "Granulomatous large-vessel vasculitis; often with polymyalgia rheumatica.",
+          "diagnostics": "Temporal artery biopsy is gold standard; ESR/CRP elevated.",
+          "treatment": "Start high-dose glucocorticoids immediately; aspirin may be added."
         },
         {
-          "text": "Takayasu"
+          "text": "Takayasu",
+          "symptoms": "Young woman with constitutional symptoms, weak upper-extremity pulses, BP discrepancy, bruits.",
+          "etiology": "Granulomatous large-vessel vasculitis of aortic arch branches.",
+          "diagnostics": "CTA/MRA/angiography showing vessel narrowing; elevated ESR/CRP.",
+          "treatment": "Glucocorticoids +/- steroid-sparing immunosuppressant; revascularize if needed."
         },
         {
-          "text": "Polyarteritis Nodosa"
+          "text": "Polyarteritis Nodosa",
+          "symptoms": "Fever, weight loss, abdominal pain, HTN, neuropathy, skin nodules/livedo; spares lungs.",
+          "etiology": "Necrotizing medium-vessel vasculitis, classically HBV-associated.",
+          "diagnostics": "Angiography shows microaneurysms; biopsy of involved tissue.",
+          "treatment": "High-dose steroids + cyclophosphamide if severe; treat HBV if present."
         },
         {
-          "text": "Kawasaki Disease"
+          "text": "Kawasaki Disease",
+          "symptoms": "Child with fever >5 days, conjunctivitis, rash, strawberry tongue, hand/foot changes, cervical LAD.",
+          "etiology": "Medium-vessel vasculitis of childhood with coronary aneurysm risk.",
+          "diagnostics": "Clinical diagnosis; echocardiography to assess coronaries.",
+          "treatment": "IVIG + high-dose aspirin."
         },
         {
-          "text": "Buerger Disease"
+          "text": "Buerger Disease",
+          "symptoms": "Young smoker with distal ischemia, claudication, Raynaud, superficial thrombophlebitis, ulcers/gangrene.",
+          "etiology": "Segmental thrombosing vasculitis of small/medium vessels strongly linked to tobacco.",
+          "diagnostics": "Clinical plus angiography with corkscrew collaterals.",
+          "treatment": "Absolute smoking cessation is definitive; vasodilators/wound care"
         },
         {
-          "text": "Wegener Granulomatosis"
+          "text": "Wegener Granulomatosis",
+          "symptoms": "ENT disease, sinusitis/otitis, hemoptysis, hematuria, saddle nose.",
+          "etiology": "Granulomatosis with polyangiitis; c-ANCA/PR3-associated small-vessel vasculitis.",
+          "diagnostics": "c-ANCA/PR3 and tissue biopsy showing necrotizing granulomas.",
+          "treatment": "Glucocorticoids + rituximab or cyclophosphamide."
         },
         {
-          "text": "Microscopic Plyangiitis"
+          "text": "Microscopic Plyangiitis",
+          "symptoms": "Palpable purpura, hematuria, pulmonary capillaritis/hemoptysis; no nasopharyngeal granulomas.",
+          "etiology": "p-ANCA/MPO-associated pauci-immune small-vessel vasculitis.",
+          "diagnostics": "ANCA serology and biopsy showing pauci-immune vasculitis.",
+          "treatment": "Glucocorticoids + rituximab/cyclophosphamide."
         },
         {
-          "text": "Churg-Straus Syndrome"
+          "text": "Churg-Straus Syndrome",
+          "symptoms": "Asthma, eosinophilia, sinusitis, neuropathy, pulmonary infiltrates.",
+          "etiology": "Eosinophilic granulomatosis with polyangiitis; p-ANCA in some.",
+          "diagnostics": "Eosinophilia/IgE elevation; biopsy with eosinophilic granulomas.",
+          "treatment": "Glucocorticoids; add immunosuppressive/biologic therapy if severe."
         },
         {
-          "text": "Henoch-Schonlein Purpura"
+          "text": "Henoch-Schonlein Purpura",
+          "symptoms": "Child with palpable purpura, abdominal pain, arthralgias, hematuria.",
+          "etiology": "IgA immune-complex small-vessel vasculitis often after URI.",
+          "diagnostics": "Clinical; skin/kidney biopsy if uncertain shows IgA deposition.",
+          "treatment": "Supportive care; steroids for severe abdominal/renal disease."
         },
         {
-          "text": "Aortic Dissection"
+          "text": "Aortic Dissection",
+          "symptoms": "Tearing chest/back pain, pulse deficit, neurologic deficits, widened mediastinum.",
+          "etiology": "Intimal tear with blood dissecting aortic media; HTN, Marfan, bicuspid valve.",
+          "diagnostics": "CTA chest is test of choice (TEE if unstable).",
+          "treatment": "Immediate IV beta-blocker; type A needs urgent surgery, type B usually medical unless complicated."
         },
         {
-          "text": "Thoracic Aneurysm"
+          "text": "Thoracic Aneurysm",
+          "symptoms": "Often asymptomatic; chest/back pain, hoarseness, dysphagia or aortic regurgitation if large.",
+          "etiology": "Atherosclerosis, cystic medial degeneration, connective tissue disease, syphilis.",
+          "diagnostics": "CTA/MRA or echocardiography depending segment.",
+          "treatment": "Risk-factor control and surveillance; repair if large/symptomatic."
         },
         {
-          "text": "Abdominal Aortic Aneurysm"
+          "text": "Abdominal Aortic Aneurysm",
+          "symptoms": "Usually asymptomatic; pulsatile abdominal mass, abdominal/back pain; rupture causes hypotension.",
+          "etiology": "Atherosclerotic degeneration, smoking, age, male sex.",
+          "diagnostics": "Abdominal US for screening; CTA if symptomatic/pre-op.",
+          "treatment": "Surveillance if small; elective repair when large/symptomatic; emergent repair if rupture."
         },
         {
-          "text": "Hemangioma"
+          "text": "Hemangioma",
+          "symptoms": "Soft compressible red-blue lesion; often infantile and involutes.",
+          "etiology": "Benign vascular proliferation/hamartoma.",
+          "diagnostics": "Clinical diagnosis; US/MRI if deep or uncertain.",
+          "treatment": "Observe; beta-blocker (propranolol) if problematic."
         },
         {
-          "text": "Angiosarcoma"
+          "text": "Angiosarcoma",
+          "symptoms": "Aggressive bruised/hemorrhagic mass; can arise in skin, breast, liver.",
+          "etiology": "Malignant endothelial tumor; risk with radiation, chronic lymphedema, vinyl chloride/arsenic (liver).",
+          "diagnostics": "Biopsy with endothelial markers (CD31, ERG).",
+          "treatment": "Wide excision +/- chemo/radiation."
         },
         {
-          "text": "Kaposi Sarcoma"
+          "text": "Kaposi Sarcoma",
+          "symptoms": "Violaceous patches/plaques/nodules on skin/oral mucosa; may involve GI/lungs.",
+          "etiology": "HHV-8–driven vascular neoplasm, especially with HIV/immunosuppression.",
+          "diagnostics": "Clinical + biopsy.",
+          "treatment": "Optimize ART/reduce immunosuppression; local or systemic chemotherapy if extensive"
         },
         {
-          "text": "Angina"
+          "text": "Angina",
+          "symptoms": "Exertional substernal pressure relieved by rest/nitro; stable pattern.",
+          "etiology": "Myocardial ischemia from fixed coronary stenosis.",
+          "diagnostics": "Stress testing/CCTA for stable disease; ECG/troponin if acute concern.",
+          "treatment": "Antianginals + risk reduction (aspirin, statin, beta-blocker); revascularize if high-risk/refractory."
         },
         {
-          "text": "Myocardial Infarction"
+          "text": "Myocardial Infarction",
+          "symptoms": "Crushing chest pain, diaphoresis, dyspnea, nausea; may radiate to arm/jaw.",
+          "etiology": "Acute coronary thrombosis after plaque rupture.",
+          "diagnostics": "ECG + serial troponins; emergent cath for STEMI.",
+          "treatment": "Immediate aspirin + anticoagulation; PCI is gold standard reperfusion (fibrinolysis if PCI unavailable)."
         },
         {
-          "text": "Sudden Cardiac Death"
+          "text": "Sudden Cardiac Death",
+          "symptoms": "Unexpected collapse, often due to VT/VF; may have preceding syncope/palpitations.",
+          "etiology": "Usually lethal ventricular arrhythmia from CAD/cardiomyopathy/channelopathy.",
+          "diagnostics": "Rhythm documentation/monitoring; evaluate with ECG/echo/coronary studies.",
+          "treatment": "Immediate defibrillation/CPR; ICD for secondary prevention or high-risk patients."
         },
         {
-          "text": "Chronic Ischemic Heart Disease"
+          "text": "Chronic Ischemic Heart Disease",
+          "symptoms": "Progressive exertional angina, HF symptoms, arrhythmias after prior ischemic damage.",
+          "etiology": "Long-standing coronary atherosclerosis with chronic myocardial ischemia/scar.",
+          "diagnostics": "Stress imaging, echo for wall-motion/LVEF, coronary angiography if needed.",
+          "treatment": "Guideline-directed medical therapy; revascularization when indicated."
         },
         {
-          "text": "Left-Sided Heart Failure"
+          "text": "Ventricular Septal Defect",
+          "symptoms": "Harsh holosystolic murmur at LLSB; large defects cause HF, failure to thrive.",
+          "etiology": "Congenital membranous septal defect; may follow MI if acquired.",
+          "diagnostics": "Echocardiography with Doppler.",
+          "treatment": "Observe small defects; surgical/percutaneous closure if large/symptomatic."
         },
         {
-          "text": "Right-Sided Heart Failure"
+          "text": "Atrial Septal Defect",
+          "symptoms": "Fixed split S2, systolic ejection murmur; recurrent respiratory infections or paradoxical emboli.",
+          "etiology": "Congenital septal defect, usually ostium secundum.",
+          "diagnostics": "Echocardiography with bubble study.",
+          "treatment": "Closure if significant shunt/right-heart dilation."
         },
         {
-          "text": "Ventricular Septal Defect"
+          "text": "Patent Ductus Arteriosus",
+          "symptoms": "Machine-like continuous murmur, bounding pulses, differential cyanosis if Eisenmenger.",
+          "etiology": "Failure of ductus arteriosus closure; prematurity, rubella risk factors.",
+          "diagnostics": "Echocardiography with Doppler.",
+          "treatment": "Indomethacin in preterm infants; device/surgical closure if persistent"
         },
         {
-          "text": "Atrial Septal Defect"
+          "text": "Tetralogy of Fallot",
+          "symptoms": "Cyanotic spells, harsh systolic murmur, boot-shaped heart; relieved by squatting.",
+          "etiology": "Anterior malalignment VSD causing RV outflow obstruction, VSD, overriding aorta, RVH.",
+          "diagnostics": "Echocardiography; CXR supportive.",
+          "treatment": "Surgical repair; prostaglandin E1 temporizing in neonates."
         },
         {
-          "text": "Patent Ductus Arteriosus"
+          "text": "Transposition of the Great Vessels",
+          "symptoms": "Severe neonatal cyanosis that improves little with O2.",
+          "etiology": "Failure of aorticopulmonary septum to spiral.",
+          "diagnostics": "Echocardiography.",
+          "treatment": "Prostaglandin E1 + balloon atrial septostomy then arterial switch surgery."
         },
         {
-          "text": "Tetralogy of Fallot"
+          "text": "Truncus Arteriosus",
+          "symptoms": "Cyanosis and HF in neonate; single loud S2.",
+          "etiology": "Failure of truncal ridges/aorticopulmonary septum to form; 22q11 association.",
+          "diagnostics": "Echocardiography.",
+          "treatment": "Surgical repair; manage HF pre-op."
         },
         {
-          "text": "Transposition of the Great Vessels"
+          "text": "Tricuspic Atresia",
+          "symptoms": "Cyanosis, single S2, hypoplastic RV; requires ASD/VSD/PDA for survival.",
+          "etiology": "Congenital absence of tricuspid valve.",
+          "diagnostics": "Echocardiography.",
+          "treatment": "Prostaglandin E1 and staged surgical palliation."
         },
         {
-          "text": "Truncus Arteriosus"
+          "text": "Coarctation of the Aorta",
+          "symptoms": "Upper-extremity HTN, weak femoral pulses, rib notching; infant may present with shock after ductus closes.",
+          "etiology": "Congenital narrowing near ductus; Turner/bicuspid valve associations.",
+          "diagnostics": "BP gradient + echocardiography/CTA/MRA.",
+          "treatment": "Prostaglandin E1 in neonates; surgical repair or stent/balloon."
         },
         {
-          "text": "Tricuspic Atresia"
+          "text": "Acute Rheumatic Fever",
+          "symptoms": "Migratory polyarthritis, carditis, chorea, erythema marginatum, subQ nodules after strep pharyngitis.",
+          "etiology": "Immune cross-reactivity to GAS (type II hypersensitivity).",
+          "diagnostics": "Jones criteria + evidence of recent strep (ASO/anti-DNase B).",
+          "treatment": "Penicillin, anti-inflammatory therapy, HF care; secondary penicillin prophylaxis."
         },
         {
-          "text": "Coarctation of the Aorta"
+          "text": "Chronic Rheumatic Heart Disease",
+          "symptoms": "Years later with valvular disease—classically mitral stenosis/regurgitation, AF, HF.",
+          "etiology": "Scarring after acute rheumatic fever.",
+          "diagnostics": "Echocardiography showing valvular deformity.",
+          "treatment": "Valve repair/replacement + secondary prophylaxis."
         },
         {
-          "text": "Acute Rheumatic Fever"
+          "text": "Aortic Stenosis",
+          "symptoms": "Exertional syncope, angina, dyspnea; crescendo-decrescendo systolic murmur radiating to carotids.",
+          "etiology": "Calcific degeneration, bicuspid valve, rheumatic disease.",
+          "diagnostics": "Transthoracic echocardiography is gold standard.",
+          "treatment": "Aortic valve replacement/TAVR for severe symptomatic disease."
         },
         {
-          "text": "Chronic Rheumatic Heart Disease"
+          "text": "Aortic Regurgitation",
+          "symptoms": "Wide pulse pressure, bounding pulses, early diastolic decrescendo murmur.",
+          "etiology": "Aortic root dilation, bicuspid valve, endocarditis, rheumatic disease.",
+          "diagnostics": "Echocardiography.",
+          "treatment": "Afterload reduction if chronic severe not surgical candidate; valve surgery if symptomatic or LV dysfunction."
         },
         {
-          "text": "Aortic Stenosis"
+          "text": "Mitral Valve Prolapse",
+          "symptoms": "Midsystolic click with late systolic murmur; atypical chest pain/palpitations.",
+          "etiology": "Myxomatous degeneration; can be associated with Marfan.",
+          "diagnostics": "Echocardiography.",
+          "treatment": "Usually reassurance; beta-blocker for palpitations; repair if severe MR"
         },
         {
-          "text": "Aortic Regurgitation"
+          "text": "Mitral Regurgitation",
+          "symptoms": "Holosystolic blowing murmur at apex to axilla; dyspnea/fatigue.",
+          "etiology": "MVP most common chronic cause; ischemic papillary muscle dysfunction/rupture acutely.",
+          "diagnostics": "Echocardiography.",
+          "treatment": "Valve repair/replacement if severe symptomatic or LV dysfunction; acute severe MR needs urgent surgery."
         },
         {
-          "text": "Mitral Valve Prolapse"
+          "text": "Mitral Stenosis",
+          "symptoms": "Opening snap + diastolic rumble, dyspnea, hemoptysis, AF.",
+          "etiology": "Usually rheumatic scarring.",
+          "diagnostics": "Echocardiography.",
+          "treatment": "Diuretics/rate control; percutaneous balloon valvotomy or surgery if severe."
         },
         {
-          "text": "Mitral Regurgitation"
+          "text": "Endocarditis",
+          "symptoms": "Fever, new murmur, emboli, Janeway lesions/Osler nodes, Roth spots.",
+          "etiology": "Bacterial/fungal infection of valves; risk with IVDU, prosthetic valves, abnormal valves.",
+          "diagnostics": "Multiple blood cultures + echocardiography (TEE best for prosthetic/complicated cases).",
+          "treatment": "IV antibiotics tailored to cultures; surgery for HF, abscess, persistent bacteremia."
         },
         {
-          "text": "Mitral Stenosis"
+          "text": "Dilated Cadiomyopathy",
+          "symptoms": "Systolic HF, S3, cardiomegaly, arrhythmias, functional MR.",
+          "etiology": "Idiopathic/genetic, alcohol, doxorubicin, viral myocarditis, peripartum, hemochromatosis, Chagas.",
+          "diagnostics": "Echocardiography shows dilated ventricles with low EF.",
+          "treatment": "Guideline-directed HFrEF therapy, treat cause, ICD/transplant if needed."
         },
         {
-          "text": "Endocarditis"
+          "text": "Hypertrophic Cardiomyopathy",
+          "symptoms": "Exertional syncope/dyspnea, harsh systolic murmur louder with Valsalva/standing, S4.",
+          "etiology": "Autosomal dominant sarcomere mutation causing asymmetric septal hypertrophy.",
+          "diagnostics": "Echocardiography.",
+          "treatment": "Beta-blocker or nondihydropyridine CCB; septal reduction or ICD in selected patients."
         },
         {
-          "text": "Dilated Cadiomyopathy"
+          "text": "Restrictive Cardiomyopathy",
+          "symptoms": "Right-sided HF, preserved EF with diastolic dysfunction, Kussmaul sign.",
+          "etiology": "Stiff ventricle from amyloid, hemochromatosis, sarcoid, endomyocardial fibrosis.",
+          "diagnostics": "Echo +/- cardiac MRI; biopsy for etiology sometimes.",
+          "treatment": "Treat underlying disease and volume status."
         },
         {
-          "text": "Hypertrophic Cardiomyopathy"
+          "text": "Myxoma",
+          "symptoms": "Positional dyspnea/syncope, constitutional symptoms, tumor plop, embolic phenomena.",
+          "etiology": "Benign atrial neoplasm, usually left atrium.",
+          "diagnostics": "Echocardiography.",
+          "treatment": "Surgical excision."
         },
         {
-          "text": "Restrictive Cardiomyopathy"
-        },
-        {
-          "text": "Myxoma"
-        },
-        {
-          "text": "Rhabdomyoma"
-        },
-        {
-          "text": "Metastasis"
+          "text": "Rhabdomyoma",
+          "symptoms": "Infant/child with arrhythmia or obstruction; often with tuberous sclerosis.",
+          "etiology": "Benign cardiac hamartoma of striated muscle.",
+          "diagnostics": "Echocardiography.",
+          "treatment": "Often observe because may regress; surgery if severe obstruction/arrhythmia."
         }
       ]
     },
@@ -224,124 +479,284 @@
       "num_cards": 40,
       "cards": [
         {
-          "text": "Rhinitis"
+          "text": "Rhinitis",
+          "symptoms": "Sneezing, rhinorrhea, nasal congestion, itchy eyes/nose.",
+          "etiology": "Usually viral URI or allergic IgE-mediated inflammation.",
+          "diagnostics": "Clinical diagnosis; allergy testing if persistent/allergic.",
+          "treatment": "Supportive care; intranasal steroids/antihistamines for allergic rhinitis"
         },
         {
-          "text": "Nasal Polyp"
+          "text": "Nasal Polyp",
+          "symptoms": "Nasal obstruction, hyposmia, chronic congestion; associated with asthma/aspirin sensitivity.",
+          "etiology": "Chronic mucosal inflammation, often allergic rhinosinusitis or CF.",
+          "diagnostics": "Rhinoscopy/nasal endoscopy; CT sinuses if planning surgery.",
+          "treatment": "Intranasal steroids first-line; polypectomy/endoscopic sinus surgery if refractory."
         },
         {
-          "text": "Angiofibroma"
+          "text": "Angiofibroma",
+          "symptoms": "Adolescent male with recurrent epistaxis and nasal obstruction.",
+          "etiology": "Benign but vascular nasopharyngeal tumor.",
+          "diagnostics": "CT/MRI; avoid biopsy due to bleeding risk.",
+          "treatment": "Surgical excision often with pre-op embolization."
         },
         {
-          "text": "Nasopharyngeal Carcinoma"
+          "text": "Nasopharyngeal Carcinoma",
+          "symptoms": "Neck mass, nasal obstruction/epistaxis, serous otitis, cranial neuropathies.",
+          "etiology": "EBV-associated carcinoma, especially in endemic populations.",
+          "diagnostics": "Nasopharyngoscopy with biopsy; MRI/CT for staging.",
+          "treatment": "Radiation ± chemotherapy"
         },
         {
-          "text": "Acute Epiglottitis"
+          "text": "Acute Epiglottitis",
+          "symptoms": "High fever, drooling, dysphagia, muffled voice, tripod positioning, stridor.",
+          "etiology": "Usually H influenzae type b in unvaccinated; also strep/staph.",
+          "diagnostics": "Clinical; secure airway first. Lateral neck film may show thumb sign.",
+          "treatment": "Airway protection + IV ceftriaxone/cefotaxime ± vancomycin."
         },
         {
-          "text": "Laryngotracheobronchitis (Croup)"
+          "text": "Laryngotracheobronchitis (Croup)",
+          "symptoms": "Barking cough, inspiratory stridor, hoarseness after URI in child.",
+          "etiology": "Parainfluenza most common viral cause.",
+          "diagnostics": "Clinical; neck film may show steeple sign.",
+          "treatment": "Dexamethasone; nebulized epinephrine if moderate/severe."
         },
         {
-          "text": "Vocal Cord Nodule (Singer's Nodule)"
+          "text": "Vocal Cord Nodule (Singer's Nodule)",
+          "symptoms": "Hoarseness/voice fatigue in heavy voice users.",
+          "etiology": "Benign reactive nodules from chronic vocal overuse.",
+          "diagnostics": "Laryngoscopy.",
+          "treatment": "Voice therapy/rest; surgery rarely."
         },
         {
-          "text": "Laryngeal Papilloma"
+          "text": "Laryngeal Papilloma",
+          "symptoms": "Hoarseness, stridor/recurrent respiratory papillomatosis.",
+          "etiology": "HPV 6/11 infection.",
+          "diagnostics": "Laryngoscopy with biopsy if needed.",
+          "treatment": "Surgical/laser debulking; adjuvant therapy in recurrent disease."
         },
         {
-          "text": "Laryngeal Carcinoma"
+          "text": "Laryngeal Carcinoma",
+          "symptoms": "Persistent hoarseness, dysphagia, weight loss, neck mass.",
+          "etiology": "Usually squamous cell carcinoma from tobacco/alcohol, HPV in some.",
+          "diagnostics": "Laryngoscopy with biopsy; CT/MRI for staging.",
+          "treatment": "Surgery and/or radiation; chemoradiation for advanced disease."
         },
         {
-          "text": "Lobar Pneumonia"
+          "text": "Lobar Pneumonia",
+          "symptoms": "Acute fever, productive cough, pleuritic chest pain, focal crackles.",
+          "etiology": "Classically Streptococcus pneumoniae causing alveolar consolidation.",
+          "diagnostics": "CXR with lobar consolidation; sputum/blood cultures if severe.",
+          "treatment": "Empiric antibiotics (e.g., beta-lactam + macrolide depending setting)"
         },
         {
-          "text": "Bronchopneumonia"
+          "text": "Bronchopneumonia",
+          "symptoms": "Fever, cough, dyspnea with patchy multifocal infiltrates.",
+          "etiology": "Patchy suppurative infection often due to Staph aureus, H influenzae, gram-negatives.",
+          "diagnostics": "CXR showing patchy bilateral basilar/peribronchial opacities.",
+          "treatment": "Empiric antibiotics tailored to setting/pathogen risk."
         },
         {
-          "text": "Interstitial (Atypical Pneumonia)"
+          "text": "Interstitial (Atypical Pneumonia)",
+          "symptoms": "Dry cough, low-grade fever, diffuse crackles; symptoms > exam.",
+          "etiology": "Mycoplasma, Chlamydophila, Legionella, viruses causing interstitial inflammation.",
+          "diagnostics": "CXR with diffuse/interstitial infiltrates; pathogen-specific testing as needed.",
+          "treatment": "Macrolide/doxycycline/respiratory fluoroquinolone depending cause"
         },
         {
-          "text": "Aspiration Pneumonia"
+          "text": "Aspiration Pneumonia",
+          "symptoms": "Cough, fever, foul sputum, dependent-lobe infiltrates after aspiration risk.",
+          "etiology": "Aspiration of oropharyngeal/gastric contents; anaerobes and oral flora.",
+          "diagnostics": "CXR in dependent segments; swallow evaluation if recurrent.",
+          "treatment": "Ampicillin-sulbactam or similar if true aspiration pneumonia; prevent recurrence."
         },
         {
-          "text": "Tuberculosis"
+          "text": "Tuberculosis",
+          "symptoms": "Chronic cough, fevers, night sweats, weight loss, hemoptysis.",
+          "etiology": "Mycobacterium tuberculosis infection.",
+          "diagnostics": "NAAT and acid-fast smear/culture from sputum; CXR often apical cavitary lesions.",
+          "treatment": "RIPE therapy initially."
         },
         {
-          "text": "Chronic Bronchitis"
+          "text": "Chronic Bronchitis",
+          "symptoms": "Productive cough ≥3 months/yr for 2 years, wheeze, cyanosis.",
+          "etiology": "Smoking-related COPD with mucus gland hyperplasia.",
+          "diagnostics": "Spirometry shows obstructive defect; clinical definition.",
+          "treatment": "Smoking cessation, bronchodilators, inhaled therapy, oxygen if hypoxemic."
         },
         {
-          "text": "Emphysema"
+          "text": "Emphysema",
+          "symptoms": "Progressive dyspnea, decreased breath sounds, hyperinflation, weight loss.",
+          "etiology": "Smoking or alpha-1 antitrypsin deficiency causing alveolar destruction.",
+          "diagnostics": "Spirometry obstructive; CT shows bullae/hyperinflation.",
+          "treatment": "Smoking cessation, bronchodilators, pulmonary rehab, oxygen; A1AT replacement if deficient."
         },
         {
-          "text": "Asthma"
+          "text": "Asthma",
+          "symptoms": "Episodic wheeze, cough, chest tightness worse at night/exercise, reversible.",
+          "etiology": "Chronic airway hyperresponsiveness/inflammation, often atopic.",
+          "diagnostics": "Spirometry with bronchodilator response; methacholine if equivocal.",
+          "treatment": "Inhaled corticosteroid-based therapy; SABA for rescue."
         },
         {
-          "text": "Bronchiectasis"
+          "text": "Bronchiectasis",
+          "symptoms": "Chronic productive cough, recurrent infections, hemoptysis, clubbing.",
+          "etiology": "Permanent bronchial dilation from recurrent infection/inflammation (CF, obstruction, ABPA, primary ciliary dyskinesia).",
+          "diagnostics": "High-resolution CT is gold standard.",
+          "treatment": "Airway clearance, treat cause, antibiotics for exacerbations."
         },
         {
-          "text": "Idiopathic Pulmonary Fibrosis"
+          "text": "Idiopathic Pulmonary Fibrosis",
+          "symptoms": "Progressive exertional dyspnea, dry cough, bibasilar crackles, clubbing.",
+          "etiology": "Chronic fibrosing interstitial pneumonia with usual interstitial pneumonia pattern.",
+          "diagnostics": "High-resolution CT shows subpleural basal honeycombing; biopsy if uncertain.",
+          "treatment": "Antifibrotics (nintedanib/pirfenidone), oxygen, lung transplant"
         },
         {
-          "text": "Pneumoconioses"
+          "text": "Pneumoconioses",
+          "symptoms": "Chronic dyspnea/cough with restrictive disease from occupational dust exposure.",
+          "etiology": "Inhaled inorganic dust causing fibrotic lung disease.",
+          "diagnostics": "Exposure history + CXR/HRCT + PFTs.",
+          "treatment": "Remove exposure, supportive care."
         },
         {
-          "text": "Sarcoidosis"
+          "text": "Sarcoidosis",
+          "symptoms": "Bilateral hilar adenopathy, dyspnea/cough, erythema nodosum, uveitis, hypercalcemia.",
+          "etiology": "Noncaseating granulomatous disease of unclear immune cause.",
+          "diagnostics": "CXR/CT; biopsy shows noncaseating granulomas.",
+          "treatment": "Often observe; corticosteroids if symptomatic organ involvement."
         },
         {
-          "text": "   Coal Workers' Pneumoconiosis"
+          "text": "Coal Workers' Pneumoconiosis",
+          "symptoms": "Coal miner with cough/dyspnea; upper-lobe nodules, progressive massive fibrosis in severe disease.",
+          "etiology": "Inhaled coal dust/macrophage activation.",
+          "diagnostics": "CXR/HRCT with upper-lobe small nodules.",
+          "treatment": "Exposure cessation, supportive care."
         },
         {
-          "text": "   Silicosis"
+          "text": "Silicosis",
+          "symptoms": "Dyspnea/cough, upper-lobe nodules, eggshell calcification; TB risk.",
+          "etiology": "Inhaled crystalline silica from mining/sandblasting.",
+          "diagnostics": "CXR/HRCT.",
+          "treatment": "Exposure avoidance and supportive care; screen for TB."
         },
         {
-          "text": "   Berylliosis"
+          "text": "Berylliosis",
+          "symptoms": "Sarcoid-like cough/dyspnea; noncaseating granulomas in aerospace/electronics workers.",
+          "etiology": "Chronic beryllium hypersensitivity.",
+          "diagnostics": "Beryllium lymphocyte proliferation test + biopsy/imaging.",
+          "treatment": "Remove exposure; steroids if symptomatic."
         },
         {
-          "text": "   Asbestosis"
+          "text": "Asbestosis",
+          "symptoms": "Progressive dyspnea, bibasilar crackles, pleural plaques; lower-lobe fibrosis.",
+          "etiology": "Asbestos fiber inhalation.",
+          "diagnostics": "CXR/HRCT showing interstitial fibrosis and pleural plaques.",
+          "treatment": "Supportive care, smoking cessation, cancer surveillance."
         },
         {
-          "text": "Hypersensitivity Pneumonitis"
+          "text": "Hypersensitivity Pneumonitis",
+          "symptoms": "Cough, dyspnea, fevers after organic antigen exposure; chronic cases fibrose.",
+          "etiology": "Immune-mediated reaction to inhaled antigens (birds, mold, farming).",
+          "diagnostics": "Exposure history, HRCT, precipitating antibodies; BAL/biopsy if unclear.",
+          "treatment": "Antigen avoidance; corticosteroids if significant. Gold standard: exposure removal with supportive clinicoradiographic diagnosis."
         },
         {
-          "text": "Primary Pulmonary Hypertension"
+          "text": "Primary Pulmonary Hypertension",
+          "symptoms": "Exertional dyspnea, fatigue, syncope, loud P2, RV failure.",
+          "etiology": "Idiopathic/heritable pulmonary arterial hypertension.",
+          "diagnostics": "Echocardiography screens; right-heart catheterization is gold standard.",
+          "treatment": "Endothelin antagonists, PDE-5 inhibitors, prostacyclins; transplant if severe."
         },
         {
-          "text": "Secondary Pulmonary Hypertension"
+          "text": "Secondary Pulmonary Hypertension",
+          "symptoms": "Dyspnea, syncope, edema with underlying lung disease/left-heart disease/CTEPH.",
+          "etiology": "Pulmonary HTN secondary to another disorder.",
+          "diagnostics": "Echo then right-heart catheterization; evaluate underlying cause.",
+          "treatment": "Treat underlying cause; oxygen/diuretics; disease-specific therapy in selected groups."
         },
         {
-          "text": "Acute Respiratory Distress Syndrome"
+          "text": "Acute Respiratory Distress Syndrome",
+          "symptoms": "Severe hypoxemia, diffuse crackles, respiratory failure after sepsis/trauma/pancreatitis.",
+          "etiology": "Diffuse alveolar damage with increased permeability edema.",
+          "diagnostics": "CXR with bilateral opacities, low PaO2/FiO2, no cardiogenic cause.",
+          "treatment": "Low-tidal-volume ventilation, prone positioning, treat cause."
         },
         {
-          "text": "Neonatal Respiratory Distress Syndrome "
+          "text": "Neonatal Respiratory Distress Syndrome",
+          "symptoms": "Premature neonate with grunting, retractions, cyanosis soon after birth.",
+          "etiology": "Surfactant deficiency from immature lungs.",
+          "diagnostics": "Clinical + CXR ground-glass with air bronchograms.",
+          "treatment": "Antenatal steroids prevention; exogenous surfactant and CPAP/ventilation after birth."
         },
         {
-          "text": "Small Cell Carcinoma"
+          "text": "Small Cell Carcinoma",
+          "symptoms": "Central lung mass, cough, weight loss, SIADH/ACTH or Lambert-Eaton.",
+          "etiology": "High-grade neuroendocrine tumor strongly linked to smoking.",
+          "diagnostics": "Biopsy and staging imaging; usually metastatic at presentation.",
+          "treatment": "Chemoradiation for limited stage; systemic chemo-immunotherapy for extensive disease."
         },
         {
-          "text": "Non-small Cell Carcinoma"
+          "text": "Non-small Cell Carcinoma",
+          "symptoms": "Cough, hemoptysis, weight loss or incidental lung nodule.",
+          "etiology": "Group including adenocarcinoma, squamous, large cell; smoking common except many adenos.",
+          "diagnostics": "CT chest/PET and tissue biopsy for histology/molecular testing.",
+          "treatment": "Surgical resection if localized; chemo/radiation/targeted or immunotherapy by stage."
         },
         {
-          "text": "   Adenocarcinoma"
+          "text": "Adenocarcinoma",
+          "symptoms": "Peripheral lung cancer, often in nonsmokers/women; may cause pleural involvement.",
+          "etiology": "Malignant gland-forming NSCLC; EGFR/ALK/KRAS etc.",
+          "diagnostics": "Biopsy with immunohistochemistry/molecular testing.",
+          "treatment": "Surgery if early; targeted therapy/immunotherapy if advanced per mutations."
         },
         {
-          "text": "   Squamous Cell Carcinoma"
+          "text": "Squamous Cell Carcinoma",
+          "symptoms": "Central cavitary mass, hemoptysis, hypercalcemia from PTHrP.",
+          "etiology": "Smoking-related malignant squamous NSCLC.",
+          "diagnostics": "Biopsy/bronchoscopy.",
+          "treatment": "Surgery if early; chemoradiation/systemic therapy if advanced."
         },
         {
-          "text": "   Large Cell Carcinoma"
+          "text": "Large Cell Carcinoma",
+          "symptoms": "Peripheral aggressive lung mass, poor differentiation.",
+          "etiology": "Undifferentiated NSCLC related to smoking.",
+          "diagnostics": "Biopsy shows poorly differentiated malignant cells.",
+          "treatment": "Stage-based surgery/systemic therapy."
         },
         {
-          "text": "   Carcinoid Tumor"
+          "text": "Carcinoid Tumor",
+          "symptoms": "Endobronchial lesion causing cough, wheeze, recurrent infections; may rarely cause carcinoid syndrome.",
+          "etiology": "Low-grade neuroendocrine tumor.",
+          "diagnostics": "Bronchoscopy/biopsy and imaging.",
+          "treatment": "Surgical resection."
         },
         {
-          "text": "Pneumothorax"
+          "text": "Pneumothorax",
+          "symptoms": "Sudden pleuritic chest pain and dyspnea; decreased breath sounds, hyperresonance.",
+          "etiology": "Spontaneous bleb rupture, trauma, iatrogenic, or tension mechanism.",
+          "diagnostics": "CXR or bedside US.",
+          "treatment": "Needle decompression for tension; otherwise observe or chest tube based on size/symptoms."
         },
         {
-          "text": "Mesothelioma"
+          "text": "Mesothelioma",
+          "symptoms": "Pleural thickening/effusion, chest pain, dyspnea years after asbestos exposure.",
+          "etiology": "Malignant mesothelial tumor linked to asbestos.",
+          "diagnostics": "Pleural biopsy with immunostains; CT for extent.",
+          "treatment": "Systemic therapy and/or surgery in selected cases, usually palliative."
         },
         {
-          "text": "Pulmonary Contusion"
+          "text": "Pulmonary Contusion",
+          "symptoms": "Hypoxemia, chest pain, hemoptysis after blunt trauma.",
+          "etiology": "Alveolar hemorrhage/edema from chest trauma.",
+          "diagnostics": "CT chest most sensitive; CXR may lag.",
+          "treatment": "Supportive care, analgesia, oxygen/ventilation as needed."
         },
         {
-          "text": "Diaphragmatic Rupture"
+          "text": "Diaphragmatic Rupture",
+          "symptoms": "Respiratory distress, abdominal contents in chest after blunt/penetrating trauma.",
+          "etiology": "Traumatic tear of diaphragm, often left-sided.",
+          "diagnostics": "CXR/CT showing herniated viscera.",
+          "treatment": "Surgical repair"
         }
       ]
     },
@@ -350,139 +765,319 @@
       "num_cards": 45,
       "cards": [
         {
-          "text": "Cerebral Aqueduct Stenosis"
+          "text": "Cerebral Aqueduct Stenosis",
+          "symptoms": "Infant with enlarged head, vomiting, sunset eyes from obstructive hydrocephalus.",
+          "etiology": "Congenital narrowing of aqueduct of Sylvius.",
+          "diagnostics": "Brain US in infant or MRI showing ventricular dilation with normal 4th ventricle.",
+          "treatment": "CSF diversion (ETV or VP shunt)."
         },
         {
-          "text": "Dandy-Walker Malformation"
+          "text": "Dandy-Walker Malformation",
+          "symptoms": "Developmental delay, hydrocephalus, enlarged posterior fossa.",
+          "etiology": "Failure of cerebellar vermis development with cystic 4th ventricle dilation.",
+          "diagnostics": "Prenatal/postnatal US or MRI.",
+          "treatment": "CSF shunting/supportive therapies."
         },
         {
-          "text": "Arnold-Chiari Malformation Type II"
+          "text": "Arnold-Chiari Malformation Type II",
+          "symptoms": "Infant with hydrocephalus, myelomeningocele, brainstem/cerebellar symptoms.",
+          "etiology": "Downward displacement of cerebellar vermis/tonsils due to neural tube defect.",
+          "diagnostics": "MRI brain/spine.",
+          "treatment": "Neurosurgical repair/shunting as indicated."
         },
         {
-          "text": "Communicating"
+          "text": "Communicating",
+          "symptoms": "Hydrocephalus with enlarged ventricles due to impaired CSF resorption; headache, papilledema.",
+          "etiology": "Decreased arachnoid granulation absorption after SAH/meningitis.",
+          "diagnostics": "CT/MRI showing ventricular enlargement without obstruction.",
+          "treatment": "Treat cause; VP shunt if symptomatic."
         },
         {
-          "text": "Noncommunicating"
+          "text": "Noncommunicating",
+          "symptoms": "Obstructive hydrocephalus with increased ICP symptoms.",
+          "etiology": "Mechanical CSF flow obstruction (tumor, aqueduct stenosis).",
+          "diagnostics": "CT/MRI localizing obstruction.",
+          "treatment": "Urgent CSF diversion/definitive relief of obstruction."
         },
         {
-          "text": "Normal Pressure "
+          "text": "Normal Pressure",
+          "symptoms": "Triad: wet, wobbly, wacky—urinary incontinence, gait apraxia, cognitive decline.",
+          "etiology": "Impaired CSF absorption causing chronic communicating hydrocephalus.",
+          "diagnostics": "MRI/CT ventriculomegaly; large-volume lumbar tap improves symptoms.",
+          "treatment": "VP shunt."
         },
         {
-          "text": "ex vacuo"
+          "text": "ex vacuo",
+          "symptoms": "Enlarged ventricles with dementia/atrophy but no increased ICP.",
+          "etiology": "Compensatory ventricular enlargement from brain parenchymal loss.",
+          "diagnostics": "CT/MRI with atrophy and enlarged sulci.",
+          "treatment": "Treat underlying neurodegeneration; no shunt."
         },
         {
-          "text": "pseudotumor cerebri"
+          "text": "pseudotumor cerebri",
+          "symptoms": "Headache, transient visual obscurations, papilledema, CN VI palsy in obese woman.",
+          "etiology": "Idiopathic intracranial hypertension; associated with obesity, vitamin A, tetracyclines.",
+          "diagnostics": "MRI/MRV to exclude mass/venous thrombosis + LP showing elevated opening pressure.",
+          "treatment": "Weight loss and acetazolamide; optic fenestration/shunt if vision threatened."
         },
         {
-          "text": "Syringomyelia"
+          "text": "Syringomyelia",
+          "symptoms": "Cape-like bilateral pain/temp loss, hand weakness; may have scoliosis.",
+          "etiology": "Fluid-filled cavity in spinal cord, often with Chiari I or trauma.",
+          "diagnostics": "MRI spine.",
+          "treatment": "Treat underlying cause; surgical decompression if symptomatic."
         },
         {
-          "text": "Poliomyelitis"
+          "text": "Poliomyelitis",
+          "symptoms": "Asymmetric flaccid paralysis with reduced reflexes after viral prodrome.",
+          "etiology": "Poliovirus destruction of anterior horn cells.",
+          "diagnostics": "PCR from stool/throat/CSF; CSF pleocytosis.",
+          "treatment": "Supportive care; vaccination prevention."
         },
         {
-          "text": "Werdnig-Hoffman Disease"
+          "text": "Werdnig-Hoffman Disease",
+          "symptoms": "Infantile hypotonia, tongue fasciculations, absent reflexes, weak cry.",
+          "etiology": "Spinal muscular atrophy type 1 from SMN1 deletion.",
+          "diagnostics": "Genetic testing.",
+          "treatment": "Nusinersen/onasemnogene/risdiplam and supportive respiratory/nutritional care."
         },
         {
-          "text": "ALS: Amyotrophic Lateral Sclerosis"
+          "text": "ALS: Amyotrophic Lateral Sclerosis",
+          "symptoms": "Mixed UMN + LMN signs, weakness, fasciculations, dysarthria without sensory loss.",
+          "etiology": "Degeneration of corticospinal tracts and anterior horn cells.",
+          "diagnostics": "Clinical + EMG/NCS; exclude mimics with MRI/labs.",
+          "treatment": "Riluzole and edaravone; ventilatory/supportive care"
         },
         {
-          "text": "Friedreich Ataxia"
+          "text": "Friedreich Ataxia",
+          "symptoms": "Child/adolescent with ataxia, loss vibration/proprioception, pes cavus, hypertrophic cardiomyopathy.",
+          "etiology": "GAA repeat in frataxin gene causing mitochondrial dysfunction.",
+          "diagnostics": "Genetic testing.",
+          "treatment": "Supportive multidisciplinary care."
         },
         {
-          "text": "Meningitis"
+          "text": "Meningitis",
+          "symptoms": "Fever, headache, neck stiffness, photophobia, altered mental status.",
+          "etiology": "Bacterial/viral/fungal meningeal infection.",
+          "diagnostics": "Blood cultures and lumbar puncture; head CT first if focal deficits/papilledema/immunocompromised.",
+          "treatment": "Immediate empiric antimicrobials ± dexamethasone after cultures."
         },
         {
-          "text": "TORCH infections"
+          "text": "TORCH infections",
+          "symptoms": "Congenital infection with rash, HSM, jaundice, microcephaly/calcifications, cataracts, hearing loss depending agent.",
+          "etiology": "Toxoplasma, Other, Rubella, CMV, HSV, etc transmitted in utero.",
+          "diagnostics": "Maternal serology plus infant PCR/serologies and targeted imaging.",
+          "treatment": "Pathogen-specific therapy and prevention"
         },
         {
-          "text": "Global Cerebral Ischemia"
+          "text": "Global Cerebral Ischemia",
+          "symptoms": "Diffuse hypoxic brain injury after cardiac arrest; watershed infarcts, coma.",
+          "etiology": "Systemic hypotension/hypoxia causing reduced cerebral perfusion.",
+          "diagnostics": "Clinical context + CT/MRI; EEG if coma.",
+          "treatment": "Supportive neurocritical care and treat cause."
         },
         {
-          "text": "Ischemic Stroke"
+          "text": "Ischemic Stroke",
+          "symptoms": "Sudden focal neurologic deficit.",
+          "etiology": "Arterial occlusion from thrombosis/embolus.",
+          "diagnostics": "Noncontrast head CT first to exclude bleed; CTA/MRI for vessel/ischemia.",
+          "treatment": "IV alteplase within window if eligible; mechanical thrombectomy for large-vessel occlusion."
         },
         {
-          "text": "Intracerebral Hemorrhage"
+          "text": "Intracerebral Hemorrhage",
+          "symptoms": "Acute focal deficits with headache, vomiting, decreased consciousness, severe HTN.",
+          "etiology": "Ruptured small vessels from HTN, amyloid angiopathy, anticoagulation, AVM.",
+          "diagnostics": "Noncontrast head CT.",
+          "treatment": "BP reversal/control, neurosurgical management in selected cases."
         },
         {
-          "text": "Subarachnoid Hemorrhage"
+          "text": "Subarachnoid Hemorrhage",
+          "symptoms": "Thunderclap headache, nuchal rigidity, photophobia, LOC.",
+          "etiology": "Usually ruptured saccular aneurysm.",
+          "diagnostics": "Noncontrast CT; LP for xanthochromia if CT negative but suspicion high.",
+          "treatment": "Secure aneurysm by coiling/clipping; nimodipine."
         },
         {
-          "text": "Epidural Hematoma"
+          "text": "Epidural Hematoma",
+          "symptoms": "Head trauma with lucid interval, rapidly worsening headache, blown pupil.",
+          "etiology": "Middle meningeal artery rupture, usually temporal bone fracture.",
+          "diagnostics": "Noncontrast CT: biconvex lens-shaped collection.",
+          "treatment": "Urgent neurosurgical evacuation."
         },
         {
-          "text": "Subdural Hematoma"
+          "text": "Subdural Hematoma",
+          "symptoms": "Headache/confusion after trauma, often elderly/alcoholic; slower course.",
+          "etiology": "Bridging vein rupture.",
+          "diagnostics": "Noncontrast CT: crescent-shaped collection crossing sutures.",
+          "treatment": "Observation if small/stable; surgical drainage if symptomatic/large"
         },
         {
-          "text": "Herniation"
+          "text": "Herniation",
+          "symptoms": "Rapid neurologic decline, fixed dilated pupil, Cushing triad, posturing.",
+          "etiology": "Mass effect from tumor/bleed/edema causing brain displacement.",
+          "diagnostics": "Clinical emergency supported by CT/MRI.",
+          "treatment": "Immediate ICP reduction (elevate head, hyperosmolar therapy, hyperventilation temporizing) and decompression."
         },
         {
-          "text": "Metachromatic Leukodystrophy"
+          "text": "Metachromatic Leukodystrophy",
+          "symptoms": "Regression, ataxia, peripheral neuropathy, dementia.",
+          "etiology": "Arylsulfatase A deficiency causing sulfatide accumulation.",
+          "diagnostics": "Enzyme/genetic testing; MRI white-matter disease.",
+          "treatment": "Supportive care; transplant/gene therapy in selected cases."
         },
         {
-          "text": "Krabbe Disease"
+          "text": "Krabbe Disease",
+          "symptoms": "Infant irritability, developmental delay, optic atrophy, peripheral neuropathy.",
+          "etiology": "Galactocerebrosidase deficiency causing psychosine accumulation.",
+          "diagnostics": "Enzyme/genetic testing.",
+          "treatment": "Supportive; HSCT early in select patients."
         },
         {
-          "text": "Adrenoleukodystrophy"
+          "text": "Adrenoleukodystrophy",
+          "symptoms": "Boy with behavioral decline, adrenal insufficiency, demyelination.",
+          "etiology": "ABCD1 mutation causing very-long-chain fatty acid accumulation.",
+          "diagnostics": "Elevated VLCFA and genetic testing; MRI brain.",
+          "treatment": "Adrenal replacement; HSCT/gene therapy early cerebral disease."
         },
         {
-          "text": "Multiple Sclerosis"
+          "text": "Multiple Sclerosis",
+          "symptoms": "Relapsing neurologic deficits separated in time/space: optic neuritis, internuclear ophthalmoplegia, sensory loss.",
+          "etiology": "Autoimmune CNS demyelination.",
+          "diagnostics": "MRI brain/spine with periventricular plaques; CSF oligoclonal bands.",
+          "treatment": "High-dose steroids for relapse; disease-modifying therapy for prevention."
         },
         {
-          "text": "Subacute Sclerosing Panencephalitis"
+          "text": "Subacute Sclerosing Panencephalitis",
+          "symptoms": "Behavioral/cognitive decline, myoclonus years after measles infection.",
+          "etiology": "Persistent mutant measles virus in CNS.",
+          "diagnostics": "EEG periodic complexes, measles antibody in CSF.",
+          "treatment": "Supportive; prognosis poor; prevention by measles vaccine."
         },
         {
-          "text": "Progressive Multifocal Leukoencephalopathy"
+          "text": "Progressive Multifocal Leukoencephalopathy",
+          "symptoms": "Subacute focal deficits in immunosuppressed patient, often no fever.",
+          "etiology": "JC virus reactivation causing demyelination.",
+          "diagnostics": "MRI multifocal nonenhancing white-matter lesions; CSF JC PCR.",
+          "treatment": "Restore immune function (e.g., ART)."
         },
         {
-          "text": "Central Pontine Myelinolysis"
+          "text": "Central Pontine Myelinolysis",
+          "symptoms": "Dysarthria, dysphagia, quadriparesis after rapid sodium correction.",
+          "etiology": "Osmotic demyelination syndrome.",
+          "diagnostics": "MRI brain.",
+          "treatment": "Prevention with slow Na correction; supportive care."
         },
         {
-          "text": "Alzheimer Disease"
+          "text": "Alzheimer Disease",
+          "symptoms": "Progressive episodic memory loss then language/executive dysfunction.",
+          "etiology": "Neurodegenerative disease with beta-amyloid plaques and tau tangles.",
+          "diagnostics": "Clinical assessment; MRI excludes other causes; CSF/PET in select cases.",
+          "treatment": "Cholinesterase inhibitor ± memantine; supportive care."
         },
         {
-          "text": "Vascular Dementia"
+          "text": "Vascular Dementia",
+          "symptoms": "Stepwise cognitive decline with focal neurologic signs, gait disorder.",
+          "etiology": "Multiple infarcts or chronic small-vessel ischemia.",
+          "diagnostics": "MRI/CT showing ischemic changes/infarcts.",
+          "treatment": "Risk-factor control and stroke prevention."
         },
         {
-          "text": "Frontotemporal Dementia (Pick Disease)"
+          "text": "Frontotemporal Dementia (Pick Disease)",
+          "symptoms": "Early personality/behavior or language change with relatively spared memory initially.",
+          "etiology": "Frontal/temporal lobar degeneration with tau/TDP pathology.",
+          "diagnostics": "Clinical plus MRI frontotemporal atrophy.",
+          "treatment": "Supportive, safety and behavioral management."
         },
         {
-          "text": "Parkinson Disease"
+          "text": "Parkinson Disease",
+          "symptoms": "Resting tremor, bradykinesia, rigidity, postural instability.",
+          "etiology": "Loss of nigrostriatal dopaminergic neurons with Lewy bodies.",
+          "diagnostics": "Clinical diagnosis; DaT scan occasionally supportive.",
+          "treatment": "Levodopa/carbidopa most effective; dopamine agonists, MAO-B inhibitors, DBS in select cases."
         },
         {
-          "text": "Dementia with Lewy Bodies"
+          "text": "Dementia with Lewy Bodies",
+          "symptoms": "Fluctuating cognition, visual hallucinations, parkinsonism, REM sleep behavior disorder.",
+          "etiology": "Alpha-synuclein Lewy body dementia.",
+          "diagnostics": "Clinical diagnosis.",
+          "treatment": "Cholinesterase inhibitors; cautious levodopa; avoid typical antipsychotics."
         },
         {
-          "text": "Huntington Disease"
+          "text": "Huntington Disease",
+          "symptoms": "Chorea, psychiatric changes, dementia in midlife.",
+          "etiology": "AD CAG repeat expansion on chromosome 4 with anticipation.",
+          "diagnostics": "Genetic testing.",
+          "treatment": "VMAT2 inhibitors for chorea and supportive psychiatric care"
         },
         {
-          "text": "Normal Pressure Hydrocephalus"
+          "text": "Normal Pressure Hydrocephalus",
+          "symptoms": "Gait apraxia, urinary incontinence, cognitive decline with ventriculomegaly.",
+          "etiology": "Impaired CSF resorption.",
+          "diagnostics": "MRI/CT + high-volume LP trial.",
+          "treatment": "VP shunt"
         },
         {
-          "text": "Spongiform Encephalopathy"
+          "text": "Spongiform Encephalopathy",
+          "symptoms": "Rapidly progressive dementia, myoclonus, ataxia.",
+          "etiology": "Prion disease such as CJD.",
+          "diagnostics": "MRI cortical ribbon/basal ganglia, EEG periodic sharp waves, CSF RT-QuIC.",
+          "treatment": "Supportive only."
         },
         {
-          "text": "Glioblastoma Multiforme"
+          "text": "Glioblastoma Multiforme",
+          "symptoms": "Headache, seizures, focal deficits; rapidly progressive.",
+          "etiology": "High-grade astrocytoma with necrosis and microvascular proliferation.",
+          "diagnostics": "MRI with ring-enhancing crossing corpus callosum lesion; biopsy.",
+          "treatment": "Maximal safe resection + radiation + temozolomide."
         },
         {
-          "text": "Meningioma"
+          "text": "Meningioma",
+          "symptoms": "Slow-growing extra-axial mass causing seizures/headache; parasagittal or convexity.",
+          "etiology": "Usually benign arachnoid cap cell tumor; NF2 association.",
+          "diagnostics": "MRI shows dural-based enhancing mass with dural tail.",
+          "treatment": "Observe if small; surgical resection ± radiation."
         },
         {
-          "text": "Schwannoma"
+          "text": "Schwannoma",
+          "symptoms": "Hearing loss/tinnitus/imbalance if vestibular; CN deficits.",
+          "etiology": "Benign Schwann cell tumor; bilateral vestibular tumors suggest NF2.",
+          "diagnostics": "MRI with contrast.",
+          "treatment": "Observation, stereotactic radiosurgery, or resection."
         },
         {
-          "text": "Oligodendroglioma"
+          "text": "Oligodendroglioma",
+          "symptoms": "Seizures, frontal lobe symptoms; calcified cortical tumor.",
+          "etiology": "Diffuse glioma with 1p/19q codeletion.",
+          "diagnostics": "MRI/CT; biopsy shows fried-egg cells/chicken-wire vessels.",
+          "treatment": "Surgical resection ± chemoradiation."
         },
         {
-          "text": "Pilocytic Astrocytoma"
+          "text": "Pilocytic Astrocytoma",
+          "symptoms": "Child with cerebellar signs or optic pathway lesion; relatively well-circumscribed.",
+          "etiology": "Low-grade astrocytoma, often BRAF altered.",
+          "diagnostics": "MRI cystic lesion with mural nodule; pathology if resected.",
+          "treatment": "Surgical resection often curative."
         },
         {
-          "text": "Medulloblastoma"
+          "text": "Medulloblastoma",
+          "symptoms": "Child with truncal ataxia, hydrocephalus, posterior fossa mass.",
+          "etiology": "Malignant cerebellar tumor from primitive neuroectodermal cells.",
+          "diagnostics": "MRI brain/spine; pathology for confirmation.",
+          "treatment": "Surgery + craniospinal radiation + chemotherapy."
         },
         {
-          "text": "Ependymoma"
+          "text": "Ependymoma",
+          "symptoms": "Child with 4th ventricle tumor causing hydrocephalus; adults often spinal.",
+          "etiology": "Tumor from ependymal lining cells.",
+          "diagnostics": "MRI; pathology shows perivascular pseudorosettes.",
+          "treatment": "Maximal resection + radiation."
         },
         {
-          "text": "Craniopharyngioma"
+          "text": "Craniopharyngioma",
+          "symptoms": "Child with headaches, bitemporal hemianopsia, growth failure; cystic suprasellar mass.",
+          "etiology": "Rathke pouch remnant tumor.",
+          "diagnostics": "MRI/CT showing calcified suprasellar cystic mass.",
+          "treatment": "Surgery ± radiation; endocrine replacement"
         }
       ]
     },
@@ -491,181 +1086,417 @@
       "num_cards": 59,
       "cards": [
         {
-          "text": "Bartholin Cyst"
+          "text": "Bartholin Cyst",
+          "symptoms": "Posterolateral vulvar mass, dyspareunia, pain if infected.",
+          "etiology": "Obstruction of Bartholin duct ± superinfection.",
+          "diagnostics": "Clinical exam.",
+          "treatment": "Word catheter or marsupialization if symptomatic; abscess drainage + antibiotics if needed."
         },
         {
-          "text": "Condyloma"
+          "text": "Condyloma",
+          "symptoms": "Exophytic vulvar/vaginal warts, pruritus.",
+          "etiology": "Low-risk HPV 6/11 infection.",
+          "diagnostics": "Clinical; biopsy if atypical.",
+          "treatment": "Topical therapy, cryotherapy, or excision."
         },
         {
-          "text": "Lichen Sclerosis"
+          "text": "Lichen Sclerosis",
+          "symptoms": "Thin white pruritic vulvar plaques with atrophy; cancer risk.",
+          "etiology": "Chronic inflammatory dermatosis, often autoimmune.",
+          "diagnostics": "Vulvar biopsy to confirm/exclude neoplasia.",
+          "treatment": "High-potency topical corticosteroid. Biopsy if uncertain."
         },
         {
-          "text": "Lichen Simple Chronicus"
+          "text": "Lichen Simple Chronicus",
+          "symptoms": "Lichenified thickened pruritic vulvar plaques.",
+          "etiology": "Chronic scratching/rubbing cycle.",
+          "diagnostics": "Clinical; biopsy if not classic.",
+          "treatment": "Avoid irritants + topical corticosteroids."
         },
         {
-          "text": "Vulvar Carcinoma"
+          "text": "Vulvar Carcinoma",
+          "symptoms": "Pruritus, vulvar mass/ulcer in older women.",
+          "etiology": "Usually SCC related to HPV or lichen sclerosus.",
+          "diagnostics": "Vulvar biopsy.",
+          "treatment": "Wide local excision ± lymph node assessment."
         },
         {
-          "text": "Extramammary Paget Disease"
+          "text": "Extramammary Paget Disease",
+          "symptoms": "Red eczematous pruritic vulvar plaque in older woman.",
+          "etiology": "Intraepithelial adenocarcinoma, may be associated with underlying malignancy.",
+          "diagnostics": "Biopsy.",
+          "treatment": "Wide local excision; evaluate for associated malignancy."
         },
         {
-          "text": "Adenosis"
+          "text": "Adenosis",
+          "symptoms": "Often asymptomatic or postcoital spotting in DES-exposed women.",
+          "etiology": "Persistence of glandular epithelium in vagina.",
+          "diagnostics": "Speculum exam/biopsy if concerning lesion.",
+          "treatment": "Usually observation."
         },
         {
-          "text": "Clear Cell Adenocarcinoma"
+          "text": "Clear Cell Adenocarcinoma",
+          "symptoms": "Abnormal vaginal bleeding or mass in young woman exposed to DES in utero.",
+          "etiology": "DES-associated malignant vaginal tumor.",
+          "diagnostics": "Biopsy and imaging staging.",
+          "treatment": "Surgery ± radiation/chemotherapy"
         },
         {
-          "text": "Embryonal Rhabdomyosarcoma"
+          "text": "Embryonal Rhabdomyosarcoma",
+          "symptoms": "Grape-like vaginal mass, bleeding in infant/child.",
+          "etiology": "Malignant mesenchymal tumor (sarcoma botryoides).",
+          "diagnostics": "Biopsy.",
+          "treatment": "Surgery + chemotherapy."
         },
         {
-          "text": "Vaginal Carcinoma"
+          "text": "Vaginal Carcinoma",
+          "symptoms": "Postmenopausal bleeding, mass, discharge.",
+          "etiology": "Usually SCC associated with HPV.",
+          "diagnostics": "Biopsy.",
+          "treatment": "Radiation ± surgery depending stage."
         },
         {
-          "text": "HPV"
+          "text": "HPV",
+          "symptoms": "Often asymptomatic; genital warts or cervical dysplasia.",
+          "etiology": "Human papillomavirus infection; high-risk 16/18 cause neoplasia.",
+          "diagnostics": "HPV testing with cervical screening.",
+          "treatment": "Vaccination prevention; lesion-directed therapy. Gold standard: HPV DNA testing for screening contexts."
         },
         {
-          "text": "Cervical Intraepithelial Neoplasia"
+          "text": "Cervical Intraepithelial Neoplasia",
+          "symptoms": "Usually asymptomatic abnormal Pap/HPV screen.",
+          "etiology": "HPV-driven dysplasia of cervical epithelium.",
+          "diagnostics": "Colposcopy with biopsy after abnormal screening.",
+          "treatment": "Ablation or excisional procedure (LEEP/cone) based on grade."
         },
         {
-          "text": "Cervical Carcinoma"
+          "text": "Cervical Carcinoma",
+          "symptoms": "Postcoital bleeding, watery discharge, cervical mass.",
+          "etiology": "Persistent high-risk HPV infection, especially 16/18.",
+          "diagnostics": "Biopsy after abnormal exam/colposcopy; staging clinically with imaging adjuncts.",
+          "treatment": "Surgery if early; chemoradiation if locally advanced."
         },
         {
-          "text": "Asherman Syndrome"
+          "text": "Asherman Syndrome",
+          "symptoms": "Secondary amenorrhea/infertility after D&C or postpartum curettage.",
+          "etiology": "Intrauterine adhesions/scarring.",
+          "diagnostics": "Hysteroscopy is gold standard; HSG/sonohysterography may show adhesions.",
+          "treatment": "Hysteroscopic lysis of adhesions + estrogen therapy."
         },
         {
-          "text": "Anovulatory Cycle"
+          "text": "Anovulatory Cycle",
+          "symptoms": "Irregular bleeding, infertility; no cyclic progesterone effect.",
+          "etiology": "Failure to ovulate (adolescence, perimenopause, PCOS, endocrine disease).",
+          "diagnostics": "History, pregnancy test, TSH/prolactin, cycle evaluation.",
+          "treatment": "Treat cause; cyclic progestin/OCPs for bleeding control."
         },
         {
-          "text": "Acute Endometritis"
+          "text": "Acute Endometritis",
+          "symptoms": "Postpartum/postprocedure fever, uterine tenderness, foul lochia.",
+          "etiology": "Ascending polymicrobial uterine infection.",
+          "diagnostics": "Clinical diagnosis.",
+          "treatment": "Broad-spectrum IV antibiotics."
         },
         {
-          "text": "Chronic Endometritis"
+          "text": "Chronic Endometritis",
+          "symptoms": "Abnormal bleeding, pelvic pain, infertility.",
+          "etiology": "Persistent low-grade endometrial infection, often postpartum or with retained tissue/IUD.",
+          "diagnostics": "Endometrial biopsy showing plasma cells.",
+          "treatment": "Antibiotics and treat underlying cause."
         },
         {
-          "text": "Endometrial Polyp"
+          "text": "Endometrial Polyp",
+          "symptoms": "Intermenstrual or postmenopausal bleeding.",
+          "etiology": "Localized overgrowth of endometrial glands/stroma.",
+          "diagnostics": "TVUS/sonohysterography; hysteroscopy confirms.",
+          "treatment": "Hysteroscopic polypectomy"
         },
         {
-          "text": "Endometriosis"
+          "text": "Endometriosis",
+          "symptoms": "Dysmenorrhea, dyspareunia, infertility, cyclic pelvic pain.",
+          "etiology": "Ectopic endometrial glands/stroma, likely retrograde menstruation.",
+          "diagnostics": "Laparoscopy is gold standard; TVUS for endometriomas.",
+          "treatment": "NSAIDs/hormonal suppression; laparoscopic excision if severe/infertility."
         },
         {
-          "text": "Endometrial Hyperplasia"
+          "text": "Endometrial Hyperplasia",
+          "symptoms": "Abnormal uterine bleeding; cancer precursor.",
+          "etiology": "Unopposed estrogen (obesity, anovulation, estrogen therapy).",
+          "diagnostics": "Endometrial biopsy is gold standard.",
+          "treatment": "Progestin therapy or hysterectomy if atypia/complex disease."
         },
         {
-          "text": "Endometrial Carcinoma"
+          "text": "Endometrial Carcinoma",
+          "symptoms": "Postmenopausal bleeding.",
+          "etiology": "Type I: unopposed estrogen/endometrioid; Type II: serous in atrophic endometrium.",
+          "diagnostics": "Endometrial biopsy.",
+          "treatment": "Total hysterectomy with staging ± adjuvant therapy"
         },
         {
-          "text": "Leiomyoma (fibroids)"
+          "text": "Leiomyoma (fibroids)",
+          "symptoms": "Menorrhagia, pelvic pressure, enlarged irregular uterus.",
+          "etiology": "Benign estrogen-sensitive smooth muscle tumor.",
+          "diagnostics": "Pelvic US.",
+          "treatment": "Observe, hormonal therapy, uterine artery embolization, or myomectomy/hysterectomy."
         },
         {
-          "text": "Leiomyosarcoma"
+          "text": "Leiomyosarcoma",
+          "symptoms": "Rapidly enlarging postmenopausal uterine mass, bleeding, pain.",
+          "etiology": "Malignant smooth muscle tumor, usually de novo.",
+          "diagnostics": "Imaging suggests mass but diagnosis by pathology after surgery.",
+          "treatment": "Total hysterectomy; avoid morcellation."
         },
         {
-          "text": "Polycystic Ovarian Disease (PCOD)"
+          "text": "Polycystic Ovarian Disease (PCOD)",
+          "symptoms": "Oligo/anovulation, hirsutism, acne, obesity, infertility.",
+          "etiology": "Insulin resistance and hyperandrogenism causing chronic anovulation.",
+          "diagnostics": "Rotterdam criteria after excluding mimics.",
+          "treatment": "Weight loss, OCPs, metformin; letrozole for fertility"
         },
         {
-          "text": "Surface Epithelial Tumors"
+          "text": "Surface Epithelial Tumors",
+          "symptoms": "Adnexal mass, bloating, early satiety, ascites in ovarian cancer.",
+          "etiology": "Ovarian serous/mucinous/endometrioid tumors from surface epithelium.",
+          "diagnostics": "TVUS + CA-125 risk assessment; pathology confirms.",
+          "treatment": "Surgical staging/debulking ± platinum chemotherapy."
         },
         {
-          "text": "Germ Cell Tumors"
+          "text": "Germ Cell Tumors",
+          "symptoms": "Pelvic mass in young women; torsion or hormone/tumor-marker manifestations.",
+          "etiology": "Ovarian tumors from germ cells (teratoma, dysgerminoma, yolk sac, etc.).",
+          "diagnostics": "US and tumor markers; pathology confirms.",
+          "treatment": "Fertility-sparing surgery ± chemotherapy depending subtype."
         },
         {
-          "text": "Sex cord-stromal tumors"
+          "text": "Sex cord-stromal tumors",
+          "symptoms": "Pelvic mass with estrogen or androgen effects.",
+          "etiology": "Granulosa/theca/Sertoli-Leydig cell tumors.",
+          "diagnostics": "US, inhibin/AFP/testosterone depending type; pathology confirms.",
+          "treatment": "Surgical removal ± chemo if malignant."
         },
         {
-          "text": "Ectopic Pregnancy"
+          "text": "Ectopic Pregnancy",
+          "symptoms": "Amenorrhea, pelvic pain, vaginal bleeding; ruptured cases cause shock.",
+          "etiology": "Implantation outside uterus, usually fallopian tube.",
+          "diagnostics": "Serial beta-hCG and transvaginal US are gold standard.",
+          "treatment": "Methotrexate if stable/unruptured; surgery if rupture or contraindications."
         },
         {
-          "text": "Spontaneous Abortion"
+          "text": "Spontaneous Abortion",
+          "symptoms": "Vaginal bleeding/cramping before 20 weeks.",
+          "etiology": "Chromosomal abnormalities most common.",
+          "diagnostics": "Pelvic exam, beta-hCG, transvaginal US.",
+          "treatment": "Expectant, medical (misoprostol), or uterine evacuation based on type/stability."
         },
         {
-          "text": "Placenta Previa"
+          "text": "Placenta Previa",
+          "symptoms": "Painless third-trimester bleeding.",
+          "etiology": "Placenta overlies cervical os.",
+          "diagnostics": "Transabdominal/transvaginal ultrasound is gold standard.",
+          "treatment": "Pelvic rest, cesarean delivery if persistent/bleeding severe."
         },
         {
-          "text": "Placental Abruption"
+          "text": "Placental Abruption",
+          "symptoms": "Painful vaginal bleeding, uterine tenderness, fetal distress.",
+          "etiology": "Premature placental separation, often from HTN/cocaine/trauma.",
+          "diagnostics": "Clinical diagnosis; US may miss it.",
+          "treatment": "Stabilize and deliver if maternal/fetal compromise"
         },
         {
-          "text": "Placental Accreta"
+          "text": "Placental Accreta",
+          "symptoms": "Postpartum hemorrhage with retained placenta; prior C-section risk.",
+          "etiology": "Abnormal placental adherence into myometrium due to defective decidua.",
+          "diagnostics": "Prenatal US +/- MRI.",
+          "treatment": "Planned cesarean hysterectomy often definitive. Gold standard: ultrasound."
         },
         {
-          "text": "Preeclampsia"
+          "text": "Preeclampsia",
+          "symptoms": "HTN after 20 weeks with proteinuria or end-organ dysfunction.",
+          "etiology": "Abnormal placentation causing endothelial dysfunction.",
+          "diagnostics": "BP + urine protein/labs.",
+          "treatment": "Delivery is definitive treatment; magnesium sulfate and BP control when indicated."
         },
         {
-          "text": "Sudden Infant Death Syndrome"
+          "text": "Sudden Infant Death Syndrome",
+          "symptoms": "Unexpected infant death during sleep with no other cause.",
+          "etiology": "Multifactorial; impaired arousal + prone sleep risk.",
+          "diagnostics": "Diagnosis of exclusion after autopsy/investigation.",
+          "treatment": "Prevention with safe sleep practices."
         },
         {
-          "text": "Hydatidiform Mole"
+          "text": "Hydatidiform Mole",
+          "symptoms": "First-trimester bleeding, markedly high beta-hCG, enlarged uterus, hyperemesis.",
+          "etiology": "Abnormal fertilization causing complete or partial molar pregnancy.",
+          "diagnostics": "Ultrasound snowstorm appearance and pathology.",
+          "treatment": "Suction curettage with serial beta-hCG follow-up"
         },
         {
-          "text": "Paget's Disease of the Breast"
+          "text": "Paget's Disease of the Breast",
+          "symptoms": "Eczematous changes of nipple/areola, possible underlying mass.",
+          "etiology": "Underlying DCIS or invasive carcinoma involving nipple skin.",
+          "diagnostics": "Punch biopsy of nipple + breast imaging.",
+          "treatment": "Treat underlying breast cancer."
         },
         {
-          "text": "Acute Mastitis"
+          "text": "Acute Mastitis",
+          "symptoms": "Painful erythematous breast, fever in lactating woman.",
+          "etiology": "Milk stasis with Staph aureus infection.",
+          "diagnostics": "Clinical; US if abscess suspected.",
+          "treatment": "Continue milk drainage + anti-staphylococcal antibiotics."
         },
         {
-          "text": "Intraductal Papilloma"
+          "text": "Intraductal Papilloma",
+          "symptoms": "Bloody nipple discharge, subareolar mass.",
+          "etiology": "Benign papillary lesion in lactiferous duct.",
+          "diagnostics": "Duct imaging/US; excisional biopsy confirms.",
+          "treatment": "Surgical excision."
         },
         {
-          "text": "papillary carcinoma"
+          "text": "papillary carcinoma",
+          "symptoms": "Palpable breast mass or mammographic finding with papillary histology.",
+          "etiology": "Rare malignant papillary breast neoplasm.",
+          "diagnostics": "Core needle biopsy.",
+          "treatment": "Surgical excision ± adjuvant therapy based on staging."
         },
         {
-          "text": "medullary carcinoma"
+          "text": "medullary carcinoma",
+          "symptoms": "Breast mass; often triple-negative with BRCA1 association.",
+          "etiology": "Poorly differentiated breast carcinoma with lymphoplasmacytic infiltrate.",
+          "diagnostics": "Core needle biopsy.",
+          "treatment": "Surgery ± systemic therapy per receptor status/stage."
         },
         {
-          "text": "lobular carcinoma in situ"
+          "text": "lobular carcinoma in situ",
+          "symptoms": "Usually incidental on biopsy; marker of increased bilateral breast cancer risk.",
+          "etiology": "Clonal proliferation of lobular cells; loss of E-cadherin.",
+          "diagnostics": "Core biopsy/pathology.",
+          "treatment": "Surveillance, risk-reduction endocrine therapy, sometimes bilateral prophylaxis."
         },
         {
-          "text": "ductal carcinoma in situ"
+          "text": "ductal carcinoma in situ",
+          "symptoms": "Usually mammographic microcalcifications, no stromal invasion.",
+          "etiology": "In situ malignant proliferation within ducts.",
+          "diagnostics": "Core needle biopsy after imaging.",
+          "treatment": "Breast-conserving surgery + radiation or mastectomy; endocrine therapy if ER+."
         },
         {
-          "text": "Hypospadias"
+          "text": "Hypospadias",
+          "symptoms": "Ventral urethral opening, chordee, hooded foreskin.",
+          "etiology": "Abnormal urethral fold fusion.",
+          "diagnostics": "Clinical exam.",
+          "treatment": "Surgical correction; avoid circumcision initially."
         },
         {
-          "text": "Epispadias"
+          "text": "Epispadias",
+          "symptoms": "Dorsal urethral opening, often with exstrophy.",
+          "etiology": "Defective genital tubercle positioning.",
+          "diagnostics": "Clinical exam.",
+          "treatment": "Surgical repair."
         },
         {
-          "text": "Condyloma Acuminatum"
+          "text": "Condyloma Acuminatum",
+          "symptoms": "Exophytic penile/anogenital warts.",
+          "etiology": "HPV 6/11 infection.",
+          "diagnostics": "Clinical.",
+          "treatment": "Topical agents, cryotherapy, excision"
         },
         {
-          "text": "Lymphogranuloma Venereum"
+          "text": "Lymphogranuloma Venereum",
+          "symptoms": "Painful inguinal LAD, genital ulcer/proctocolitis.",
+          "etiology": "Chlamydia trachomatis L1-L3.",
+          "diagnostics": "NAAT for chlamydia with compatible syndrome.",
+          "treatment": "Doxycycline. Gold standard: NAAT."
         },
         {
-          "text": "Squamous Cell Carcinoma of the Penis"
+          "text": "Squamous Cell Carcinoma of the Penis",
+          "symptoms": "Penile ulcer/mass, discharge, phimosis, inguinal nodes.",
+          "etiology": "HPV 16/18, smoking, poor hygiene, uncircumcised state.",
+          "diagnostics": "Biopsy.",
+          "treatment": "Surgical excision ± lymph node dissection/chemoradiation."
         },
         {
-          "text": "Cryptorchidism"
+          "text": "Cryptorchidism",
+          "symptoms": "Undescended testis; infertility/torsion/cancer risk.",
+          "etiology": "Failure of testicular descent.",
+          "diagnostics": "Clinical; imaging usually not needed if palpable.",
+          "treatment": "Orchiopexy by 6-18 months."
         },
         {
-          "text": "Orchitis"
+          "text": "Orchitis",
+          "symptoms": "Testicular pain/swelling, fever.",
+          "etiology": "Mumps virus or bacterial epididymo-orchitis.",
+          "diagnostics": "Clinical; US to exclude torsion.",
+          "treatment": "Supportive for mumps; antibiotics if bacterial"
         },
         {
-          "text": "Testicular Torsion"
+          "text": "Testicular Torsion",
+          "symptoms": "Sudden severe unilateral scrotal pain, high-riding testis, absent cremasteric reflex.",
+          "etiology": "Twisting of spermatic cord causing ischemia.",
+          "diagnostics": "Clinical emergency; Doppler US if uncertain but do not delay.",
+          "treatment": "Immediate surgical detorsion and bilateral orchiopexy."
         },
         {
-          "text": "Varicocele"
+          "text": "Varicocele",
+          "symptoms": "Bag of worms scrotal mass, worse standing; infertility; usually left-sided.",
+          "etiology": "Dilated pampiniform plexus from venous incompetence.",
+          "diagnostics": "Clinical; scrotal US if uncertain.",
+          "treatment": "Observation or surgical ligation/embolization if pain/infertility."
         },
         {
-          "text": "Hydrocele"
+          "text": "Hydrocele",
+          "symptoms": "Painless scrotal swelling that transilluminates.",
+          "etiology": "Patent processus vaginalis or fluid collection.",
+          "diagnostics": "Clinical ± scrotal US.",
+          "treatment": "Observation in infants; surgery if persistent/symptomatic."
         },
         {
-          "text": "Seminoma"
+          "text": "Seminoma",
+          "symptoms": "Painless testicular mass; may have mild hCG elevation.",
+          "etiology": "Germ cell tumor, radiosensitive.",
+          "diagnostics": "Scrotal US, tumor markers, radical inguinal orchiectomy for diagnosis.",
+          "treatment": "Orchiectomy ± radiation/chemotherapy by stage."
         },
         {
-          "text": "Yolk Sack Tumor"
+          "text": "Yolk Sack Tumor",
+          "symptoms": "Painless testicular mass in child/young man; elevated AFP.",
+          "etiology": "Malignant germ cell tumor.",
+          "diagnostics": "Scrotal US and AFP; orchiectomy pathology.",
+          "treatment": "Radical orchiectomy + chemotherapy if needed"
         },
         {
-          "text": "Sex cord-stromal tumors"
+          "text": "Sex cord-stromal tumors",
+          "symptoms": "Testicular mass with endocrine findings (precocious puberty, gynecomastia).",
+          "etiology": "Leydig/Sertoli cell tumors.",
+          "diagnostics": "US and hormone markers; pathology confirms.",
+          "treatment": "Radical orchiectomy."
         },
         {
-          "text": "Acute Prostatis"
+          "text": "Acute Prostatis",
+          "symptoms": "Fever, dysuria, tender boggy prostate, pelvic pain, urinary retention.",
+          "etiology": "Usually gram-negative ascending infection.",
+          "diagnostics": "UA/urine culture",
+          "treatment": "Fluoroquinolone/TMP-SMX; hospitalize if septic/retention."
         },
         {
-          "text": "Chronic Prostatitis"
+          "text": "Chronic Prostatitis",
+          "symptoms": "Chronic pelvic pain, dysuria, recurrent UTIs, painful ejaculation.",
+          "etiology": "Chronic bacterial infection or chronic pelvic pain syndrome.",
+          "diagnostics": "Urine culture, symptom-based evaluation.",
+          "treatment": "Prolonged antibiotics if bacterial; alpha-blockers/NSAIDs."
         },
         {
-          "text": "Benign Prostatic Hyperplasia (BPH)"
+          "text": "Benign Prostatic Hyperplasia (BPH)",
+          "symptoms": "Hesitancy, weak stream, nocturia, incomplete emptying.",
+          "etiology": "Age-related DHT-driven periurethral stromal/glandular hyperplasia.",
+          "diagnostics": "Clinical + urinalysis; postvoid residual/PSA as indicated.",
+          "treatment": "Alpha-1 blocker; 5-alpha-reductase inhibitor for larger prostates; TURP is gold standard procedure."
         },
         {
-          "text": "Prostate Adenocarcinoma"
+          "text": "Prostate Adenocarcinoma",
+          "symptoms": "Often asymptomatic; urinary symptoms, bone pain if metastatic.",
+          "etiology": "Malignant prostate acinar cells; age, family history",
+          "diagnostics": "PSA + MRI-guided/core biopsy for diagnosis.",
+          "treatment": "Active surveillance if low-risk; prostatectomy/radiation ± androgen deprivation depending stage"
         }
       ]
     },
@@ -674,76 +1505,172 @@
       "num_cards": 24,
       "cards": [
         {
-          "text": "Atopic (Eczematous Dermatitis)"
+          "text": "Atopic (Eczematous Dermatitis)",
+          "symptoms": "Pruritic eczematous patches in flexures, xerosis, atopic history.",
+          "etiology": "Chronic inflammatory skin disease with barrier dysfunction and Th2 predominance.",
+          "diagnostics": "Clinical diagnosis.",
+          "treatment": "Emollients + topical corticosteroids; topical calcineurin inhibitors if needed. Gold standard: skin hydration plus topical steroids."
         },
         {
-          "text": "Contact Dermatitis"
+          "text": "Contact Dermatitis",
+          "symptoms": "Pruritic erythematous rash at exposure site; vesicles if acute.",
+          "etiology": "Irritant injury or type IV hypersensitivity allergen exposure.",
+          "diagnostics": "Clinical; patch testing for allergic type.",
+          "treatment": "Avoid trigger; topical steroids"
         },
         {
-          "text": "Acne Vulgaris"
+          "text": "Acne Vulgaris",
+          "symptoms": "Comedones, papules/pustules, nodules on face/chest/back.",
+          "etiology": "Follicular plugging, sebum, Cutibacterium acnes, inflammation.",
+          "diagnostics": "Clinical diagnosis.",
+          "treatment": "Topical retinoid/benzoyl peroxide; oral antibiotics, OCPs, isotretinoin for severe disease."
         },
         {
-          "text": "Psoriasis"
+          "text": "Psoriasis",
+          "symptoms": "Well-demarcated erythematous plaques with silvery scale on extensor surfaces; nail pitting.",
+          "etiology": "Immune-mediated keratinocyte hyperproliferation (Th17).",
+          "diagnostics": "Clinical; biopsy if uncertain.",
+          "treatment": "Topical steroids/vitamin D analogs; systemic biologics for moderate-severe disease."
         },
         {
-          "text": "Lichen Planus"
+          "text": "Lichen Planus",
+          "symptoms": "Pruritic purple polygonal planar papules, Wickham striae; oral lesions possible.",
+          "etiology": "T-cell mediated inflammatory dermatosis, often idiopathic or HCV-associated.",
+          "diagnostics": "Clinical/biopsy.",
+          "treatment": "Topical corticosteroids"
         },
         {
-          "text": "Pemphigus Vulgaris"
+          "text": "Pemphigus Vulgaris",
+          "symptoms": "Painful flaccid bullae/erosions, oral mucosal involvement, +Nikolsky.",
+          "etiology": "IgG against desmoglein causing intraepidermal acantholysis.",
+          "diagnostics": "Biopsy with direct immunofluorescence is gold standard.",
+          "treatment": "Systemic steroids + rituximab/immunosuppression."
         },
         {
-          "text": "Bullous Pemphigoid"
+          "text": "Bullous Pemphigoid",
+          "symptoms": "Tense pruritic bullae in elderly, mucosa usually spared.",
+          "etiology": "IgG against hemidesmosomes/BP180/BP230 causing subepidermal split.",
+          "diagnostics": "Biopsy with direct immunofluorescence.",
+          "treatment": "High-potency topical or systemic steroids"
         },
         {
-          "text": "Dermatitis Herpetiformis"
+          "text": "Dermatitis Herpetiformis",
+          "symptoms": "Intensely pruritic grouped papules/vesicles on extensor surfaces.",
+          "etiology": "IgA deposition in dermal papillae due to celiac disease/gluten sensitivity.",
+          "diagnostics": "Skin biopsy with granular IgA on DIF.",
+          "treatment": "Gluten-free diet + dapsone."
         },
         {
-          "text": "Erythema Multiforme"
+          "text": "Erythema Multiforme",
+          "symptoms": "Target lesions on extremities; may involve mucosa if major.",
+          "etiology": "Immune reaction often triggered by HSV or medications.",
+          "diagnostics": "Clinical diagnosis.",
+          "treatment": "Treat trigger/supportive care."
         },
         {
-          "text": "Seborrheic Keratosis"
+          "text": "Seborrheic Keratosis",
+          "symptoms": "Stuck-on waxy brown papules in older adults.",
+          "etiology": "Benign epidermal proliferation.",
+          "diagnostics": "Clinical; biopsy if atypical.",
+          "treatment": "Reassurance or cryotherapy/curettage if bothersome."
         },
         {
-          "text": "Acanthosis Nigricans"
+          "text": "Acanthosis Nigricans",
+          "symptoms": "Velvety hyperpigmented plaques in axilla/neck.",
+          "etiology": "Insulin resistance/obesity; can be paraneoplastic (gastric adenocarcinoma).",
+          "diagnostics": "Clinical; screen for diabetes or malignancy if atypical.",
+          "treatment": "Treat underlying cause/weight loss"
         },
         {
-          "text": "Basal Cell Carcinoma"
+          "text": "Basal Cell Carcinoma",
+          "symptoms": "Pearly papule with telangiectasias/rolled border, ulceration.",
+          "etiology": "UV-induced malignant basal cells; local invasion, rare metastasis.",
+          "diagnostics": "Skin biopsy.",
+          "treatment": "Surgical excision or Mohs for high-risk/cosmetic sites."
         },
         {
-          "text": "Squamous Cell Carcinoma"
+          "text": "Squamous Cell Carcinoma",
+          "symptoms": "Scaly erythematous papule/plaque or ulcer on sun-exposed skin.",
+          "etiology": "UV damage; risk with chronic wounds/immunosuppression.",
+          "diagnostics": "Skin biopsy.",
+          "treatment": "Excision/Mohs depending risk."
         },
         {
-          "text": "Vitiligo"
+          "text": "Vitiligo",
+          "symptoms": "Well-demarcated depigmented macules/patches.",
+          "etiology": "Autoimmune destruction of melanocytes.",
+          "diagnostics": "Clinical diagnosis.",
+          "treatment": "Topical steroids/calcineurin inhibitors, phototherapy."
         },
         {
-          "text": "Albinism"
+          "text": "Albinism",
+          "symptoms": "Diffuse hypopigmentation, visual problems, increased skin cancer risk.",
+          "etiology": "Inherited defect in melanin synthesis, often tyrosinase deficiency.",
+          "diagnostics": "Clinical/genetic testing.",
+          "treatment": "Sun protection, vision support."
         },
         {
-          "text": "Freckle (Ephelis)"
+          "text": "Freckle (Ephelis)",
+          "symptoms": "Small tan-brown macules accentuated by sun exposure.",
+          "etiology": "Localized increased melanin without increased melanocytes.",
+          "diagnostics": "Clinical.",
+          "treatment": "Sun protection; benign."
         },
         {
-          "text": "Melasma"
+          "text": "Melasma",
+          "symptoms": "Symmetric hyperpigmented facial patches, often in pregnancy/OCP use.",
+          "etiology": "UV exposure plus hormonal stimulation of melanogenesis.",
+          "diagnostics": "Clinical.",
+          "treatment": "Sun protection + hydroquinone/retinoids/chemical peels."
         },
         {
-          "text": "Nevus (Mole)"
+          "text": "Nevus (Mole)",
+          "symptoms": "Symmetric uniform pigmented lesion.",
+          "etiology": "Benign melanocytic proliferation.",
+          "diagnostics": "Clinical/dermoscopy; biopsy if ABCDE changes.",
+          "treatment": "Observation or excision if suspicious."
         },
         {
-          "text": "Melanoma"
+          "text": "Melanoma",
+          "symptoms": "ABCDE changes, new/changing pigmented lesion, possible nodal spread.",
+          "etiology": "Malignant melanocyte neoplasm linked to UV and dysplastic nevi.",
+          "diagnostics": "Excisional biopsy with Breslow depth.",
+          "treatment": "Wide local excision ± sentinel node biopsy; immunotherapy for advanced disease."
         },
         {
-          "text": "Impetigo"
+          "text": "Impetigo",
+          "symptoms": "Honey-colored crusted lesions, common in children.",
+          "etiology": "Superficial Staph aureus or GAS infection.",
+          "diagnostics": "Clinical; culture if refractory.",
+          "treatment": "Topical mupirocin for limited disease; oral antibiotics if extensive."
         },
         {
-          "text": "Cellulitis"
+          "text": "Cellulitis",
+          "symptoms": "Warm erythematous tender expanding skin infection, fever.",
+          "etiology": "Strep pyogenes or Staph aureus entering through skin break.",
+          "diagnostics": "Clinical; US if abscess concern.",
+          "treatment": "Oral/IV antibiotics based on severity/MRSA risk."
         },
         {
-          "text": "Scalded Skin Syndrome"
+          "text": "Scalded Skin Syndrome",
+          "symptoms": "Diffuse tenderness, fever, superficial desquamation, +Nikolsky in child.",
+          "etiology": "Exfoliative toxin-producing Staph aureus.",
+          "diagnostics": "Clinical.",
+          "treatment": "IV anti-staphylococcal antibiotics and supportive care."
         },
         {
-          "text": "Verruca (Wart)"
+          "text": "Verruca (Wart)",
+          "symptoms": "Rough hyperkeratotic papules.",
+          "etiology": "HPV infection of keratinocytes.",
+          "diagnostics": "Clinical.",
+          "treatment": "Salicylic acid or cryotherapy."
         },
         {
-          "text": "Molluscum Contagiosum"
+          "text": "Molluscum Contagiosum",
+          "symptoms": "Umbilicated pearly papules.",
+          "etiology": "Poxvirus infection.",
+          "diagnostics": "Clinical.",
+          "treatment": "Observation or curettage/cryotherapy if bothersome."
         }
       ]
     },
@@ -752,229 +1679,529 @@
       "num_cards": 75,
       "cards": [
         {
-          "text": "Cleft Lip/Palate"
+          "text": "Cleft Lip/Palate",
+          "symptoms": "Feeding difficulty, nasal regurgitation, recurrent otitis, speech issues.",
+          "etiology": "Failure of fusion of facial processes/palatine shelves.",
+          "diagnostics": "Prenatal/postnatal exam.",
+          "treatment": "Surgical repair with feeding/speech support."
         },
         {
-          "text": "Apthous Ulcer"
+          "text": "Apthous Ulcer",
+          "symptoms": "Painful shallow oral ulcers with erythematous halo.",
+          "etiology": "Idiopathic recurrent aphthous stomatitis; stress, minor trauma, IBD/celiac associations.",
+          "diagnostics": "Clinical diagnosis.",
+          "treatment": "Topical corticosteroids and supportive care"
         },
         {
-          "text": "Behcet Syndome"
+          "text": "Behcet Syndome",
+          "symptoms": "Recurrent oral/genital ulcers, uveitis, erythema nodosum.",
+          "etiology": "Immune-mediated vasculitis.",
+          "diagnostics": "Clinical diagnosis.",
+          "treatment": "Colchicine, steroids, immunosuppressants/biologics as needed."
         },
         {
-          "text": "Oral Herpes"
+          "text": "Oral Herpes",
+          "symptoms": "Painful grouped vesicles/ulcers on lips/oral mucosa.",
+          "etiology": "HSV-1 infection.",
+          "diagnostics": "Clinical; PCR if needed.",
+          "treatment": "Acyclovir/valacyclovir."
         },
         {
-          "text": "Squamous Cell Carcinoma"
+          "text": "Squamous Cell Carcinoma",
+          "symptoms": "Oral ulcer/mass, dysphagia, weight loss, tobacco/alcohol risk.",
+          "etiology": "Malignant squamous neoplasm of oral cavity.",
+          "diagnostics": "Biopsy.",
+          "treatment": "Surgery ± radiation/chemo."
         },
         {
-          "text": "Mumps"
+          "text": "Mumps",
+          "symptoms": "Painful parotid swelling, fever, orchitis/meningitis possible.",
+          "etiology": "Mumps virus infection.",
+          "diagnostics": "Clinical or PCR/serology.",
+          "treatment": "Supportive care; MMR prevention."
         },
         {
-          "text": "Sialadenitis"
+          "text": "Sialadenitis",
+          "symptoms": "Painful swollen salivary gland, worse with meals, purulent discharge.",
+          "etiology": "Obstruction and/or bacterial infection, often Staph aureus.",
+          "diagnostics": "Clinical; US if stone/abscess suspected.",
+          "treatment": "Hydration, sialogogues, massage, antibiotics if bacterial."
         },
         {
-          "text": "Pleomorphic Adenoma"
+          "text": "Pleomorphic Adenoma",
+          "symptoms": "Painless mobile parotid mass.",
+          "etiology": "Benign mixed salivary gland tumor.",
+          "diagnostics": "FNA and imaging.",
+          "treatment": "Surgical excision."
         },
         {
-          "text": "Warthin Tumor"
+          "text": "Warthin Tumor",
+          "symptoms": "Painless parotid tail mass in older smoker.",
+          "etiology": "Benign cystic papillary salivary tumor with lymphoid stroma.",
+          "diagnostics": "FNA/imaging.",
+          "treatment": "Surgical excision or observation."
         },
         {
-          "text": "Mucoepidermoid Carcinoma"
+          "text": "Mucoepidermoid Carcinoma",
+          "symptoms": "Parotid mass +/- facial nerve weakness.",
+          "etiology": "Malignant salivary gland tumor.",
+          "diagnostics": "Biopsy/FNA and imaging.",
+          "treatment": "Surgical resection ± radiation."
         },
         {
-          "text": "Tracheoesophageal Fistula"
+          "text": "Tracheoesophageal Fistula",
+          "symptoms": "Newborn choking/cyanosis with feeds; NG tube cannot pass if esophageal atresia.",
+          "etiology": "Abnormal tracheoesophageal septation.",
+          "diagnostics": "Prenatal/polyhydramnios; postnatal inability to pass tube + x-ray.",
+          "treatment": "Surgical repair"
         },
         {
-          "text": "Esophageal Web"
+          "text": "Esophageal Web",
+          "symptoms": "Intermittent dysphagia, iron deficiency in Plummer-Vinson syndrome.",
+          "etiology": "Thin mucosal membrane in upper esophagus.",
+          "diagnostics": "Barium swallow or endoscopy.",
+          "treatment": "Endoscopic dilation and iron replacement"
         },
         {
-          "text": "Zenker Diverticulum"
+          "text": "Zenker Diverticulum",
+          "symptoms": "Dysphagia, regurgitation of undigested food, halitosis, aspiration.",
+          "etiology": "False diverticulum through Killian triangle from cricopharyngeal dysfunction.",
+          "diagnostics": "Barium swallow is gold standard.",
+          "treatment": "Endoscopic/surgical diverticulotomy."
         },
         {
-          "text": "Mallory-Weiss Syndrome"
+          "text": "Mallory-Weiss Syndrome",
+          "symptoms": "Hematemesis after forceful retching/vomiting.",
+          "etiology": "Mucosal tear at gastroesophageal junction.",
+          "diagnostics": "Upper endoscopy.",
+          "treatment": "Supportive/endoscopic therapy if bleeding persists"
         },
         {
-          "text": "Esophageal Varices"
+          "text": "Esophageal Varices",
+          "symptoms": "Massive upper GI bleed in portal hypertension.",
+          "etiology": "Collateral veins from cirrhosis/portal HTN.",
+          "diagnostics": "Upper endoscopy is gold standard.",
+          "treatment": "Acute: octreotide + band ligation + antibiotics; beta-blocker for prevention."
         },
         {
-          "text": "Achalasia"
+          "text": "Achalasia",
+          "symptoms": "Progressive dysphagia to solids and liquids, regurgitation, weight loss.",
+          "etiology": "Failure of LES relaxation from myenteric plexus degeneration; Chagas secondary.",
+          "diagnostics": "Esophageal manometry is gold standard; bird-beak on barium swallow.",
+          "treatment": "Pneumatic dilation, Heller myotomy, or POEM; botox if poor candidate."
         },
         {
-          "text": "Gastroesophageal Reflux Disease"
+          "text": "Gastroesophageal Reflux Disease",
+          "symptoms": "Heartburn, regurgitation, worse after meals/lying down.",
+          "etiology": "Incompetent LES/transient relaxations.",
+          "diagnostics": "Clinical; endoscopy if alarm symptoms.",
+          "treatment": "PPI is gold-standard therapy."
         },
         {
-          "text": "Barrett Esophagus"
+          "text": "Barrett Esophagus",
+          "symptoms": "Chronic GERD with intestinal metaplasia; usually asymptomatic beyond reflux.",
+          "etiology": "Complication of chronic acid exposure.",
+          "diagnostics": "Upper endoscopy with biopsy is gold standard.",
+          "treatment": "Long-term PPI; endoscopic eradication for dysplasia."
         },
         {
-          "text": "Esophageal Carcinoma"
+          "text": "Esophageal Carcinoma",
+          "symptoms": "Progressive dysphagia, weight loss, odynophagia.",
+          "etiology": "SCC from smoking/alcohol or adenocarcinoma from Barrett/GERD.",
+          "diagnostics": "Upper endoscopy with biopsy is gold standard.",
+          "treatment": "Esophagectomy/chemoradiation depending stage."
         },
         {
-          "text": "Gastroschisis"
+          "text": "Gastroschisis",
+          "symptoms": "Newborn with bowel protruding through abdominal wall, no covering sac.",
+          "etiology": "Failure of abdominal wall closure, usually right of umbilicus.",
+          "diagnostics": "Prenatal US or postnatal exam.",
+          "treatment": "Surgical repair."
         },
         {
-          "text": "Omphalocele"
+          "text": "Omphalocele",
+          "symptoms": "Midline herniation of abdominal contents covered by membrane.",
+          "etiology": "Failure of gut return to abdomen; associated with other anomalies.",
+          "diagnostics": "Prenatal US or postnatal exam.",
+          "treatment": "Surgical repair after stabilization."
         },
         {
-          "text": "Pyloric Stenosis"
+          "text": "Pyloric Stenosis",
+          "symptoms": "Projectile nonbilious vomiting, hungry baby, palpable olive.",
+          "etiology": "Hypertrophy of pyloric muscle.",
+          "diagnostics": "Ultrasound is gold standard.",
+          "treatment": "IV fluids/electrolyte correction then pyloromyotomy."
         },
         {
-          "text": "Acute Gastritis"
+          "text": "Acute Gastritis",
+          "symptoms": "Epigastric pain, nausea, possible bleeding.",
+          "etiology": "NSAIDs, alcohol, stress, bile reflux, infections.",
+          "diagnostics": "Usually clinical; endoscopy if severe/bleeding.",
+          "treatment": "Remove cause, PPI/H2 blocker."
         },
         {
-          "text": "Chronic Gastritis"
+          "text": "Chronic Gastritis",
+          "symptoms": "Dyspepsia or asymptomatic; may cause ulcers, anemia.",
+          "etiology": "H pylori or autoimmune gastritis most common.",
+          "diagnostics": "Endoscopy with biopsy; H pylori testing.",
+          "treatment": "Eradicate H pylori; B12 replacement if autoimmune."
         },
         {
-          "text": "Peptic Ulcer Disease"
+          "text": "Peptic Ulcer Disease",
+          "symptoms": "Epigastric burning pain, melena, perforation risk.",
+          "etiology": "H pylori or NSAIDs.",
+          "diagnostics": "Upper endoscopy is gold standard; H pylori testing.",
+          "treatment": "PPI and eradicate H pylori; stop NSAIDs."
         },
         {
-          "text": "Gastric Carcinoma"
+          "text": "Gastric Carcinoma",
+          "symptoms": "Weight loss, early satiety, Virchow node, anemia.",
+          "etiology": "Usually adenocarcinoma linked to H pylori, smoking, nitrosamines.",
+          "diagnostics": "Upper endoscopy with biopsy is gold standard.",
+          "treatment": "Gastrectomy ± perioperative chemo."
         },
         {
-          "text": "Duodenal Atresia"
+          "text": "Duodenal Atresia",
+          "symptoms": "Bilious vomiting in neonate, no abdominal distention; Down association.",
+          "etiology": "Failure of duodenal recanalization.",
+          "diagnostics": "Prenatal/postnatal x-ray double-bubble sign.",
+          "treatment": "Surgical repair."
         },
         {
-          "text": "Meckel Diverticulum"
+          "text": "Meckel Diverticulum",
+          "symptoms": "Painless lower GI bleeding, obstruction, diverticulitis in child.",
+          "etiology": "Persistent vitelline duct; may contain ectopic gastric tissue.",
+          "diagnostics": "Technetium-99m pertechnetate scan is gold standard.",
+          "treatment": "Surgical resection if symptomatic."
         },
         {
-          "text": "Volvulus"
+          "text": "Volvulus",
+          "symptoms": "Severe abdominal pain/distention, bilious vomiting, obstruction, ischemia risk.",
+          "etiology": "Bowel twists on mesentery; midgut malrotation or sigmoid redundancy.",
+          "diagnostics": "Abdominal imaging (upper GI series for malrotation; x-ray/CT for sigmoid).",
+          "treatment": "Urgent detorsion/surgery."
         },
         {
-          "text": "Intussesception"
+          "text": "Intussesception",
+          "symptoms": "Intermittent colicky pain, currant-jelly stools, sausage mass in infant.",
+          "etiology": "Telescoping bowel, often idiopathic after lymphoid hyperplasia.",
+          "diagnostics": "Ultrasound target sign is gold standard.",
+          "treatment": "Air/contrast enema reduction is gold-standard treatment."
         },
         {
-          "text": "Small Bowel Infarction"
+          "text": "Small Bowel Infarction",
+          "symptoms": "Severe pain out of proportion, lactic acidosis, bloody stool later.",
+          "etiology": "Mesenteric ischemia from embolus, thrombosis, low-flow state.",
+          "diagnostics": "CTA abdomen is gold standard.",
+          "treatment": "Urgent revascularization/surgery and broad support."
         },
         {
-          "text": "Lactose Intolerance"
+          "text": "Lactose Intolerance",
+          "symptoms": "Bloating, cramps, osmotic diarrhea after dairy.",
+          "etiology": "Lactase deficiency.",
+          "diagnostics": "Hydrogen breath test.",
+          "treatment": "Dietary lactose restriction or lactase enzyme. Gold standard: hydrogen breath test."
         },
         {
-          "text": "Celiac Disease"
+          "text": "Celiac Disease",
+          "symptoms": "Chronic diarrhea, weight loss, iron deficiency, dermatitis herpetiformis.",
+          "etiology": "Autoimmune gluten-sensitive enteropathy.",
+          "diagnostics": "Tissue transglutaminase IgA with total IgA, then duodenal biopsy.",
+          "treatment": "Strict gluten-free diet."
         },
         {
-          "text": "Tropical Sprue"
+          "text": "Tropical Sprue",
+          "symptoms": "Chronic diarrhea/malabsorption after tropical residence.",
+          "etiology": "Infectious/postinfectious small bowel disease.",
+          "diagnostics": "Clinical + biopsy after excluding celiac.",
+          "treatment": "Tetracycline and folate."
         },
         {
-          "text": "Whipple Disease"
+          "text": "Whipple Disease",
+          "symptoms": "Diarrhea, weight loss, arthralgia, neuro symptoms.",
+          "etiology": "Tropheryma whipplei infection.",
+          "diagnostics": "Small bowel biopsy with PAS-positive macrophages/PCR.",
+          "treatment": "Ceftriaxone then TMP-SMX or similar prolonged therapy."
         },
         {
-          "text": "Abetalipoproteinemia"
+          "text": "Abetalipoproteinemia",
+          "symptoms": "Steatorrhea, failure to thrive, acanthocytosis, neuropathy, retinitis pigmentosa.",
+          "etiology": "MTP mutation causing inability to form ApoB lipoproteins.",
+          "diagnostics": "Low ApoB/cholesterol and smear; genetic testing.",
+          "treatment": "Fat restriction + high-dose vitamin E and fat-soluble vitamins."
         },
         {
-          "text": "Carcinoid Tumor"
+          "text": "Carcinoid Tumor",
+          "symptoms": "Flushing, diarrhea, bronchospasm if metastatic; appendiceal/ileal mass.",
+          "etiology": "Neuroendocrine tumor producing serotonin.",
+          "diagnostics": "24-h urine 5-HIAA and imaging; biopsy confirms.",
+          "treatment": "Surgical resection; somatostatin analogs for syndrome."
         },
         {
-          "text": "Acute Appendicitis"
+          "text": "Acute Appendicitis",
+          "symptoms": "Periumbilical pain migrating to RLQ, fever, anorexia.",
+          "etiology": "Luminal obstruction leading to inflammation.",
+          "diagnostics": "Clinical with CT in adults or US in children/pregnancy.",
+          "treatment": "Appendectomy ± antibiotics."
         },
         {
-          "text": "Crohn Disease"
+          "text": "Crohn's Disease",
+          "symptoms": "Abdominal pain, nonbloody diarrhea, weight loss, fistulas, skip lesions.",
+          "etiology": "Transmural inflammatory bowel disease.",
+          "diagnostics": "Colonoscopy with biopsy is gold standard.",
+          "treatment": "Steroids for flares; biologics/immunomodulators for maintenance; surgery for complications."
         },
         {
-          "text": "Ulcerative Colitus"
+          "text": "Ulcerative Colitus",
+          "symptoms": "Bloody diarrhea, urgency, tenesmus; continuous colonic disease.",
+          "etiology": "Mucosal inflammatory bowel disease starting in rectum.",
+          "diagnostics": "Colonoscopy with biopsy is gold standard.",
+          "treatment": "5-ASA, steroids for flares, biologics; colectomy is curative."
         },
         {
-          "text": "Hirschsprung Disease"
+          "text": "Hirschsprung Disease",
+          "symptoms": "Delayed meconium, abdominal distention, explosive stool on rectal exam.",
+          "etiology": "Failure of neural crest migration causing aganglionosis.",
+          "diagnostics": "Rectal suction biopsy is gold standard.",
+          "treatment": "Surgical resection."
         },
         {
-          "text": "Colonic Diverticula"
+          "text": "Colonic Diverticula",
+          "symptoms": "Often asymptomatic; LLQ pain if diverticulitis.",
+          "etiology": "Mucosal outpouchings from high intraluminal pressure.",
+          "diagnostics": "CT abdomen if diverticulitis suspected; colonoscopy after recovery.",
+          "treatment": "High-fiber diet if uncomplicated; antibiotics/selective surgery for diverticulitis."
         },
         {
-          "text": "Angiodysplasia"
+          "text": "Angiodysplasia",
+          "symptoms": "Painless recurrent lower GI bleeding in elderly.",
+          "etiology": "Degenerative vascular ectasias of colon.",
+          "diagnostics": "Colonoscopy is gold standard.",
+          "treatment": "Endoscopic coagulation if bleeding."
         },
         {
-          "text": "Hereditary  Hemorrhagic Telangiectasia"
+          "text": "Hereditary  Hemorrhagic Telangiectasia",
+          "symptoms": "Recurrent epistaxis, GI bleeding, mucocutaneous telangiectasias, AVMs.",
+          "etiology": "AD vascular dysplasia.",
+          "diagnostics": "Clinical criteria and genetic testing.",
+          "treatment": "Supportive, iron, lesion ablation/embolization. Gold standard: clinical diagnosis."
         },
         {
-          "text": "Ischemic Colitis"
+          "text": "Ischemic Colitis",
+          "symptoms": "Crampy abdominal pain with bloody diarrhea in watershed areas.",
+          "etiology": "Transient colonic hypoperfusion.",
+          "diagnostics": "CT and colonoscopy with biopsy if needed.",
+          "treatment": "Supportive care; surgery if necrosis/perforation."
         },
         {
-          "text": "Colonic Polyps"
+          "text": "Colonic Polyps",
+          "symptoms": "Usually asymptomatic; occult bleeding.",
+          "etiology": "Adenomatous or serrated neoplasia, some premalignant.",
+          "diagnostics": "Colonoscopy is gold standard.",
+          "treatment": "Endoscopic polypectomy."
         },
         {
-          "text": "Familial Adenomatous Polyposis"
+          "text": "Familial Adenomatous Polyposis",
+          "symptoms": "Hundreds-thousands of colon adenomas, early CRC risk.",
+          "etiology": "APC mutation.",
+          "diagnostics": "Genetic testing and colonoscopy.",
+          "treatment": "Prophylactic colectomy is gold standard."
         },
         {
-          "text": "Juvenile Polyp"
+          "text": "Juvenile Polyp",
+          "symptoms": "Painless rectal bleeding in child.",
+          "etiology": "Hamartomatous polyp.",
+          "diagnostics": "Colonoscopy.",
+          "treatment": "Polypectomy."
         },
         {
-          "text": "Lynch Disease"
+          "text": "Lynch Disease",
+          "symptoms": "Early colon/endometrial and other cancers; few polyps.",
+          "etiology": "Mismatch repair gene mutation causing microsatellite instability.",
+          "diagnostics": "Genetic testing/tumor MSI testing.",
+          "treatment": "Intensive surveillance; prophylactic surgery in selected patients."
         },
         {
-          "text": "Peutz-Jeghers Syndrome"
+          "text": "Peutz-Jeghers Syndrome",
+          "symptoms": "Hamartomatous polyps with mucocutaneous pigmentation.",
+          "etiology": "STK11 mutation.",
+          "diagnostics": "Clinical/genetic testing and endoscopy.",
+          "treatment": "Surveillance and polyp management"
         },
         {
-          "text": "Colorectal Carcinoma"
+          "text": "Colorectal Carcinoma",
+          "symptoms": "Change in bowel habits, iron-deficiency anemia, occult/gross blood, weight loss.",
+          "etiology": "Adenoma-carcinoma sequence or MSI pathway.",
+          "diagnostics": "Colonoscopy with biopsy is gold standard.",
+          "treatment": "Surgical resection ± chemo depending on stage."
         },
         {
-          "text": "Hepatitis A"
+          "text": "Hepatitis A",
+          "symptoms": "Acute jaundice, fatigue, RUQ pain; no chronic infection.",
+          "etiology": "Fecal-oral HAV infection.",
+          "diagnostics": "Anti-HAV IgM.",
+          "treatment": "Supportive care; vaccination prevention"
         },
         {
-          "text": "Hepatitis B"
+          "text": "Hepatitis B",
+          "symptoms": "Acute hepatitis, chronic infection/cirrhosis/HCC risk.",
+          "etiology": "HBV infection via blood/sex/perinatal.",
+          "diagnostics": "HBsAg, anti-HBc, HBV DNA.",
+          "treatment": "Antivirals for chronic active disease; vaccination prevention"
         },
         {
-          "text": "Hepatitis C"
+          "text": "Hepatitis C",
+          "symptoms": "Often chronic, fatigue, cirrhosis/HCC, cryoglobulinemia.",
+          "etiology": "HCV blood-borne infection.",
+          "diagnostics": "HCV antibody then HCV RNA confirmation.",
+          "treatment": "Direct-acting antivirals."
         },
         {
-          "text": "Hep D"
+          "text": "Hep D",
+          "symptoms": "More severe hepatitis with HBV coinfection/superinfection.",
+          "etiology": "Defective RNA virus requiring HBV.",
+          "diagnostics": "HDV antibody/RNA in HBV-positive patient.",
+          "treatment": "Treat HBV; specialist antiviral therapy"
         },
         {
-          "text": "Chronic Hepatitis"
+          "text": "Chronic Hepatitis",
+          "symptoms": "Persistent transaminitis >6 months, fatigue, fibrosis risk.",
+          "etiology": "Usually chronic viral hepatitis, autoimmune, metabolic, or drug-related.",
+          "diagnostics": "Labs, viral serologies, fibrosis assessment; biopsy if needed.",
+          "treatment": "Treat underlying cause."
         },
         {
-          "text": "Hemochromatosiss"
+          "text": "Hemochromatosiss",
+          "symptoms": "Cirrhosis, diabetes, skin bronzing, arthropathy, cardiomyopathy.",
+          "etiology": "HFE mutation causing iron overload.",
+          "diagnostics": "Transferrin saturation/ferritin then HFE testing.",
+          "treatment": "Phlebotomy"
         },
         {
-          "text": "Wilson's Disease"
+          "text": "Wilson's Disease",
+          "symptoms": "Liver disease, neuropsychiatric symptoms, Kayser-Fleischer rings.",
+          "etiology": "ATP7B mutation causing copper accumulation.",
+          "diagnostics": "Low ceruloplasmin, high urine copper, slit-lamp exam.",
+          "treatment": "Chelation (penicillamine/trientine) and zinc"
         },
         {
-          "text": "Hepatic Cell Adenoma"
+          "text": "Hepatic Cell Adenoma",
+          "symptoms": "Benign liver mass in young woman on OCPs; rupture risk.",
+          "etiology": "Estrogen-associated hepatocellular adenoma.",
+          "diagnostics": "MRI liver.",
+          "treatment": "Stop hormones; resect if large/male/beta-catenin subtype."
         },
         {
-          "text": "Hepatocellular Carcinoma"
+          "text": "Hepatocellular Carcinoma",
+          "symptoms": "Weight loss, RUQ pain, worsening cirrhosis, high AFP sometimes.",
+          "etiology": "Usually from cirrhosis/HBV/HCV.",
+          "diagnostics": "Multiphasic CT/MRI or biopsy if indeterminate.",
+          "treatment": "Resection/transplant or locoregional/systemic therapy by stage."
         },
         {
-          "text": "Hemangioma"
+          "text": "Hemangioma",
+          "symptoms": "Usually incidental benign liver lesion.",
+          "etiology": "Congenital vascular malformation.",
+          "diagnostics": "Ultrasound/MRI characteristic appearance.",
+          "treatment": "Observation."
         },
         {
-          "text": "Angiosarcoma"
+          "text": "Angiosarcoma",
+          "symptoms": "Aggressive hepatic tumor with pain, weight loss.",
+          "etiology": "Vinyl chloride/arsenic/thorotrast exposure.",
+          "diagnostics": "Imaging + biopsy.",
+          "treatment": "Poor prognosis; surgery if possible."
         },
         {
-          "text": "Cholelithiasis"
+          "text": "Cholelithiasis",
+          "symptoms": "Biliary colic after fatty meals; no fever/jaundice if uncomplicated.",
+          "etiology": "Gallstones from cholesterol or pigment imbalance.",
+          "diagnostics": "RUQ ultrasound is gold standard.",
+          "treatment": "Laparoscopic cholecystectomy if symptomatic."
         },
         {
-          "text": "Choledolithiasis"
+          "text": "Choledolithiasis",
+          "symptoms": "RUQ pain, jaundice, cholestatic labs, pancreatitis/cholangitis risk.",
+          "etiology": "Common bile duct stone.",
+          "diagnostics": "MRCP/EUS diagnostic; ERCP therapeutic.",
+          "treatment": "ERCP stone removal then cholecystectomy"
         },
         {
-          "text": "Cholecystitis"
+          "text": "Cholecystitis",
+          "symptoms": "Persistent RUQ pain, fever, Murphy sign, leukocytosis.",
+          "etiology": "Cystic duct obstruction usually by gallstone.",
+          "diagnostics": "RUQ ultrasound first; HIDA scan is gold standard if uncertain.",
+          "treatment": "IV antibiotics and early laparoscopic cholecystectomy."
         },
         {
-          "text": "Porcelain Gallbladder"
+          "text": "Porcelain Gallbladder",
+          "symptoms": "Calcified gallbladder wall, often incidental; cancer association.",
+          "etiology": "Chronic cholecystitis with wall calcification.",
+          "diagnostics": "Imaging (x-ray/CT/US).",
+          "treatment": "Cholecystectomy often recommended."
         },
         {
-          "text": "Acute (Ascending) Cholangitis"
+          "text": "Acute (Ascending) Cholangitis",
+          "symptoms": "Charcot triad: fever, jaundice, RUQ pain; ± hypotension/confusion.",
+          "etiology": "Biliary obstruction with infection.",
+          "diagnostics": "Clinical + cholestatic labs and imaging.",
+          "treatment": "Urgent IV antibiotics and biliary decompression via ERCP."
         },
         {
-          "text": "Primary Sclerosing Cholangitis"
+          "text": "Primary Sclerosing Cholangitis",
+          "symptoms": "Pruritus, fatigue, cholestatic enzymes; UC association.",
+          "etiology": "Progressive fibrosing inflammation of intra/extrahepatic ducts.",
+          "diagnostics": "MRCP is gold standard.",
+          "treatment": "Surveillance, symptom treatment, transplant definitive."
         },
         {
-          "text": "Primary Biliary Cholangitis"
+          "text": "Primary Biliary Cholangitis",
+          "symptoms": "Pruritus, fatigue, cholestatic labs in middle-aged woman.",
+          "etiology": "Autoimmune destruction of intrahepatic bile ducts.",
+          "diagnostics": "Antimitochondrial antibody is gold standard with cholestatic pattern.",
+          "treatment": "Ursodeoxycholic acid."
         },
         {
-          "text": "Secondary Biliary Cirrhosis"
+          "text": "Secondary Biliary Cirrhosis",
+          "symptoms": "Cholestatic jaundice/pruritus from prolonged extrahepatic obstruction.",
+          "etiology": "Chronic obstruction by stones/strictures/tumor.",
+          "diagnostics": "Imaging showing obstruction.",
+          "treatment": "Relieve obstruction."
         },
         {
-          "text": "Cholangiocarcinoma (CC)"
+          "text": "Cholangiocarcinoma (CC)",
+          "symptoms": "Painless jaundice, weight loss, pruritus.",
+          "etiology": "Bile duct adenocarcinoma; PSC and liver flukes are risks.",
+          "diagnostics": "MRCP/ERCP with brushings/biopsy.",
+          "treatment": "Surgery if resectable; stenting/oncologic therapy otherwise."
         },
         {
-          "text": "Acute Pancreatitis"
+          "text": "Acute Pancreatitis",
+          "symptoms": "Epigastric pain radiating to back, N/V, elevated lipase.",
+          "etiology": "Gallstones and alcohol most common; also TG, ERCP, drugs.",
+          "diagnostics": "Lipase >3x upper limit of normal + characteristic pain ± imaging.",
+          "treatment": "Aggressive IV fluids, analgesia, treat cause."
         },
         {
-          "text": "Chronic Pancreatitis"
+          "text": "Chronic Pancreatitis",
+          "symptoms": "Chronic epigastric pain, steatorrhea, diabetes, calcifications.",
+          "etiology": "Usually chronic alcohol use; also hereditary or obstructive.",
+          "diagnostics": "CT/MRCP/endoscopic US.",
+          "treatment": "Stop alcohol/smoking, pancreatic enzymes, pain control."
         },
         {
-          "text": "Pancreatic adenocarcinoma"
+          "text": "Pancreatic adenocarcinoma",
+          "symptoms": "Weight loss, painless jaundice, back pain, migratory thrombophlebitis.",
+          "etiology": "Pancreatic ductal adenocarcinoma, smoking/chronic pancreatitis risk.",
+          "diagnostics": "Pancreatic protocol CT and EUS-guided biopsy.",
+          "treatment": "Whipple/resection if localized; chemo ± palliation if advanced."
         },
         {
-          "text": "Dumping Syndrome"
+          "text": "Dumping Syndrome",
+          "symptoms": "Post-gastrectomy cramping, diarrhea, palpitations after meals.",
+          "etiology": "Rapid gastric emptying into small bowel.",
+          "diagnostics": "Clinical; oral glucose challenge if needed.",
+          "treatment": "Dietary modification; octreotide if refractory"
         }
       ]
     },
@@ -983,226 +2210,507 @@
       "num_cards": 35,
       "cards": [
         {
-          "text": "Prolactinoma"
+          "text": "Prolactinoma",
+          "symptoms": "Galactorrhea, amenorrhea/infertility, low libido, headaches/visual changes if macroadenoma.",
+          "etiology": "Pituitary lactotroph adenoma.",
+          "diagnostics": "Serum prolactin + pituitary MRI.",
+          "treatment": "Cabergoline/bromocriptine; surgery if refractory/compressive."
         },
         {
-          "text": "Growth Hormone Cell Adenoma"
+          "text": "Growth Hormone Cell Adenoma",
+          "symptoms": "Acromegaly in adults or gigantism in children; enlarged hands/jaw, glucose intolerance.",
+          "etiology": "Pituitary somatotroph adenoma.",
+          "diagnostics": "Elevated IGF-1, failure of GH suppression on oral glucose test, pituitary MRI.",
+          "treatment": "Transsphenoidal resection is gold standard; somatostatin analogs/pegvisomant adjuncts."
         },
         {
-          "text": "Corticotroph adenoma"
+          "text": "Corticotroph adenoma",
+          "symptoms": "Cushing disease: central obesity, purple striae, HTN, glucose intolerance.",
+          "etiology": "ACTH-secreting pituitary adenoma.",
+          "diagnostics": "Hyper-cortisol testing + ACTH, high-dose dex suppression/IPSS, pituitary MRI.",
+          "treatment": "Transsphenoidal surgery"
         },
         {
-          "text": "craniopharyngioma"
+          "text": "craniopharyngioma",
+          "symptoms": "Child with growth failure, headaches, bitemporal hemianopsia, diabetes insipidus.",
+          "etiology": "Rathke pouch remnant tumor.",
+          "diagnostics": "MRI/CT shows calcified suprasellar cystic mass.",
+          "treatment": "Surgery ± radiation; hormone replacement."
         },
         {
-          "text": "Central Diabetes Insipidus"
+          "text": "Central Diabetes Insipidus",
+          "symptoms": "Polyuria, polydipsia, hypernatremia, low urine osmolality.",
+          "etiology": "ADH deficiency from pituitary/hypothalamic disease.",
+          "diagnostics": "Water deprivation test with desmopressin response; MRI if central cause suspected.",
+          "treatment": "water deprivation/desmopressin testing."
         },
         {
-          "text": "Nephrogenic Diabetes Insipidus"
+          "text": "Nephrogenic Diabetes Insipidus",
+          "symptoms": "Polyuria/polydipsia with no response to desmopressin.",
+          "etiology": "Renal resistance to ADH (lithium, hyperCa, hypokalemia, congenital).",
+          "diagnostics": "Water deprivation test without desmopressin response.",
+          "treatment": "Treat cause, thiazide, amiloride for lithium, low-solute diet."
         },
         {
-          "text": "SIADH Secretion"
+          "text": "SIADH Secretion",
+          "symptoms": "Euvolemic hyponatremia, low serum osmolality, concentrated urine.",
+          "etiology": "Excess ADH from CNS/pulmonary disease, drugs, small-cell lung cancer.",
+          "diagnostics": "Serum/urine osm criteria after excluding thyroid/adrenal disease.",
+          "treatment": "Fluid restriction; hypertonic saline for severe symptoms; vaptans/select cases."
         },
         {
-          "text": "Thyroglossal Duct Cyst"
+          "text": "Thyroglossal Duct Cyst",
+          "symptoms": "Midline neck cyst that moves with tongue protrusion.",
+          "etiology": "Persistent thyroglossal duct remnant.",
+          "diagnostics": "Clinical + neck ultrasound.",
+          "treatment": "Sistrunk procedure."
         },
         {
-          "text": "Lingual Thyroid"
+          "text": "Lingual Thyroid",
+          "symptoms": "Base-of-tongue mass, dysphagia; may be only functioning thyroid tissue.",
+          "etiology": "Failure of thyroid descent.",
+          "diagnostics": "Radionuclide thyroid scan + US.",
+          "treatment": "Thyroid hormone suppression or surgery if symptomatic."
         },
         {
-          "text": "Graves Disease"
+          "text": "Graves Disease",
+          "symptoms": "Weight loss, heat intolerance, tremor, tachycardia, ophthalmopathy, pretibial myxedema.",
+          "etiology": "TSH-receptor stimulating autoantibodies.",
+          "diagnostics": "Low TSH, high T4/T3; TSI antibodies or diffuse uptake scan.",
+          "treatment": "Beta-blocker for symptoms; methimazole generally first-line, radioiodine or surgery definitive."
         },
         {
-          "text": "Multinodular Goiter"
+          "text": "Multinodular Goiter",
+          "symptoms": "Enlarged nodular thyroid, compressive symptoms, may be toxic or euthyroid.",
+          "etiology": "Repeated hyperplasia/involution from iodine deficiency or long-standing goiter.",
+          "diagnostics": "TSH and ultrasound; radionuclide scan if hyperthyroid.",
+          "treatment": "Observation if asymptomatic; surgery or radioiodine if toxic/compressive."
         },
         {
-          "text": "Cretinism"
+          "text": "Cretinism",
+          "symptoms": "Infant with developmental delay, hypotonia, macroglossia, prolonged jaundice.",
+          "etiology": "Congenital hypothyroidism from thyroid dysgenesis/dyshormonogenesis.",
+          "diagnostics": "Newborn screen TSH/T4.",
+          "treatment": "Levothyroxine immediately."
         },
         {
-          "text": "Myxedema"
+          "text": "Myxedema",
+          "symptoms": "Fatigue, weight gain, cold intolerance, constipation, dry skin.",
+          "etiology": "Severe hypothyroidism.",
+          "diagnostics": "High TSH/low free T4 in primary disease.",
+          "treatment": "Levothyroxine."
         },
         {
-          "text": "Myxedema Coma"
+          "text": "Myxedema Coma",
+          "symptoms": "Hypothermia, bradycardia, hypotension, altered mental status in severe hypothyroidism.",
+          "etiology": "Decompensated longstanding hypothyroidism precipitated by stress.",
+          "diagnostics": "Clinical + low T4/high TSH.",
+          "treatment": "IV levothyroxine + hydrocortisone and supportive ICU care."
         },
         {
-          "text": "Hashimoto thyroiditis"
+          "text": "Hashimoto thyroiditis",
+          "symptoms": "Painless goiter, hypothyroid symptoms.",
+          "etiology": "Autoimmune thyroiditis with anti-TPO/anti-thyroglobulin antibodies.",
+          "diagnostics": "High TSH, anti-TPO antibodies.",
+          "treatment": "Levothyroxine."
         },
         {
-          "text": "DeQuervain Thyroiditis"
+          "text": "DeQuervain Thyroiditis",
+          "symptoms": "Painful tender thyroid after viral URI, transient hyperthyroidism.",
+          "etiology": "Subacute granulomatous thyroiditis.",
+          "diagnostics": "High ESR, low radioactive iodine uptake.",
+          "treatment": "NSAIDs or steroids if severe; beta-blocker for symptoms."
         },
         {
-          "text": "Reidel Fibrosing Thyroiditis"
+          "text": "Reidel Fibrosing Thyroiditis",
+          "symptoms": "Rock-hard fixed thyroid with compressive symptoms.",
+          "etiology": "Dense fibrosing thyroiditis, often IgG4-related.",
+          "diagnostics": "Biopsy to exclude malignancy.",
+          "treatment": "Glucocorticoids/tamoxifen; surgery for decompression."
         },
         {
-          "text": "Follicular Adenoma"
+          "text": "Follicular Adenoma",
+          "symptoms": "Solitary painless thyroid nodule.",
+          "etiology": "Benign encapsulated follicular neoplasm.",
+          "diagnostics": "TSH/US and FNA, but adenoma vs carcinoma needs capsule/vascular invasion assessment.",
+          "treatment": "Lobectomy if indeterminate/symptomatic"
         },
         {
-          "text": "Papillary carcinoma"
+          "text": "Papillary carcinoma",
+          "symptoms": "Painless thyroid nodule, cervical nodes; radiation association.",
+          "etiology": "Most common thyroid cancer with RET/BRAF mutations.",
+          "diagnostics": "US-guided FNA is gold standard.",
+          "treatment": "Thyroidectomy ± radioactive iodine depending risk."
         },
         {
-          "text": "Follicular Carcinoma"
+          "text": "Follicular Carcinoma",
+          "symptoms": "Solitary cold thyroid nodule; hematogenous spread to bone/lung.",
+          "etiology": "Follicular cancer with capsular/vascular invasion.",
+          "diagnostics": "FNA often indeterminate; diagnosis by surgical pathology.",
+          "treatment": "Thyroidectomy ± radioactive iodine."
         },
         {
-          "text": "Medullary Carcinoma"
+          "text": "Medullary Carcinoma",
+          "symptoms": "Thyroid nodule, diarrhea/flushing, MEN2 association, elevated calcitonin.",
+          "etiology": "Parafollicular C-cell malignancy with RET mutation.",
+          "diagnostics": "Calcitonin/CEA, FNA, RET testing.",
+          "treatment": "Total thyroidectomy."
         },
         {
-          "text": "Anaplastic Carcinoma"
+          "text": "Anaplastic Carcinoma",
+          "symptoms": "Rapidly enlarging neck mass, dysphagia, airway compromise in elderly.",
+          "etiology": "Undifferentiated aggressive thyroid carcinoma.",
+          "diagnostics": "Biopsy.",
+          "treatment": "Palliative multimodal therapy; airway management"
         },
         {
-          "text": "Primary Hyperparathyroidism"
+          "text": "Primary Hyperparathyroidism",
+          "symptoms": "Hypercalcemia, stones, bones, groans, psychiatric overtones.",
+          "etiology": "Usually parathyroid adenoma.",
+          "diagnostics": "High Ca, high/inappropriately normal PTH; urinary Ca elevated.",
+          "treatment": "Parathyroidectomy in symptomatic patients."
         },
         {
-          "text": "Secondary Hyperparathyroidism"
+          "text": "Secondary Hyperparathyroidism",
+          "symptoms": "Hypocalcemia/hyperphosphatemia with bone pain in CKD or vitamin D deficiency.",
+          "etiology": "Compensatory PTH elevation.",
+          "diagnostics": "Labs: high PTH with low/normal Ca depending cause.",
+          "treatment": "Treat underlying CKD/vitamin D deficiency; phosphate binders, calcimimetic."
         },
         {
-          "text": "Hypoparathyroidism"
+          "text": "Hypoparathyroidism",
+          "symptoms": "Tetany, perioral numbness, prolonged QT, Chvostek/Trousseau.",
+          "etiology": "Often post-surgical or autoimmune PTH deficiency.",
+          "diagnostics": "Low Ca, low PTH, high phosphate.",
+          "treatment": "Calcium + calcitriol; IV calcium if severe."
         },
         {
-          "text": "Familial Hypocalciuric Hypercalcemia"
+          "text": "Familial Hypocalciuric Hypercalcemia",
+          "symptoms": "Mild lifelong hypercalcemia, low urinary calcium, usually asymptomatic.",
+          "etiology": "AD inactivating Ca-sensing receptor mutation.",
+          "diagnostics": "24-h urine calcium/Cr clearance ratio low.",
+          "treatment": "Observation only; surgery ineffective."
         },
         {
-          "text": "Parathyroid Adenoma"
+          "text": "Parathyroid Adenoma",
+          "symptoms": "Features of primary hyperparathyroidism.",
+          "etiology": "Benign neoplasm causing excess PTH.",
+          "diagnostics": "Sestamibi scan/US for localization after biochemical diagnosis.",
+          "treatment": "Parathyroidectomy, surgical excision."
         },
         {
-          "text": "T1DM"
+          "text": "T1DM",
+          "symptoms": "Polyuria, polydipsia, weight loss; may present with DKA.",
+          "etiology": "Autoimmune beta-cell destruction causing absolute insulin deficiency.",
+          "diagnostics": "Fasting glucose/A1c/OGTT; autoantibodies and low C-peptide support.",
+          "treatment": "Insulin therapy is gold standard."
         },
         {
-          "text": "T2DM"
+          "text": "T2DM",
+          "symptoms": "Often asymptomatic or polyuria/polydipsia, acanthosis, obesity.",
+          "etiology": "Insulin resistance with relative insulin deficiency.",
+          "diagnostics": "A1c, fasting glucose, or OGTT.",
+          "treatment": "Lifestyle + metformin first-line; insulin if severe."
         },
         {
-          "text": "Pancreatic Endocrine Neoplasms"
+          "text": "Pancreatic Endocrine Neoplasms",
+          "symptoms": "Hormone excess syndromes or incidental pancreatic mass.",
+          "etiology": "NETs such as insulinoma, gastrinoma, glucagonoma, VIPoma.",
+          "diagnostics": "Specific hormone levels + pancreatic imaging/EUS.",
+          "treatment": "Surgical resection if localized; somatostatin analogs/systemic therapy if metastatic."
         },
         {
-          "text": "Hypercortisolism (Cushing Syndrome)"
+          "text": "Hypercortisolism (Cushing Syndrome)",
+          "symptoms": "Central obesity, striae, proximal weakness, osteoporosis, mood changes.",
+          "etiology": "Excess glucocorticoids from exogenous steroids, pituitary, ectopic ACTH, adrenal tumor.",
+          "diagnostics": "Initial test: low-dose dex suppression, late-night salivary cortisol, or 24-h urine cortisol.",
+          "treatment": "Treat cause; transsphenoidal/adrenal surgery when applicable."
         },
         {
-          "text": "Hyperaldosteronism (Conn Syndrome)"
+          "text": "Hyperaldosteronism (Conn Syndrome)",
+          "symptoms": "HTN, hypokalemia, metabolic alkalosis, muscle weakness.",
+          "etiology": "Aldosterone-producing adenoma or bilateral hyperplasia.",
+          "diagnostics": "Aldosterone-renin ratio then confirmatory testing ± adrenal venous sampling.",
+          "treatment": "Adrenalectomy if unilateral adenoma; mineralocorticoid antagonist if bilateral."
         },
         {
-          "text": "Congenital Adrenal Hyperplasia"
+          "text": "Congenital Adrenal Hyperplasia",
+          "symptoms": "Ambiguous genitalia or salt wasting in infancy; precocious puberty later.",
+          "etiology": "Usually 21-hydroxylase deficiency causing low cortisol ± aldosterone, high androgens.",
+          "diagnostics": "Newborn screen/17-hydroxyprogesterone.",
+          "treatment": "Glucocorticoid ± mineralocorticoid replacement"
         },
         {
-          "text": "Adrenal Insufficiency"
+          "text": "Adrenal Insufficiency",
+          "symptoms": "Fatigue, weight loss, hypotension; hyperpigmentation if primary.",
+          "etiology": "Primary adrenal failure or secondary pituitary failure.",
+          "diagnostics": "AM cortisol low with ACTH stimulation test.",
+          "treatment": "Hydrocortisone replacement ± fludrocortisone if primary."
         },
         {
-          "text": "Pheochromocytoma"
+          "text": "Pheochromocytoma",
+          "symptoms": "Episodic headache, sweating, palpitations, HTN.",
+          "etiology": "Catecholamine-secreting chromaffin tumor; MEN2/VHL/NF1 associations.",
+          "diagnostics": "Plasma free metanephrines or 24-h urinary catecholamines; CT/MRI localizes.",
+          "treatment": "Alpha blockade then beta blockade, followed by surgical resection"
         }
       ]
     },
     {
       "deck_name": "Musculoskeletal",
-      "num_cards": 37,
+      "num_cards": 36,
       "cards": [
         {
-          "text": "Achondroplasia"
+          "text": "Achondroplasia",
+          "symptoms": "Short limbs with normal trunk, frontal bossing, macrocephaly.",
+          "etiology": "FGFR3 gain-of-function causing impaired endochondral ossification.",
+          "diagnostics": "Clinical/genetic testing and skeletal survey.",
+          "treatment": "Supportive care and complication management."
         },
         {
-          "text": "Osteogenesis Imperfecta"
+          "text": "Osteogenesis Imperfecta",
+          "symptoms": "Recurrent fractures, blue sclerae, hearing loss, dental defects.",
+          "etiology": "Type I collagen defect, usually COL1A1/2.",
+          "diagnostics": "Clinical/radiographs/genetic testing.",
+          "treatment": "Bisphosphonates, fracture care, physical therapy."
         },
         {
-          "text": "Osteopetrosis"
+          "text": "Rickets/Osteomaiacia",
+          "symptoms": "Bone pain, fractures, bowing in children; low mineralization.",
+          "etiology": "Vitamin D deficiency, malabsorption, renal phosphate wasting.",
+          "diagnostics": "Low vitamin D, low/normal Ca, low phosphate, high ALP; radiographs.",
+          "treatment": "Vitamin D and calcium replacement; treat cause."
         },
         {
-          "text": "Rickets/Osteomaiacia"
+          "text": "Osteoporosis",
+          "symptoms": "Fragility fractures, loss of height, kyphosis.",
+          "etiology": "Low bone mass from aging, estrogen deficiency, steroids, immobility.",
+          "diagnostics": "DEXA scan is gold standard.",
+          "treatment": "Weight-bearing exercise, calcium/vitamin D, bisphosphonates first-line."
         },
         {
-          "text": "Osteoporosis"
+          "text": "Paget Disease of Bone",
+          "symptoms": "Bone pain, enlarged skull, hearing loss, high-output failure rarely.",
+          "etiology": "Disordered bone remodeling with increased osteoclast then osteoblast activity.",
+          "diagnostics": "Isolated high ALP, x-ray/ bone scan.",
+          "treatment": "Bisphosphonates."
         },
         {
-          "text": "Paget Disease of Bone"
+          "text": "Osteomyelitis",
+          "symptoms": "Bone pain, fever, elevated inflammatory markers; vertebral/back pain in adults.",
+          "etiology": "Usually Staph aureus; hematogenous spread, contiguous spread, diabetic foot.",
+          "diagnostics": "MRI is gold standard; bone biopsy/culture definitive.",
+          "treatment": "Prolonged IV/targeted antibiotics ± surgical debridement."
         },
         {
-          "text": "Osteomyelitis"
+          "text": "Avascular (Aseptic) Necrosis",
+          "symptoms": "Groin pain and limited ROM, often femoral head collapse.",
+          "etiology": "Ischemic bone death from steroids, alcohol, trauma, sickle cell.",
+          "diagnostics": "MRI is gold standard.",
+          "treatment": "Reduce weight bearing; core decompression or arthroplasty if advanced."
         },
         {
-          "text": "Avascular (Aseptic) Necrosis"
+          "text": "Slipped Cap Femoral Epiphysis (SCFE)",
+          "symptoms": "Obese adolescent with hip/knee pain and externally rotated limp.",
+          "etiology": "Displacement through proximal femoral physis.",
+          "diagnostics": "AP/frog-leg hip x-rays.",
+          "treatment": "Urgent in-situ pinning."
         },
         {
-          "text": "Slipped Cap Femoral Epiphysis (SCFE)"
+          "text": "Osteoma",
+          "symptoms": "Benign slow-growing bony outgrowth, often skull/sinus; FAP/Gardner association.",
+          "etiology": "Benign compact/cancellous bone tumor.",
+          "diagnostics": "Imaging, often incidental.",
+          "treatment": "Observe or excise if symptomatic."
         },
         {
-          "text": "Osteoma"
+          "text": "Osteoid Osteoma",
+          "symptoms": "Night pain relieved by NSAIDs; small painful nidus.",
+          "etiology": "Benign osteoblastic tumor.",
+          "diagnostics": "CT best shows radiolucent nidus with surrounding sclerosis.",
+          "treatment": "NSAIDs or radiofrequency ablation."
         },
         {
-          "text": "Osteoid Osteoma"
+          "text": "Osteoblastoma",
+          "symptoms": "Painful larger posterior spine lesion, less NSAID-responsive.",
+          "etiology": "Benign osteoblastic tumor >2 cm.",
+          "diagnostics": "CT/MRI; pathology if resected.",
+          "treatment": "Surgical excision or ablation"
         },
         {
-          "text": "Osteoblastoma"
+          "text": "Osteochondroma",
+          "symptoms": "Painless metaphyseal bony exostosis with cartilage cap.",
+          "etiology": "Benign outgrowth from growth plate; EXT mutations in hereditary multiple exostoses.",
+          "diagnostics": "X-ray.",
+          "treatment": "Observe; excise if symptomatic or malignant transformation concern"
         },
         {
-          "text": "Osteochondroma"
+          "text": "Osteosarcoma",
+          "symptoms": "Teen with painful enlarging metaphyseal mass around knee.",
+          "etiology": "Malignant osteoid-producing tumor; RB/Li-Fraumeni association.",
+          "diagnostics": "X-ray shows sunburst/Codman triangle; biopsy confirms.",
+          "treatment": "Neoadjuvant chemo + limb-sparing resection."
         },
         {
-          "text": "Osteosarcoma"
+          "text": "Giant Cell Tumor",
+          "symptoms": "Painful epiphyseal lesion around knee in young adult.",
+          "etiology": "Benign but locally aggressive osteoclast-type giant cell tumor.",
+          "diagnostics": "X-ray lytic soap-bubble lesion; biopsy.",
+          "treatment": "Curettage ± adjuvant or resection; denosumab in select cases."
         },
         {
-          "text": "Giant Cell Tumor"
+          "text": "Ewing Sarcoma",
+          "symptoms": "Child with painful diaphyseal mass, fever, onion-skin periosteal reaction.",
+          "etiology": "Malignant small round blue cell tumor with t(11;22).",
+          "diagnostics": "MRI and biopsy.",
+          "treatment": "Chemotherapy + surgery/radiation."
         },
         {
-          "text": "Ewing Sarcoma"
+          "text": "Chondroma",
+          "symptoms": "Benign cartilage tumor, often hand bones.",
+          "etiology": "Benign hyaline cartilage neoplasm.",
+          "diagnostics": "X-ray; biopsy if atypical.",
+          "treatment": "Observe or curettage if symptomatic."
         },
         {
-          "text": "Chondroma"
+          "text": "Chondrosarcoma",
+          "symptoms": "Painful pelvic/shoulder mass in older adult.",
+          "etiology": "Malignant cartilage-producing tumor.",
+          "diagnostics": "Imaging + biopsy.",
+          "treatment": "Wide surgical resection; chemo/radiation limited."
         },
         {
-          "text": "Chondrosarcoma"
+          "text": "Metastatic Bone Tumors",
+          "symptoms": "Bone pain/pathologic fracture, common spine/pelvis lesions.",
+          "etiology": "Metastases from prostate, breast, lung, kidney, thyroid.",
+          "diagnostics": "Bone scan/PET/CT and biopsy if primary unknown.",
+          "treatment": "Treat primary cancer, radiation, bisphosphonates, stabilization."
         },
         {
-          "text": "Metastatic Bone Tumors"
+          "text": "Osteoarthritis",
+          "symptoms": "Activity-related joint pain, brief morning stiffness, crepitus, DIP/PIP involvement.",
+          "etiology": "Degenerative cartilage loss with osteophytes.",
+          "diagnostics": "Clinical and x-ray narrowing/osteophytes.",
+          "treatment": "Exercise/weight loss, NSAIDs, joint replacement if severe."
         },
         {
-          "text": "Osteoarthritis"
+          "text": "Rheumatoid Arthritis",
+          "symptoms": "Symmetric inflammatory polyarthritis of MCP/PIP, morning stiffness >1 h.",
+          "etiology": "Autoimmune synovitis; RF and anti-CCP.",
+          "diagnostics": "Clinical + RF/anti-CCP and imaging.",
+          "treatment": "Methotrexate is gold-standard DMARD; NSAIDs/steroids for symptom control."
         },
         {
-          "text": "Rheumatoid Arthritis"
+          "text": "Ankylosing Spondylarthritis",
+          "symptoms": "Inflammatory back pain, sacroiliitis, uveitis, improved with exercise.",
+          "etiology": "Seronegative spondyloarthropathy associated with HLA-B27.",
+          "diagnostics": "Pelvic x-ray/MRI sacroiliitis.",
+          "treatment": "NSAIDs first-line; TNF inhibitors if persistent."
         },
         {
-          "text": "Ankylosing Spondylarthritis"
+          "text": "Reiter syndrome",
+          "symptoms": "Arthritis, conjunctivitis/uveitis, urethritis after GI/GU infection.",
+          "etiology": "Reactive arthritis after Chlamydia, Salmonella, Shigella, etc.",
+          "diagnostics": "Clinical diagnosis; infection testing as indicated.",
+          "treatment": "NSAIDs, treat trigger infection, DMARD/biologics if chronic"
         },
         {
-          "text": "Reiter syndrome "
+          "text": "Infectious Arthritis",
+          "symptoms": "Acute hot swollen painful joint with fever and decreased ROM.",
+          "etiology": "Bacterial joint infection, classically Staph aureus or gonococcus.",
+          "diagnostics": "Arthrocentesis with synovial Gram stain/culture is gold standard.",
+          "treatment": "Urgent IV antibiotics + drainage."
         },
         {
-          "text": "Infectious Arthritis"
+          "text": "Gout",
+          "symptoms": "Sudden red hot tender joint (often 1st MTP), tophi in chronic disease.",
+          "etiology": "Monosodium urate crystal deposition from hyperuricemia.",
+          "diagnostics": "Arthrocentesis: negatively birefringent needle crystals.",
+          "treatment": "NSAIDs/colchicine/steroids for flares; allopurinol/febuxostat for prevention."
         },
         {
-          "text": "Gout"
+          "text": "Psueogout",
+          "symptoms": "Acute arthritis of knee/wrist in older adult.",
+          "etiology": "Calcium pyrophosphate deposition.",
+          "diagnostics": "Arthrocentesis: positively birefringent rhomboid crystals; chondrocalcinosis.",
+          "treatment": "NSAIDs/colchicine/steroids."
         },
         {
-          "text": "Psueogout"
+          "text": "Dermatomyositis",
+          "symptoms": "Proximal muscle weakness with heliotrope rash/Gottron papules.",
+          "etiology": "Inflammatory myopathy with complement-mediated perifascicular atrophy; malignancy association.",
+          "diagnostics": "CK/aldolase, autoantibodies, MRI, muscle/skin biopsy.",
+          "treatment": "High-dose steroids + steroid-sparing immunosuppressants."
         },
         {
-          "text": "Dermatomyositis"
+          "text": "Polymyositis",
+          "symptoms": "Symmetric proximal weakness without rash.",
+          "etiology": "Autoimmune endomysial inflammatory myopathy.",
+          "diagnostics": "CK/aldolase, autoantibodies, EMG, muscle biopsy.",
+          "treatment": "High-dose steroids + steroid-sparing agents"
         },
         {
-          "text": "Polymyositis"
+          "text": "Duchenne Muscular Dystrophy",
+          "symptoms": "Boy with delayed motor milestones, Gowers sign, calf pseudohypertrophy.",
+          "etiology": "X-linked absent dystrophin.",
+          "diagnostics": "CK elevated, genetic testing.",
+          "treatment": "Glucocorticoids and supportive multidisciplinary care."
         },
         {
-          "text": "Duchenne Muscular Dystrophy"
+          "text": "Becker Muscular Dystrophy",
+          "symptoms": "Later-onset milder proximal weakness/cardiomyopathy.",
+          "etiology": "X-linked reduced or abnormal dystrophin.",
+          "diagnostics": "CK/genetic testing.",
+          "treatment": "Supportive care"
         },
         {
-          "text": "Becker Muscular Dystrophy"
+          "text": "Myositis Ossificans",
+          "symptoms": "Painful calcified mass after muscle trauma.",
+          "etiology": "Heterotopic ossification in injured muscle.",
+          "diagnostics": "X-ray/CT showing zonal calcification.",
+          "treatment": "Rest/NSAIDs/physical therapy; excise if persistent."
         },
         {
-          "text": "Myositis Ossificans"
+          "text": "Myasthenia Gravis",
+          "symptoms": "Fatigable ptosis/diplopia, bulbar weakness worse with use.",
+          "etiology": "Autoantibodies to postsynaptic ACh receptor or MuSK.",
+          "diagnostics": "AChR antibodies and repetitive stimulation/single-fiber EMG.",
+          "treatment": "Pyridostigmine; thymectomy in many AChR+ cases; steroids/other immunotherapy"
         },
         {
-          "text": "Myasthenia Gravis"
+          "text": "Lambert-Eaton Syndrome",
+          "symptoms": "Proximal weakness improves with use, autonomic symptoms, hyporeflexia.",
+          "etiology": "Antibodies against presynaptic calcium channels, often paraneoplastic small-cell lung cancer.",
+          "diagnostics": "VGCC antibodies/EMG; search for malignancy.",
+          "treatment": "Treat underlying cancer; amifampridine and immunotherapy."
         },
         {
-          "text": "Lambert-Eaton Syndrome"
+          "text": "Lipoma",
+          "symptoms": "Soft mobile painless subcutaneous mass.",
+          "etiology": "Benign adipose tumor.",
+          "diagnostics": "Clinical; imaging/biopsy if deep or atypical.",
+          "treatment": "Observation or excision."
         },
         {
-          "text": "Lipoma"
+          "text": "Liposarcoma",
+          "symptoms": "Deep enlarging painless soft-tissue mass.",
+          "etiology": "Malignant adipocytic sarcoma.",
+          "diagnostics": "MRI and core biopsy.",
+          "treatment": "Wide surgical excision ± radiation/chemo."
         },
         {
-          "text": "Liposarcoma"
+          "text": "Rhabdomyoma",
+          "symptoms": "Rare benign skeletal muscle tumor; often head/neck or cardiac context in children.",
+          "etiology": "Benign striated muscle neoplasm.",
+          "diagnostics": "Imaging/pathology if removed.",
+          "treatment": "Observation or excision if symptomatic"
         },
         {
-          "text": "Rhabdomyoma"
-        },
-        {
-          "text": "Rhabdomyosarcoma"
+          "text": "Rhabdomyosarcoma",
+          "symptoms": "Child with rapidly enlarging soft-tissue mass; GU/head-neck common.",
+          "etiology": "Malignant skeletal muscle tumor.",
+          "diagnostics": "MRI/CT and biopsy.",
+          "treatment": "Chemotherapy + surgery/radiation."
         }
       ]
     },
@@ -1211,187 +2719,431 @@
       "num_cards": 61,
       "cards": [
         {
-          "text": "Immune Thrombocytopenic Purpura"
+          "text": "Immune Thrombocytopenic Purpura",
+          "symptoms": "Mucocutaneous bleeding, petechiae, isolated thrombocytopenia.",
+          "etiology": "Autoantibody-mediated platelet destruction (anti-GPIIb/IIIa).",
+          "diagnostics": "Diagnosis of exclusion; smear rules out clumping/other causes.",
+          "treatment": "Steroids or IVIG first-line; splenectomy/TPO agonists if refractory."
         },
         {
-          "text": "Thrombotic Thrombycytopenic Purpura"
+          "text": "Thrombotic Thrombycytopenic Purpura",
+          "symptoms": "Pentad: thrombocytopenia, MAHA, neuro symptoms, renal injury, fever.",
+          "etiology": "ADAMTS13 deficiency/inhibitor causing large vWF multimers.",
+          "diagnostics": "Smear with schistocytes; ADAMTS13 activity low but do not wait.",
+          "treatment": "Urgent plasma exchange + steroids; caplacizumab often added."
         },
         {
-          "text": "Hemolytic Uremic Syndrome"
+          "text": "Hemolytic Uremic Syndrome",
+          "symptoms": "Triad of MAHA, thrombocytopenia, AKI often after bloody diarrhea in child.",
+          "etiology": "Shiga toxin endothelial injury (typical) or complement dysregulation (atypical).",
+          "diagnostics": "Smear with schistocytes, stool testing for STEC, renal labs.",
+          "treatment": "Supportive care; eculizumab for atypical HUS."
         },
         {
-          "text": "Bernard-Soulier Syndrome"
+          "text": "Bernard-Soulier Syndrome",
+          "symptoms": "Mucosal bleeding, giant platelets, thrombocytopenia, prolonged bleeding time.",
+          "etiology": "GpIb deficiency causing impaired platelet adhesion.",
+          "diagnostics": "Platelet function testing/flow cytometry.",
+          "treatment": "Supportive; platelet transfusion if severe."
         },
         {
-          "text": "Glanzmann thrombasthenia"
+          "text": "Glanzmann thrombasthenia",
+          "symptoms": "Mucosal bleeding, normal platelet count, prolonged bleeding time.",
+          "etiology": "GpIIb/IIIa deficiency causing impaired aggregation.",
+          "diagnostics": "Platelet aggregation studies/flow cytometry.",
+          "treatment": "Supportive; platelet transfusion or rFVIIa if severe."
         },
         {
-          "text": "Hemophilia A"
+          "text": "Hemophilia A",
+          "symptoms": "Hemarthroses, deep tissue bleeding, prolonged PTT.",
+          "etiology": "Factor VIII deficiency, X-linked.",
+          "diagnostics": "Mixing study correction and low factor VIII assay.",
+          "treatment": "Factor VIII replacement; desmopressin for mild disease."
         },
         {
-          "text": "Hemophilia B"
+          "text": "Hemophilia B",
+          "symptoms": "Hemarthroses, deep bleeding, prolonged PTT.",
+          "etiology": "Factor IX deficiency, X-linked.",
+          "diagnostics": "Low factor IX assay.",
+          "treatment": "Factor IX replacement. Gold standard: factor assay."
         },
         {
-          "text": "Von Willebrand Disease"
+          "text": "Von Willebrand Disease",
+          "symptoms": "Epistaxis, menorrhagia, mucosal bleeding; prolonged bleeding time ± PTT.",
+          "etiology": "vWF quantitative/qualitative defect.",
+          "diagnostics": "vWF antigen/activity and factor VIII level.",
+          "treatment": "Desmopressin for many types; vWF concentrate if severe."
         },
         {
-          "text": "Vitamin K Deficiency"
+          "text": "Vitamin K Deficiency",
+          "symptoms": "Bleeding with prolonged PT then PTT.",
+          "etiology": "Low gamma-carboxylation of factors II, VII, IX, X; newborns, malabsorption, antibiotics, warfarin.",
+          "diagnostics": "Elevated PT/INR, low vitamin K–dependent factors.",
+          "treatment": "Vitamin K replacement; PCC/FFP if major bleed."
         },
         {
-          "text": "Heparin-Induced Thrombocytopenia"
+          "text": "Heparin-Induced Thrombocytopenia",
+          "symptoms": "Platelet fall 5-10 days after heparin, thrombosis more common than bleeding.",
+          "etiology": "IgG to heparin-PF4 complexes activating platelets.",
+          "diagnostics": "4T score then PF4 ELISA/serotonin release assay.",
+          "treatment": "Stop all heparin and start non-heparin anticoagulant."
         },
         {
-          "text": "Disseminated Intravascular Coagulation"
+          "text": "Disseminated Intravascular Coagulation",
+          "symptoms": "Bleeding and thrombosis with schistocytes, oozing lines, shock.",
+          "etiology": "Widespread coagulation activation from sepsis, trauma, malignancy, obstetric catastrophe.",
+          "diagnostics": "Low fibrinogen, high D-dimer, prolonged PT/PTT, low platelets.",
+          "treatment": "Treat underlying cause; blood products as needed. Gold standard: clinical/lab pattern."
         },
         {
-          "text": "Protein C/S Deficiency"
+          "text": "Protein C/S Deficiency",
+          "symptoms": "Venous thrombosis, warfarin skin necrosis risk (protein C).",
+          "etiology": "Inherited or acquired deficiency of natural anticoagulants.",
+          "diagnostics": "Functional assays/genetic testing after acute event resolved.",
+          "treatment": "Anticoagulation; avoid rapid warfarin loading without bridge."
         },
         {
-          "text": "Factor V Leiden"
+          "text": "Factor V Leiden",
+          "symptoms": "Recurrent DVT/PE, thrombosis on OCP/pregnancy.",
+          "etiology": "APC resistance from factor V mutation.",
+          "diagnostics": "Activated protein C resistance/genetic test.",
+          "treatment": "Anticoagulation when thrombosis occurs; prophylaxis by risk."
         },
         {
-          "text": "Pulmonary Embolism"
+          "text": "Pulmonary Embolism",
+          "symptoms": "Acute dyspnea, pleuritic chest pain, tachycardia, hypoxemia.",
+          "etiology": "Thromboembolism usually from DVT.",
+          "diagnostics": "CT pulmonary angiography is gold standard in stable patients; V/Q if needed.",
+          "treatment": "Anticoagulation; thrombolysis/embolectomy if massive."
         },
         {
-          "text": "Iron deficiency anemia"
+          "text": "Iron deficiency anemia",
+          "symptoms": "Fatigue, pallor, pica, koilonychia; microcytic anemia.",
+          "etiology": "Chronic blood loss, poor intake, pregnancy, malabsorption.",
+          "diagnostics": "Low ferritin is gold standard; iron studies.",
+          "treatment": "Oral/IV iron and find source of blood loss."
         },
         {
-          "text": "Anemia of Chronic Disease"
+          "text": "Anemia of Chronic Disease",
+          "symptoms": "Mild fatigue with normocytic or microcytic anemia in chronic inflammation.",
+          "etiology": "Hepcidin-mediated iron sequestration and low erythropoiesis.",
+          "diagnostics": "Low serum iron, low TIBC, normal/high ferritin.",
+          "treatment": "Treat underlying disease; EPO in select CKD cases"
         },
         {
-          "text": "Sideroblastic Anemia"
+          "text": "Sideroblastic Anemia",
+          "symptoms": "Microcytic anemia with high iron; ring sideroblasts.",
+          "etiology": "Defective heme synthesis, congenital or acquired (lead, alcohol, B6 deficiency, MDS).",
+          "diagnostics": "Bone marrow showing ring sideroblasts.",
+          "treatment": "Treat cause; pyridoxine for some"
         },
         {
-          "text": "alpha-Thalessemia "
+          "text": "alpha-Thalessemia",
+          "symptoms": "Microcytosis out of proportion to anemia; severe forms cause hydrops or HbH disease.",
+          "etiology": "Alpha-globin gene deletions.",
+          "diagnostics": "CBC/smear, hemoglobin electrophoresis may be normal in trait; genetic testing.",
+          "treatment": "Supportive/transfusion depending severity."
         },
         {
-          "text": "Folate Deficiency"
+          "text": "Folate Deficiency",
+          "symptoms": "Macrocytic anemia, glossitis; no neurologic deficits.",
+          "etiology": "Poor intake, alcoholism, pregnancy, hemolysis, methotrexate.",
+          "diagnostics": "Low RBC folate, high homocysteine, normal methylmalonic acid.",
+          "treatment": "Folate replacement"
         },
         {
-          "text": "B12 Deficiency"
+          "text": "B12 Deficiency",
+          "symptoms": "Macrocytic anemia, paresthesias, posterior column signs, glossitis.",
+          "etiology": "Pernicious anemia, malabsorption, vegan diet.",
+          "diagnostics": "Low B12, high methylmalonic acid and homocysteine.",
+          "treatment": "B12 replacement."
         },
         {
-          "text": "Hereditary Spherocytosis"
+          "text": "Hereditary Spherocytosis",
+          "symptoms": "Hemolytic anemia, jaundice, splenomegaly, pigment gallstones.",
+          "etiology": "RBC membrane defect (spectrin/ankyrin/band 3).",
+          "diagnostics": "High MCHC, spherocytes, positive eosin-5-maleimide or osmotic fragility.",
+          "treatment": "Folate; splenectomy in severe cases"
         },
         {
-          "text": "Sickle Cell Anemia"
+          "text": "Sickle Cell Anemia",
+          "symptoms": "Pain crises, dactylitis, acute chest, autosplenectomy, stroke.",
+          "etiology": "Beta-globin point mutation causing HbS polymerization.",
+          "diagnostics": "Hemoglobin electrophoresis is gold standard.",
+          "treatment": "Hydroxyurea, vaccines/penicillin in childhood, transfusion for severe complications."
         },
         {
-          "text": "Paroxysmal Nocturnal Hemoglobinuria"
+          "text": "Paroxysmal Nocturnal Hemoglobinuria",
+          "symptoms": "Hemolysis, dark urine, thrombosis, pancytopenia.",
+          "etiology": "PIGA mutation causing loss of GPI-anchored CD55/CD59.",
+          "diagnostics": "Flow cytometry for CD55/CD59 deficiency is gold standard.",
+          "treatment": "Eculizumab/ravulizumab; anticoagulation/supportive care."
         },
         {
-          "text": "Glucose-6-Phosphate Dehydrogenase Deficiency"
+          "text": "Glucose-6-Phosphate Dehydrogenase Deficiency",
+          "symptoms": "Episodic hemolysis after oxidant stress, jaundice, bite cells/Heinz bodies.",
+          "etiology": "X-linked reduced NADPH generation.",
+          "diagnostics": "G6PD enzyme assay (not during acute flare if possible).",
+          "treatment": "Avoid triggers; supportive transfusion if severe."
         },
         {
-          "text": "Immune Hemolytic Anemia"
+          "text": "Immune Hemolytic Anemia",
+          "symptoms": "Fatigue, jaundice, spherocytes, positive Coombs.",
+          "etiology": "Warm IgG or cold IgM antibody-mediated hemolysis.",
+          "diagnostics": "Direct antiglobulin (Coombs) test is gold standard.",
+          "treatment": "Steroids first-line for warm AIHA; rituximab/transfusion as needed."
         },
         {
-          "text": "Microangiopathic Hemolytic Anemia"
+          "text": "Microangiopathic Hemolytic Anemia",
+          "symptoms": "Hemolysis with schistocytes, elevated LDH, low haptoglobin.",
+          "etiology": "Mechanical RBC destruction in TTP/HUS/DIC/HELLP or valve disease.",
+          "diagnostics": "Peripheral smear with schistocytes; evaluate underlying cause.",
+          "treatment": "Treat underlying disorder."
         },
         {
-          "text": "Aplastic Anemia"
+          "text": "Aplastic Anemia",
+          "symptoms": "Pancytopenia causing fatigue, infections, bleeding.",
+          "etiology": "Bone marrow failure from autoimmune destruction, drugs, radiation, viruses.",
+          "diagnostics": "Bone marrow biopsy hypocellular marrow is gold standard.",
+          "treatment": "Immunosuppression or stem cell transplant. Gold standard: marrow biopsy."
         },
         {
-          "text": "Infections Mononucleosis"
+          "text": "Infections Mononucleosis",
+          "symptoms": "Fever, pharyngitis, posterior cervical LAD, splenomegaly.",
+          "etiology": "EBV infection of B cells.",
+          "diagnostics": "Heterophile antibody/Monospot or EBV serology.",
+          "treatment": "Supportive care; avoid contact sports"
         },
         {
-          "text": "Acute Lymphoblastic Leukemia"
+          "text": "Acute Lymphoblastic Leukemia",
+          "symptoms": "Child with fever, bone pain, hepatosplenomegaly, blasts, mediastinal mass in T-ALL.",
+          "etiology": "Malignant lymphoblast proliferation.",
+          "diagnostics": "Bone marrow biopsy/flow cytometry is gold standard.",
+          "treatment": "Multiagent chemotherapy; CNS prophylaxis"
         },
         {
-          "text": "Acute Myeloid Leukemia"
+          "text": "Acute Myeloid Leukemia",
+          "symptoms": "Older adult with fatigue, infections, bleeding; APL may cause DIC.",
+          "etiology": "Malignant myeloblast proliferation.",
+          "diagnostics": "Bone marrow biopsy/flow cytometry; Auer rods in some.",
+          "treatment": "Induction chemotherapy; ATRA/arsenic for APL"
         },
         {
-          "text": "Chronic Lymphocytic Leukemia"
+          "text": "Chronic Lymphocytic Leukemia",
+          "symptoms": "Older adult, asymptomatic lymphocytosis, LAD, smudge cells.",
+          "etiology": "Clonal mature B-cell neoplasm.",
+          "diagnostics": "Flow cytometry is gold standard.",
+          "treatment": "Observe if asymptomatic; targeted therapy if symptomatic/progressive."
         },
         {
-          "text": "Hairy Cell Leukemia"
+          "text": "Hairy Cell Leukemia",
+          "symptoms": "Pancytopenia, splenomegaly, dry tap, recurrent infections.",
+          "etiology": "Indolent B-cell neoplasm.",
+          "diagnostics": "Flow cytometry and marrow biopsy.",
+          "treatment": "Purine analogs (cladribine)"
         },
         {
-          "text": "Adult T-Cell Leukemia/Lymphoma"
+          "text": "Adult T-Cell Leukemia/Lymphoma",
+          "symptoms": "Lymphadenopathy, skin lesions, hypercalcemia.",
+          "etiology": "HTLV-1–associated mature T-cell neoplasm.",
+          "diagnostics": "Serology and tissue/blood immunophenotyping.",
+          "treatment": "Combination chemo/targeted therapy; poor prognosis."
         },
         {
-          "text": "Mycosis Fungoides"
+          "text": "Mycosis Fungoides",
+          "symptoms": "Chronic pruritic patches/plaques progressing to tumors.",
+          "etiology": "Cutaneous T-cell lymphoma.",
+          "diagnostics": "Skin biopsy is gold standard.",
+          "treatment": "Skin-directed therapy early; systemic therapy if advanced."
         },
         {
-          "text": "Chronic Myeloid Leukemia"
+          "text": "Chronic Myeloid Leukemia",
+          "symptoms": "Fatigue, weight loss, splenomegaly, very high WBC with basophilia.",
+          "etiology": "BCR-ABL t(9;22) Philadelphia chromosome.",
+          "diagnostics": "PCR/FISH for BCR-ABL is gold standard.",
+          "treatment": "Tyrosine kinase inhibitor (imatinib class)."
         },
         {
-          "text": "Polycythemia Vera"
+          "text": "Polycythemia Vera",
+          "symptoms": "Headache, pruritus after hot shower, erythromelalgia, thrombosis.",
+          "etiology": "JAK2-mutated myeloproliferative neoplasm with increased RBC mass.",
+          "diagnostics": "Elevated Hb/Hct, low EPO, JAK2 testing.",
+          "treatment": "Phlebotomy + low-dose aspirin; hydroxyurea if high-risk."
         },
         {
-          "text": "Essential Thrombocythemia"
+          "text": "Essential Thrombocythemia",
+          "symptoms": "Persistent thrombocytosis, thrombosis/bleeding, erythromelalgia.",
+          "etiology": "JAK2/CALR/MPL-mutated myeloproliferative neoplasm.",
+          "diagnostics": "CBC, mutation testing, marrow biopsy to exclude others.",
+          "treatment": "Aspirin; hydroxyurea if high-risk."
         },
         {
-          "text": "Myelofibrosis"
+          "text": "Myelofibrosis",
+          "symptoms": "Massive splenomegaly, constitutional symptoms, teardrop cells, dry tap.",
+          "etiology": "Clonal MPN with fibrotic marrow.",
+          "diagnostics": "Bone marrow biopsy is gold standard.",
+          "treatment": "JAK inhibitor, transfusions, stem cell transplant in eligible patients."
         },
         {
-          "text": "Hodgkin Lymphoma"
+          "text": "Hodgkin Lymphoma",
+          "symptoms": "Painless LAD, B symptoms, contiguous spread, mediastinal mass.",
+          "etiology": "B-cell lymphoma with Reed-Sternberg cells.",
+          "diagnostics": "Excisional lymph node biopsy is gold standard.",
+          "treatment": "ABVD-based chemotherapy ± radiation."
         },
         {
-          "text": "Follicular Lymphoma"
+          "text": "Follicular Lymphoma",
+          "symptoms": "Painless waxing/waning LAD in older adult.",
+          "etiology": "Indolent B-cell lymphoma with t(14;18), BCL2 overexpression.",
+          "diagnostics": "Excisional biopsy.",
+          "treatment": "Observe if low burden; rituximab-based therapy if symptomatic"
         },
         {
-          "text": "Mantle Cell Lymphoma"
+          "text": "Mantle Cell Lymphoma",
+          "symptoms": "Generalized LAD, GI involvement, aggressive course.",
+          "etiology": "Cyclin D1 overexpression from t(11;14).",
+          "diagnostics": "Biopsy with cyclin D1/SOX11.",
+          "treatment": "Chemoimmunotherapy/BTK inhibitors."
         },
         {
-          "text": "Marginal Zone Lymphoma"
+          "text": "Marginal Zone Lymphoma",
+          "symptoms": "Indolent lymphoma; MALT subtype often gastric with H pylori.",
+          "etiology": "Chronic antigen stimulation.",
+          "diagnostics": "Biopsy.",
+          "treatment": "Treat trigger (H pylori eradication) or rituximab-based therapy."
         },
         {
-          "text": "Small Lymphocytic Lymphoma"
+          "text": "Small Lymphocytic Lymphoma",
+          "symptoms": "Nodal version of CLL with painless LAD.",
+          "etiology": "Same disease as CLL involving lymph nodes.",
+          "diagnostics": "Lymph node biopsy/flow cytometry.",
+          "treatment": "Observation or targeted therapy if symptomatic."
         },
         {
-          "text": "Burkitt Lymphoma"
+          "text": "Burkitt Lymphoma",
+          "symptoms": "Rapidly growing jaw or abdominal mass, tumor lysis risk.",
+          "etiology": "MYC translocation t(8;14), EBV association in endemic form.",
+          "diagnostics": "Biopsy with starry-sky appearance.",
+          "treatment": "Intensive chemotherapy."
         },
         {
-          "text": "Large B Cell Lymphoma"
+          "text": "Large B Cell Lymphoma",
+          "symptoms": "Rapidly enlarging symptomatic nodal/extranodal mass.",
+          "etiology": "Aggressive mature B-cell lymphoma.",
+          "diagnostics": "Excisional biopsy.",
+          "treatment": "R-CHOP commonly used"
         },
         {
-          "text": "Multiple Myeloma"
+          "text": "Multiple Myeloma",
+          "symptoms": "Bone pain, anemia, renal failure, hypercalcemia, recurrent infections.",
+          "etiology": "Clonal plasma cell malignancy.",
+          "diagnostics": "SPEP/UPEP/free light chains + bone marrow biopsy is gold standard.",
+          "treatment": "Combination anti-myeloma therapy ± transplant; bisphosphonates/supportive care."
         },
         {
-          "text": "Monoclonal Gammopathy of Undetermined Signficiance (MGUS)"
+          "text": "Monoclonal Gammopathy of Undetermined Signficiance (MGUS)",
+          "symptoms": "Asymptomatic monoclonal spike without CRAB features.",
+          "etiology": "Premalignant plasma-cell clone.",
+          "diagnostics": "SPEP/free light chains with low marrow burden.",
+          "treatment": "Observation."
         },
         {
-          "text": "Waldenstrom Macroglubinemia"
+          "text": "Waldenstrom Macroglubinemia",
+          "symptoms": "Hyperviscosity, neuropathy, IgM paraprotein, LAD/hepatosplenomegaly.",
+          "etiology": "Lymphoplasmacytic lymphoma producing IgM.",
+          "diagnostics": "SPEP/serum viscosity and bone marrow biopsy.",
+          "treatment": "Plasmapheresis for hyperviscosity; rituximab-based therapy."
         },
         {
-          "text": "Langerhans Cell Histiocytosis"
+          "text": "Langerhans Cell Histiocytosis",
+          "symptoms": "Lytic bone lesions, rash, diabetes insipidus in children.",
+          "etiology": "Clonal Langerhans cell proliferation.",
+          "diagnostics": "Biopsy with CD1a/Langerin positivity.",
+          "treatment": "Observation or systemic therapy depending extent."
         },
         {
-          "text": "DiGeorge Syndrome"
+          "text": "DiGeorge Syndrome",
+          "symptoms": "Recurrent infections, hypocalcemia, conotruncal defects, absent thymic shadow.",
+          "etiology": "22q11 deletion with thymic/parathyroid aplasia.",
+          "diagnostics": "FISH/chromosomal microarray.",
+          "treatment": "Supportive, calcium, immune management."
         },
         {
-          "text": "Severe Combined Immunodeficiency (SCID)"
+          "text": "Severe Combined Immunodeficiency (SCID)",
+          "symptoms": "Failure to thrive, recurrent severe infections, chronic diarrhea, thrush.",
+          "etiology": "Severe T-cell defect ± B/NK defects (e.g., IL2RG, ADA).",
+          "diagnostics": "Newborn TREC screen/flow cytometry.",
+          "treatment": "Protective isolation, IVIG, HSCT is gold standard treatment."
         },
         {
-          "text": "X-linked Agammaglobinemia"
+          "text": "X-linked Agammaglobinemia",
+          "symptoms": "Recurrent bacterial/enteroviral infections after 6 months, absent tonsils.",
+          "etiology": "BTK mutation causing no mature B cells.",
+          "diagnostics": "Low immunoglobulins and absent CD19 B cells.",
+          "treatment": "IVIG replacement."
         },
         {
-          "text": "Common Variable Immunodeficiency (CVID)"
+          "text": "Common Variable Immunodeficiency (CVID)",
+          "symptoms": "Recurrent sinopulmonary infections, autoimmune disease, GI symptoms.",
+          "etiology": "Impaired B-cell differentiation with low immunoglobulins.",
+          "diagnostics": "Low IgG ± low IgA/IgM with poor vaccine response.",
+          "treatment": "IVIG replacement."
         },
         {
-          "text": "IgA Deficiency"
+          "text": "IgA Deficiency",
+          "symptoms": "Often asymptomatic or recurrent mucosal infections, anaphylaxis to blood products.",
+          "etiology": "Selective IgA deficiency.",
+          "diagnostics": "Low IgA with normal other immunoglobulins.",
+          "treatment": "Supportive; avoid IgA-containing products."
         },
         {
-          "text": "Hyper-IgM Syndrome"
+          "text": "Hyper-IgM Syndrome",
+          "symptoms": "Severe pyogenic/opportunistic infections, high/normal IgM with low others.",
+          "etiology": "Class-switch defect, classically CD40L deficiency.",
+          "diagnostics": "Immunoglobulin profile and genetics.",
+          "treatment": "IVIG and HSCT for severe forms."
         },
         {
-          "text": "Wiskott-Aldrich Syndrome"
+          "text": "Wiskott-Aldrich Syndrome",
+          "symptoms": "Triad: eczema, recurrent infections, thrombocytopenia with small platelets.",
+          "etiology": "X-linked WAS protein defect.",
+          "diagnostics": "CBC with small platelets, immunologic/genetic testing.",
+          "treatment": "HSCT is definitive; IVIG/supportive care."
         },
         {
-          "text": "C5-C9 Deficiency"
+          "text": "C5-C9 Deficiency",
+          "symptoms": "Recurrent Neisseria infections.",
+          "etiology": "Terminal complement deficiency.",
+          "diagnostics": "Complement testing: low CH50 with normal AH50 pattern depending defect.",
+          "treatment": "Vaccination/antibiotic prophylaxis."
         },
         {
-          "text": "C1 Inhibitor Deficiency"
+          "text": "C1 Inhibitor Deficiency",
+          "symptoms": "Recurrent angioedema without urticaria, abdominal pain.",
+          "etiology": "Hereditary angioedema due to C1 esterase inhibitor deficiency/dysfunction.",
+          "diagnostics": "Low C4 and low or dysfunctional C1 inhibitor.",
+          "treatment": "C1 inhibitor concentrate or icatibant; prophylaxis in recurrent disease."
         },
         {
-          "text": "Systemic Lupus Erythematosus"
+          "text": "Systemic Lupus Erythematosus",
+          "symptoms": "Malar rash, photosensitivity, arthritis, serositis, nephritis, cytopenias.",
+          "etiology": "Systemic autoimmune disease with immune-complex deposition.",
+          "diagnostics": "ANA sensitive; anti-dsDNA/Smith more specific; biopsy organ disease when needed.",
+          "treatment": "Hydroxychloroquine baseline; steroids/immunosuppressants by severity"
         },
         {
-          "text": "Sjogren Syndrome"
+          "text": "Sjogren Syndrome",
+          "symptoms": "Dry eyes, dry mouth, parotid enlargement, dental caries.",
+          "etiology": "Autoimmune lymphocytic destruction of exocrine glands.",
+          "diagnostics": "SSA/SSB antibodies, Schirmer test, salivary gland biopsy if needed.",
+          "treatment": "Artificial tears/saliva, muscarinic agonists."
         },
         {
-          "text": "Scleroderma"
+          "text": "Scleroderma",
+          "symptoms": "Skin thickening, Raynaud, GERD, renal crisis or pulmonary fibrosis/PAH.",
+          "etiology": "Systemic sclerosis with fibroblast overactivity.",
+          "diagnostics": "Clinical + ANA/anti-centromere/Scl-70; organ testing.",
+          "treatment": "Supportive organ-based therapy; ACE inhibitor for renal crisis."
         }
       ]
     }

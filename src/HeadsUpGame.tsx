@@ -2,11 +2,10 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import { useMotionPermission } from "./hooks/useMotionPermission";
 import { useGameTimer } from "./hooks/useGameTimer";
 import { useHeadsUpController } from "./hooks/useHeadsUpController";
+import RoundReview, { type RoundReviewItem } from "./components/RoundReview";
+import type { GameCard } from "./types/deck";
 
-export type GameCard = {
-  id: number;
-  word: string;
-};
+export type { GameCard };
 
 type HeadsUpGameProps = {
   cards: GameCard[];
@@ -48,8 +47,18 @@ const BASELINE_GAMMA_DEG = 90;
 // Velocity-assisted hysteresis implemented inline in handler
 
 export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) {
-  const { enableMotion, isGranted, isDenied } = useMotionPermission();
+  const { enableMotion, isGranted, isDenied, isInsecure } = useMotionPermission();
   const [isSupported, setIsSupported] = useState<boolean>(true);
+  const [showRoundReview, setShowRoundReview] = useState(false);
+  const [roundReviewItems, setRoundReviewItems] = useState<RoundReviewItem[]>([]);
+
+  const cardsRef = useRef(cards);
+  cardsRef.current = cards;
+  const currentIndexRef = useRef(0);
+  const introStepRef = useRef<
+    "click" | "forehead" | "countdown" | "playing" | "done"
+  >("click");
+  const roundHistoryRef = useRef<RoundReviewItem[]>([]);
 
   const {
     currentIndex,
@@ -70,17 +79,32 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
     statusRef,
   } = useHeadsUpController({
     cards,
-    onGameFinished: () => setIntroStep("done"),
+    onGameFinished: () => {
+      setIntroStep("done");
+    },
   });
+
+  currentIndexRef.current = currentIndex;
+  // introStepRef assigned after introStep exists — fixed below
 
   // Stable callback functions to prevent useEffect re-runs
   const handleCountdownFinished = useCallback(() => {
     setIntroStep("playing");
   }, [setIntroStep]);
 
-  const handleGameFinished = useCallback(() => {
+  const finishFromTimer = useCallback(() => {
+    const cur = cardsRef.current[currentIndexRef.current];
+    const hist = roundHistoryRef.current;
+    if (introStepRef.current === "playing" && cur) {
+      const last = hist[hist.length - 1];
+      if (!last || last.card.id !== cur.id) {
+        hist.push({ card: cur, outcome: "unseen" });
+      }
+    }
     setIntroStep("done");
   }, [setIntroStep]);
+
+  introStepRef.current = introStep;
 
   const {
     countdownValue,
@@ -90,10 +114,22 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
   } = useGameTimer({
     introStep,
     onCountdownFinished: handleCountdownFinished,
-    onGameFinished: handleGameFinished,
+    onGameFinished: finishFromTimer,
     countdownSeconds: COUNTDOWN_SECONDS,
     gameDurationMs: GAME_DURATION_MS,
   });
+
+  const recordRoundCorrect = useCallback(() => {
+    const c = cardsRef.current[currentIndexRef.current];
+    if (c) roundHistoryRef.current.push({ card: c, outcome: "correct" });
+    recordCorrect();
+  }, [recordCorrect]);
+
+  const recordRoundPass = useCallback(() => {
+    const c = cardsRef.current[currentIndexRef.current];
+    if (c) roundHistoryRef.current.push({ card: c, outcome: "pass" });
+    recordPass();
+  }, [recordPass]);
 
   // Start the game timer when gameplay begins
   useEffect(() => {
@@ -225,11 +261,11 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
 
           if (statusRef.current === "playing") {
             if (action === "correct") {
-              recordCorrect();
+              recordRoundCorrect();
               dirRef.current = "forward";
               (navigator as any).vibrate?.(50);
             } else {
-              recordPass();
+              recordRoundPass();
               dirRef.current = "backward";
               (navigator as any).vibrate?.(30);
             }
@@ -259,7 +295,7 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
     return () => {
       window.removeEventListener("deviceorientation", handleMotion);
     };
-  }, [isGranted, isSupported, introStep, dirRef, statusRef, advanceToNextCard, lastTriggerRef, neutralStartRef, pendingAdvanceRef, recordCorrect, recordPass, setIntroStep, startCountdown]);
+  }, [isGranted, isSupported, introStep, dirRef, statusRef, advanceToNextCard, lastTriggerRef, neutralStartRef, pendingAdvanceRef, recordRoundCorrect, recordRoundPass, setIntroStep, startCountdown]);
 
 
   // No countdown; start plays immediately with calibrated baseline for landscape
@@ -304,6 +340,15 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
           )}
         </div>
       </div>
+    );
+  }
+
+  if (showRoundReview) {
+    return (
+      <RoundReview
+        items={roundReviewItems}
+        onBack={() => setShowRoundReview(false)}
+      />
     );
   }
 
@@ -353,49 +398,84 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
             // If permission was denied, do nothing (stay on click screen)
           }
         }}
-        className={`absolute inset-0 flex items-center justify-center rounded-2xl text-5xl font-bold shadow-2xl transition-all duration-300 transform ${
+        className={`absolute inset-0 flex items-center justify-center rounded-2xl font-bold shadow-2xl transition-all duration-300 transform text-base ${
           introStep === "click" || introStep === "forehead" || introStep === "countdown"
-            ? "bg-blue-600 scale-100"
+            ? "bg-blue-600 scale-100 text-5xl"
             : introStep === "done"
             ? "bg-gray-600 scale-100"
-            : status === "playing"
-            ? "bg-blue-600 scale-100"
-            : status === "correct"
-            ? "bg-green-600 scale-110"
-            : "bg-red-600 scale-110"
+            : "bg-blue-600 scale-100"
         } ${introStep === "click" ? "cursor-pointer" : ""}`}
         style={{ transform: `rotate(${rotateDeg}deg)` }}
       >
         <div className="text-center">
           {introStep === "click"
-            ? (isDenied ? "Permission denied - try again" : "Click to begin")
+            ? isInsecure
+              ? "Open using https:// (not http:// on Wi‑Fi)"
+              : isDenied
+              ? "Permission denied — try again"
+              : "Click to begin"
             : introStep === "forehead"
             ? "Place on forehead"
             : introStep === "countdown"
             ? countdownValue
             : introStep === "done"
             ? (
-                <div>
+                <div className="px-2">
                   <div className="text-2xl mb-2">Game Over!</div>
                   <div className="text-lg mb-4">
                     <div>✅ Correct: {correctCount}</div>
                     <div>❌ Pass: {passCount}</div>
                     <div>Total: {totalCardsPlayed}</div>
                   </div>
-                  <button
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium"
-                    onClick={() => {
-                      resetGame();
-                      foreheadSinceRef.current = null;
-                    }}
-                  >
-                    Play Again
-                  </button>
+                  <div className="flex flex-col gap-2 items-center">
+                    <button
+                      type="button"
+                      className="w-full max-w-xs px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium"
+                      onClick={() => {
+                        resetGame();
+                        roundHistoryRef.current = [];
+                        setShowRoundReview(false);
+                        setRoundReviewItems([]);
+                        foreheadSinceRef.current = null;
+                      }}
+                    >
+                      Play Again
+                    </button>
+                    <button
+                      type="button"
+                      className="w-full max-w-xs px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-medium text-base"
+                      onClick={() => {
+                        setRoundReviewItems([...roundHistoryRef.current]);
+                        setShowRoundReview(true);
+                      }}
+                    >
+                      Review flashcard backs
+                    </button>
+                    {onExit && (
+                      <button
+                        type="button"
+                        className="w-full max-w-xs px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-white text-base"
+                        onClick={onExit}
+                      >
+                        Back to decks
+                      </button>
+                    )}
+                  </div>
                 </div>
               )
-            : card.word}
-          {introStep === "playing" && status === "correct" && <div className="text-2xl mt-2">✅</div>}
-          {introStep === "playing" && status === "pass" && <div className="text-2xl mt-2">❌</div>}
+            : (
+                <span className="text-5xl leading-tight block px-2">{card.word}</span>
+              )}
+          {introStep === "playing" && status === "correct" && (
+            <div className="text-2xl mt-2" aria-hidden>
+              ✅
+            </div>
+          )}
+          {introStep === "playing" && status === "pass" && (
+            <div className="text-2xl mt-2" aria-hidden>
+              ❌
+            </div>
+          )}
         </div>
       </div>
       </div>
