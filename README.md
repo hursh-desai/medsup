@@ -15,7 +15,8 @@ A React-based Progressive Web App (PWA) that demonstrates accelerometer-driven u
 - **Forehead calibration**: Place phone on forehead for ~1 second to start countdown
 - **3-second countdown**: Visual countdown before gameplay begins
 - **Tilt gestures**: **Chin down** = ✅ Correct / got it, **Chin up** = ❌ Pass (simple absolute-γ rule)
-- **Neutral card styling**: During play the card stays a single neutral color (no green/red full-card flashes). ✅ / ❌ indicate how you scored the last gesture.
+- **Neutral card styling**: During play the card stays a single neutral look (black panel with a subtle border; no green/red full-card flashes). ✅ / ❌ indicate how you scored the last gesture.
+- **Larger collaborative card**: The play card uses most of the viewport (`clamp` + ~93vmin width, up to ~760px) so the disease name is easier to read in landscape.
 - **Shuffled decks**: Cards are shuffled when you choose a deck and a mode
 
 ### Two modes (after you pick a deck)
@@ -25,13 +26,13 @@ A React-based Progressive Web App (PWA) that demonstrates accelerometer-driven u
 - **Timed challenge**: **60-second** rounds (or until the deck is finished). Remaining time appears below the card in large monospace text.
 - **Card front**: Disease name (say it; your group scores with tilts).
 - **Neutral reset**: After a pass/correct, return the phone to the forehead pose (|γ| ≥ ~86°) before the next card appears.
-- **End of round**: Game over shows score. Optional **Review flashcard backs** lists every card you touched this round with high-yield **signs/symptoms, etiology, diagnostics, and treatment** (plus a note if the round ended before you scored the current card).
+- **End of round**: Game over shows score. Optional **Review flashcard backs** lists every card you touched this round with high-yield **signs/symptoms, etiology, diagnostics, and treatment** (plus a note if the round ended before you scored the current card). On the flashcard back, clue text is color-coded: **red** symptoms, **blue** etiology, **purple** diagnostics, **green** treatment (`src/components/FlashcardBack.tsx`).
 
 **Individual** (`src/IndividualGame.tsx` + `src/components/IndividualGameTextMode.tsx`)
 
 - **Timed challenge**: **3-minute** rounds (or until the deck is finished).
 - **No accelerometer**: Works on desktop and mobile; no motion permission or device tilt.
-- **Card content**: Shows the **back** of the flashcard (clues: signs/symptoms, etiology, diagnostics, treatment).
+- **Card content**: Shows the **back** of the flashcard (clues: signs/symptoms, etiology, diagnostics, treatment) with the same color coding as round review.
 - **Answer flow**: Type your guess in the search-style field under the clues and tap **Check answer**. The app uses **case-insensitive regex** with **flexible spacing** against the official disease name (`src/utils/answerMatch.ts`). Wrong guesses show a hint; you can **Skip** to reveal the answer and count as a pass.
 - **After the answer is shown**: Tap **Next card** to continue (the round no longer auto-advances on a timer after each card).
 - **End of round**: Same score + optional review of flashcard backs as in collaborative mode.
@@ -210,7 +211,8 @@ Removed for production to provide a clean gameplay UI.
 
 ### Scrolling Behavior
 - The deck list screen is scrollable.
-- The game screen disables page scrolling to avoid accidental swipes and keep focus on the card.
+- During active play, the game screen sets `document.body` overflow to **hidden** to avoid accidental swipes and keep focus on the card.
+- **Round Review** restores normal page scrolling so you can scroll through every card in the list. In review, each flashcard back expands with the page (no nested max-height scroll); individual play still uses a compact scrollable clues panel when space is tight.
 
 ### Production Mode
 - Clean UI without debug information
@@ -229,9 +231,12 @@ Removed for production to provide a clean gameplay UI.
 
 ## 🎨 UI/UX Considerations
 
+### Visual theme
+- **Black-first game UI**: Collaborative and individual play use black backgrounds and bordered black panels; round review uses black with zinc-bordered list rows.
+
 ### Mobile-First Design
 - **Large touch targets** for accessibility
-- **High contrast colors** for visibility
+- **High contrast colors** for visibility (including color-coded flashcard sections on dark backgrounds)
 - **Responsive typography** scales with screen size
 - **Smooth animations** enhance user feedback
 

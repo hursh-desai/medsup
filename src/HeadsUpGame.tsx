@@ -161,14 +161,17 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
     }
   }, []);
 
-  // Disable page scrolling while on the game screen
+  const initialBodyOverflowRef = useRef<string | undefined>(undefined);
   useEffect(() => {
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    initialBodyOverflowRef.current = document.body.style.overflow;
     return () => {
-      document.body.style.overflow = originalOverflow;
+      document.body.style.overflow = initialBodyOverflowRef.current ?? "";
     };
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = showRoundReview ? "" : "hidden";
+  }, [showRoundReview]);
 
 
 
@@ -305,7 +308,7 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
   // Fallback UI for unsupported devices
   if (!isSupported) {
     return (
-      <div className="flex flex-col items-center justify-center h-screen bg-gray-900 text-white p-6">
+      <div className="flex flex-col items-center justify-center h-screen bg-black text-white p-6">
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-4">Device Not Supported</h2>
           <p className="text-lg opacity-75 mb-6">
@@ -326,7 +329,7 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
 
   if (cards.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-900 text-white p-6">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white p-6">
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-4">No cards available</h2>
           <p className="opacity-75">This deck has no cards.</p>
@@ -355,7 +358,7 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
   return (
     <>
       {/* Game content (always visible). Card is auto-rotated to stay horizontal. */}
-      <div className="flex flex-col min-h-screen bg-gray-900 text-white p-6 overflow-hidden">
+      <div className="flex flex-col min-h-screen bg-black text-white p-6 overflow-hidden">
       <div className="w-full max-w-xl mx-auto flex items-center justify-between">
         <div className="text-left">
           {title && <h1 className="text-2xl font-bold">{title}</h1>}
@@ -364,7 +367,7 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
         <div className="flex items-center gap-3">
           {onExit && (
             <button
-              className="px-3 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm"
+              className="px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg text-sm"
               onClick={onExit}
             >
               Back
@@ -380,8 +383,8 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
         const rotateDeg = isPortrait ? 90 : 0; // keep card horizontal
         return (
       <div
-        className="relative w-[clamp(320px,85vmin,600px)] max-w-full"
-        style={{ aspectRatio: isPortrait ? "1 / 1" : "16 / 6" }}
+        className="relative w-[clamp(320px,93vmin,760px)] max-w-full"
+        style={{ aspectRatio: isPortrait ? "1 / 1" : "16 / 5.5" }}
       >
         <div
         onClick={async () => {
@@ -398,12 +401,10 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
             // If permission was denied, do nothing (stay on click screen)
           }
         }}
-        className={`absolute inset-0 flex items-center justify-center rounded-2xl font-bold shadow-2xl transition-all duration-300 transform text-base ${
+        className={`absolute inset-0 flex items-center justify-center rounded-2xl font-bold shadow-2xl ring-1 ring-zinc-800 bg-black transition-all duration-300 transform text-base scale-100 ${
           introStep === "click" || introStep === "forehead" || introStep === "countdown"
-            ? "bg-blue-600 scale-100 text-5xl"
-            : introStep === "done"
-            ? "bg-gray-600 scale-100"
-            : "bg-blue-600 scale-100"
+            ? "text-5xl"
+            : ""
         } ${introStep === "click" ? "cursor-pointer" : ""}`}
         style={{ transform: `rotate(${rotateDeg}deg)` }}
       >
@@ -443,7 +444,7 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
                     </button>
                     <button
                       type="button"
-                      className="w-full max-w-xs px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-white font-medium text-base"
+                      className="w-full max-w-xs px-4 py-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg text-white font-medium text-base"
                       onClick={() => {
                         setRoundReviewItems([...roundHistoryRef.current]);
                         setShowRoundReview(true);
@@ -454,7 +455,7 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
                     {onExit && (
                       <button
                         type="button"
-                        className="w-full max-w-xs px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-white text-base"
+                        className="w-full max-w-xs px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg text-white text-base"
                         onClick={onExit}
                       >
                         Back to decks

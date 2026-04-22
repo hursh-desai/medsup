@@ -107,19 +107,23 @@ export default function IndividualGame({ cards, title, onExit }: IndividualGameP
     advanceToNextCard();
   }, [advanceToNextCard]);
 
+  const initialBodyOverflowRef = useRef<string | undefined>(undefined);
   useEffect(() => {
-    const o = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    initialBodyOverflowRef.current = document.body.style.overflow;
     return () => {
-      document.body.style.overflow = o;
+      document.body.style.overflow = initialBodyOverflowRef.current ?? "";
     };
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = showRoundReview ? "" : "hidden";
+  }, [showRoundReview]);
 
   const card = cards[currentIndex];
 
   if (cards.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-900 text-white p-6">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white p-6">
         <p className="opacity-75">No cards in this deck.</p>
         {onExit && (
           <button type="button" className="mt-6 px-4 py-2 bg-blue-600 rounded-lg" onClick={onExit}>
@@ -138,7 +142,7 @@ export default function IndividualGame({ cards, title, onExit }: IndividualGameP
 
   return (
     <>
-      <div className="flex flex-col min-h-screen bg-gray-900 text-white p-6 overflow-hidden">
+      <div className="flex flex-col min-h-screen bg-black text-white p-6 overflow-hidden">
         <div className="w-full max-w-xl mx-auto flex items-center justify-between shrink-0">
           <div>
             {title && <h1 className="text-2xl font-bold">{title}</h1>}
@@ -149,7 +153,7 @@ export default function IndividualGame({ cards, title, onExit }: IndividualGameP
           {onExit && (
             <button
               type="button"
-              className="px-3 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm"
+              className="px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg text-sm"
               onClick={onExit}
             >
               Back
@@ -160,12 +164,10 @@ export default function IndividualGame({ cards, title, onExit }: IndividualGameP
         <div className="flex-1 flex flex-col items-center justify-center gap-4 min-h-0 py-4">
           <div className="w-full max-w-xl mx-auto flex flex-col flex-1 min-h-0">
             <div
-              className={`flex flex-col flex-1 min-h-0 rounded-2xl shadow-2xl p-4 sm:p-6 ${
-                introStep === "click" || introStep === "countdown"
-                  ? "bg-blue-600 justify-center"
-                  : introStep === "done"
-                  ? "bg-gray-600 justify-center"
-                  : "bg-blue-600"
+              className={`flex flex-col flex-1 min-h-0 rounded-2xl shadow-2xl ring-1 ring-zinc-800 bg-black p-4 sm:p-6 ${
+                introStep === "click" || introStep === "countdown" || introStep === "done"
+                  ? "justify-center"
+                  : ""
               }`}
             >
               {introStep === "click" ? (
@@ -213,7 +215,7 @@ export default function IndividualGame({ cards, title, onExit }: IndividualGameP
                     </button>
                     <button
                       type="button"
-                      className="w-full max-w-xs px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg font-medium text-base"
+                      className="w-full max-w-xs px-4 py-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg font-medium text-base"
                       onClick={() => {
                         setRoundReviewItems([...roundHistoryRef.current]);
                         setShowRoundReview(true);
@@ -224,7 +226,7 @@ export default function IndividualGame({ cards, title, onExit }: IndividualGameP
                     {onExit && (
                       <button
                         type="button"
-                        className="w-full max-w-xs px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-base"
+                        className="w-full max-w-xs px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg text-base"
                         onClick={onExit}
                       >
                         Back to decks

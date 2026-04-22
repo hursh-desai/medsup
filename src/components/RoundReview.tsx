@@ -22,13 +22,13 @@ const outcomeLabel: Record<RoundOutcome, string> = {
 
 export default function RoundReview({ items, onBack }: RoundReviewProps) {
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-4 pb-8">
+    <div className="min-h-screen bg-black text-white p-4 pb-8">
       <div className="max-w-xl mx-auto">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold">Flashcard backs</h2>
           <button
             type="button"
-            className="px-3 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm"
+            className="px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg text-sm"
             onClick={onBack}
           >
             Back
@@ -41,11 +41,15 @@ export default function RoundReview({ items, onBack }: RoundReviewProps) {
           {items.map((entry, i) => (
             <li
               key={`${entry.card.id}-${i}`}
-              className="rounded-xl border border-gray-700 bg-gray-800/50 p-4"
+              className="rounded-xl border border-zinc-800 bg-zinc-950 p-4"
             >
               <div className="font-semibold text-lg mb-1">{entry.card.word}</div>
               <div className="text-xs opacity-70 mb-3">{outcomeLabel[entry.outcome]}</div>
-              <FlashcardBack card={entry.card} className="text-sm" />
+              <FlashcardBack
+                card={entry.card}
+                className="text-sm"
+                compactScroll={false}
+              />
             </li>
           ))}
         </ul>
