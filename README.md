@@ -233,6 +233,7 @@ Removed for production to provide a clean gameplay UI.
 
 ### Visual theme
 - **Black-first game UI**: Collaborative and individual play use black backgrounds and bordered black panels; round review uses black with zinc-bordered list rows.
+- **Collaborative play**: The round timer appears above the game card in smaller type; the prompt text wraps within the card bounds (with scroll if very long on small screens).
 
 ### Mobile-First Design
 - **Large touch targets** for accessibility

@@ -376,14 +376,29 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center gap-4">
+      <div className="flex-1 flex flex-col items-center justify-center gap-2 min-h-0">
+      {introStep === "playing" && (() => {
+        const label = getTimeRemainingLabel();
+        const angle = getOrientationAngle();
+        const isPortrait = (angle === 0 || angle === 180);
+        const timerRotateDeg = isPortrait ? 90 : 0; // match card so label stays horizontal
+        return label ? (
+          <div
+            className="text-sm sm:text-base font-mono tabular-nums text-zinc-400 shrink-0"
+            style={{ transform: `rotate(${timerRotateDeg}deg)` }}
+            aria-label="Time remaining"
+          >
+            {label}
+          </div>
+        ) : null;
+      })()}
       {(() => {
         const angle = getOrientationAngle();
         const isPortrait = (angle === 0 || angle === 180);
         const rotateDeg = isPortrait ? 90 : 0; // keep card horizontal
         return (
       <div
-        className="relative w-[clamp(320px,93vmin,760px)] max-w-full"
+        className="relative w-[clamp(320px,93vmin,760px)] max-w-full min-h-0 shrink"
         style={{ aspectRatio: isPortrait ? "1 / 1" : "16 / 5.5" }}
       >
         <div
@@ -401,14 +416,14 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
             // If permission was denied, do nothing (stay on click screen)
           }
         }}
-        className={`absolute inset-0 flex items-center justify-center rounded-2xl font-bold shadow-2xl ring-1 ring-zinc-800 bg-black transition-all duration-300 transform text-base scale-100 ${
+        className={`absolute inset-0 flex items-center justify-center rounded-2xl font-bold shadow-2xl ring-1 ring-zinc-800 bg-black transition-all duration-300 transform text-base scale-100 min-h-0 min-w-0 overflow-hidden ${
           introStep === "click" || introStep === "forehead" || introStep === "countdown"
             ? "text-5xl"
             : ""
         } ${introStep === "click" ? "cursor-pointer" : ""}`}
         style={{ transform: `rotate(${rotateDeg}deg)` }}
       >
-        <div className="text-center">
+        <div className="text-center w-full h-full min-h-0 min-w-0 max-w-full flex flex-col items-center justify-center gap-1 px-4 py-3 box-border overflow-y-auto break-words">
           {introStep === "click"
             ? isInsecure
               ? "Open using https:// (not http:// on Wi‑Fi)"
@@ -465,7 +480,9 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
                 </div>
               )
             : (
-                <span className="text-5xl leading-tight block px-2">{card.word}</span>
+                <span className="text-5xl leading-tight block w-full max-w-full">
+                  {card.word}
+                </span>
               )}
           {introStep === "playing" && status === "correct" && (
             <div className="text-2xl mt-2" aria-hidden>
@@ -481,20 +498,6 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
       </div>
       </div>
         );
-      })()}
-      {introStep === "playing" && (() => {
-        const label = getTimeRemainingLabel();
-        const angle = getOrientationAngle();
-        const isPortrait = (angle === 0 || angle === 180);
-        const timerRotateDeg = isPortrait ? 90 : 0; // rotate timer to match card
-        return label ? (
-          <div 
-            className="text-4xl text-white font-mono"
-            style={{ transform: `rotate(${timerRotateDeg}deg)` }}
-          >
-            {label}
-          </div>
-        ) : null;
       })()}
       </div>
       </div>
