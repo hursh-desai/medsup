@@ -480,9 +480,11 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
                 </div>
               )
             : (
-                <span className="text-5xl leading-tight block w-full max-w-full">
-                  {card.word}
-                </span>
+                <div className="w-full max-w-full min-w-0 overflow-x-auto text-center">
+                  <span className="text-5xl leading-tight whitespace-nowrap inline-block">
+                    {card.word}
+                  </span>
+                </div>
               )}
           {introStep === "playing" && status === "correct" && (
             <div className="text-2xl mt-2" aria-hidden>

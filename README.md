@@ -16,7 +16,7 @@ A React-based Progressive Web App (PWA) that demonstrates accelerometer-driven u
 - **3-second countdown**: Visual countdown before gameplay begins
 - **Tilt gestures**: **Chin down** = ✅ Correct / got it, **Chin up** = ❌ Pass (simple absolute-γ rule)
 - **Neutral card styling**: During play the card stays a single neutral look (black panel with a subtle border; no green/red full-card flashes). ✅ / ❌ indicate how you scored the last gesture.
-- **Larger collaborative card**: The play card uses most of the viewport (`clamp` + ~93vmin width, up to ~760px) so the disease name is easier to read in landscape.
+- **Larger collaborative card**: The play card uses most of the viewport (`clamp` + ~93vmin width, up to ~760px) so the disease name is easier to read in landscape. The disease name stays on **one line** (scroll horizontally if it is very long).
 - **Shuffled decks**: Cards are shuffled when you choose a deck and a mode
 
 ### Two modes (after you pick a deck)
@@ -24,6 +24,7 @@ A React-based Progressive Web App (PWA) that demonstrates accelerometer-driven u
 **Collaborative Med’s Up** (`src/HeadsUpGame.tsx`)
 
 - **Timed challenge**: **60-second** rounds (or until the deck is finished). Remaining time appears below the card in large monospace text.
+- **Mode screen**: The Collaborative option on the deck’s mode picker includes **tilt down for yes, up for no** alongside the usual description.
 - **Card front**: Disease name (say it; your group scores with tilts).
 - **Neutral reset**: After a pass/correct, return the phone to the forehead pose (|γ| ≥ ~86°) before the next card appears.
 - **End of round**: Game over shows score. Optional **Review flashcard backs** lists every card you touched this round with high-yield **signs/symptoms, etiology, diagnostics, and treatment** (plus a note if the round ended before you scored the current card). On the flashcard back, clue text is color-coded: **red** symptoms, **blue** etiology, **purple** diagnostics, **green** treatment (`src/components/FlashcardBack.tsx`).
@@ -34,7 +35,7 @@ A React-based Progressive Web App (PWA) that demonstrates accelerometer-driven u
 - **No accelerometer**: Works on desktop and mobile; no motion permission or device tilt.
 - **Card content**: Shows the **back** of the flashcard (clues: signs/symptoms, etiology, diagnostics, treatment) with the same color coding as round review.
 - **Answer flow**: Type your guess in the search-style field under the clues and tap **Check answer**. The app uses **case-insensitive regex** with **flexible spacing** against the official disease name (`src/utils/answerMatch.ts`). Wrong guesses show a hint; you can **Skip** to reveal the answer and count as a pass.
-- **After the answer is shown**: Tap **Next card** to continue (the round no longer auto-advances on a timer after each card).
+- **After the answer is shown**: The official disease name is shown on **one line** (horizontal scroll if needed). Tap **Next card** to continue (the round no longer auto-advances on a timer after each card).
 - **End of round**: Same score + optional review of flashcard backs as in collaborative mode.
 
 ### Home Screen & Decks

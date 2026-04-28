@@ -30,8 +30,8 @@ export default function ModeSelect({ deckName, onSelect, onBack }: ModeSelectPro
           >
             <div className="font-semibold text-lg mb-1">Collaborative Med&apos;s Up</div>
             <div className="text-sm opacity-80">
-              Disease name on the card; tilt to score. Optional review of symptoms, etiology,
-              diagnostics, and treatment after each round.
+              Disease name on the card; tilt to score — tilt down for yes, up for no. Optional
+              review of symptoms, etiology, diagnostics, and treatment after each round.
             </div>
           </button>
           <button
