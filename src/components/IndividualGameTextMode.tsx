@@ -114,11 +114,7 @@ export default function IndividualGameTextMode({
       ) : (
         <div className="mt-4 space-y-4 shrink-0 text-center">
           <div className="text-xs uppercase tracking-wide opacity-80">Answer</div>
-          <div className="w-full max-w-full min-w-0 overflow-x-auto text-center">
-            <span className="text-2xl sm:text-3xl font-bold leading-tight whitespace-nowrap inline-block">
-              {card.word}
-            </span>
-          </div>
+          <div className="text-2xl sm:text-3xl font-bold leading-tight px-1">{card.word}</div>
           {lastWasCorrect === true ? (
             <div className="text-3xl" aria-hidden>
               ✅

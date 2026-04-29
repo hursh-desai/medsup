@@ -11,8 +11,6 @@ type HeadsUpGameProps = {
   cards: GameCard[];
   title?: string;
   onExit?: () => void;
-  /** Called when starting a new round from Game Over so the parent can reshuffle the deck. */
-  onPlayAgain?: () => void;
 };
 
 // Local orientation helpers (previously from utils/orientation)
@@ -20,14 +18,6 @@ function getOrientationAngle(): number {
   const scr: any = (window as any)?.screen?.orientation || (window as any)?.screen;
   const angle = scr?.angle ?? (typeof (window as any).orientation === "number" ? (window as any).orientation : 0);
   return ((angle % 360) + 360) % 360;
-}
-// Viewport-based portrait detection. Reliable across iPhone/iPad/Android because it
-// reflects what the user actually sees, regardless of how the OS reports
-// `screen.orientation.angle` (iPad's "natural" orientation is landscape, which makes
-// angle-based detection misclassify the layout).
-function isPortraitViewport(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.innerHeight > window.innerWidth;
 }
 function toRad(deg: number): number { return (deg * Math.PI) / 180; }
 function toDeg(rad: number): number { return (rad * 180) / Math.PI; }
@@ -56,12 +46,11 @@ const BASELINE_GAMMA_DEG = 90;
 
 // Velocity-assisted hysteresis implemented inline in handler
 
-export default function HeadsUpGame({ cards, title, onExit, onPlayAgain }: HeadsUpGameProps) {
+export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) {
   const { enableMotion, isGranted, isDenied, isInsecure } = useMotionPermission();
   const [isSupported, setIsSupported] = useState<boolean>(true);
   const [showRoundReview, setShowRoundReview] = useState(false);
   const [roundReviewItems, setRoundReviewItems] = useState<RoundReviewItem[]>([]);
-  const [isPortrait, setIsPortrait] = useState<boolean>(() => isPortraitViewport());
 
   const cardsRef = useRef(cards);
   cardsRef.current = cards;
@@ -170,18 +159,6 @@ export default function HeadsUpGame({ cards, title, onExit, onPlayAgain }: Heads
     if (!window.DeviceOrientationEvent) {
       setIsSupported(false);
     }
-  }, []);
-
-  // Track viewport portrait/landscape so card rotation stays correct across rotations
-  // and across devices (iPhone, iPad, Android) without relying on screen.orientation.angle.
-  useEffect(() => {
-    const update = () => setIsPortrait(isPortraitViewport());
-    window.addEventListener("resize", update);
-    window.addEventListener("orientationchange", update);
-    return () => {
-      window.removeEventListener("resize", update);
-      window.removeEventListener("orientationchange", update);
-    };
   }, []);
 
   const initialBodyOverflowRef = useRef<string | undefined>(undefined);
@@ -402,6 +379,8 @@ export default function HeadsUpGame({ cards, title, onExit, onPlayAgain }: Heads
       <div className="flex-1 flex flex-col items-center justify-center gap-2 min-h-0">
       {introStep === "playing" && (() => {
         const label = getTimeRemainingLabel();
+        const angle = getOrientationAngle();
+        const isPortrait = (angle === 0 || angle === 180);
         const timerRotateDeg = isPortrait ? 90 : 0; // match card so label stays horizontal
         return label ? (
           <div
@@ -414,6 +393,8 @@ export default function HeadsUpGame({ cards, title, onExit, onPlayAgain }: Heads
         ) : null;
       })()}
       {(() => {
+        const angle = getOrientationAngle();
+        const isPortrait = (angle === 0 || angle === 180);
         const rotateDeg = isPortrait ? 90 : 0; // keep card horizontal
         return (
       <div
@@ -467,7 +448,6 @@ export default function HeadsUpGame({ cards, title, onExit, onPlayAgain }: Heads
                       type="button"
                       className="w-full max-w-xs px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium"
                       onClick={() => {
-                        onPlayAgain?.();
                         resetGame();
                         roundHistoryRef.current = [];
                         setShowRoundReview(false);
@@ -500,11 +480,9 @@ export default function HeadsUpGame({ cards, title, onExit, onPlayAgain }: Heads
                 </div>
               )
             : (
-                <div className="w-full max-w-full min-w-0 overflow-x-auto text-center">
-                  <span className="text-5xl leading-tight whitespace-nowrap inline-block">
-                    {card.word}
-                  </span>
-                </div>
+                <span className="text-5xl leading-tight block w-full max-w-full">
+                  {card.word}
+                </span>
               )}
           {introStep === "playing" && status === "correct" && (
             <div className="text-2xl mt-2" aria-hidden>
