@@ -17,7 +17,7 @@ A React-based Progressive Web App (PWA) that demonstrates accelerometer-driven u
 - **Tilt gestures**: **Chin down** = ✅ Correct / got it, **Chin up** = ❌ Pass (simple absolute-γ rule)
 - **Neutral card styling**: During play the card stays a single neutral look (black panel with a subtle border; no green/red full-card flashes). ✅ / ❌ indicate how you scored the last gesture.
 - **Larger collaborative card**: The play card uses most of the viewport (`clamp` + ~93vmin width, up to ~760px) so the disease name is easier to read in landscape. The disease name stays on **one line** (scroll horizontally if it is very long).
-- **Shuffled decks**: Cards are shuffled when you choose a deck and a mode
+- **Shuffled decks**: Cards are shuffled when you choose a deck and a mode, and again each time you tap **Play Again** on the score screen (same as re-entering the mode after a refresh)
 
 ### Two modes (after you pick a deck)
 

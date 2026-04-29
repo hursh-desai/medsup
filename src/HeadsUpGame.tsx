@@ -11,6 +11,8 @@ type HeadsUpGameProps = {
   cards: GameCard[];
   title?: string;
   onExit?: () => void;
+  /** Called when starting a new round from Game Over so the parent can reshuffle the deck. */
+  onPlayAgain?: () => void;
 };
 
 // Local orientation helpers (previously from utils/orientation)
@@ -46,7 +48,7 @@ const BASELINE_GAMMA_DEG = 90;
 
 // Velocity-assisted hysteresis implemented inline in handler
 
-export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) {
+export default function HeadsUpGame({ cards, title, onExit, onPlayAgain }: HeadsUpGameProps) {
   const { enableMotion, isGranted, isDenied, isInsecure } = useMotionPermission();
   const [isSupported, setIsSupported] = useState<boolean>(true);
   const [showRoundReview, setShowRoundReview] = useState(false);
@@ -448,6 +450,7 @@ export default function HeadsUpGame({ cards, title, onExit }: HeadsUpGameProps) 
                       type="button"
                       className="w-full max-w-xs px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium"
                       onClick={() => {
+                        onPlayAgain?.();
                         resetGame();
                         roundHistoryRef.current = [];
                         setShowRoundReview(false);

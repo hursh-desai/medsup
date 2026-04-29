@@ -9,12 +9,13 @@ type IndividualGameProps = {
   cards: GameCard[];
   title?: string;
   onExit?: () => void;
+  onPlayAgain?: () => void;
 };
 
 const COUNTDOWN_SECONDS = 3;
 const GAME_DURATION_MS = 180000;
 
-export default function IndividualGame({ cards, title, onExit }: IndividualGameProps) {
+export default function IndividualGame({ cards, title, onExit, onPlayAgain }: IndividualGameProps) {
   const [showRoundReview, setShowRoundReview] = useState(false);
   const [roundReviewItems, setRoundReviewItems] = useState<RoundReviewItem[]>([]);
   const [waitingForNext, setWaitingForNext] = useState(false);
@@ -204,6 +205,7 @@ export default function IndividualGame({ cards, title, onExit }: IndividualGameP
                       type="button"
                       className="w-full max-w-xs px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-medium"
                       onClick={() => {
+                        onPlayAgain?.();
                         resetGame();
                         setWaitingForNext(false);
                         roundHistoryRef.current = [];
