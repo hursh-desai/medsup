@@ -210,6 +210,11 @@ Removed for production to provide a clean gameplay UI.
 - During the `playing` phase, the countdown timer is shown directly under the card in large white text for better visibility.
 - The card uses a responsive wrapper with reserved space so that, even with orientation lock enabled (portrait), the rotated card does not overlap the timer. The timer will remain immediately below the card across orientations and screen sizes.
 
+### Visual orientation (iPhone vs. iPad)
+- The card and timer apply a 90° rotation when the **viewport is taller than wide** (`window.innerHeight > window.innerWidth`), not when `screen.orientation.angle` reports portrait.
+- This is intentional: on iPad, the OS treats landscape as the "natural" orientation and `screen.orientation.angle` reports `0` even when the device is held in landscape, which previously caused the card to render rotated 90° on iPad while the gesture sensors (which read raw `gamma`/`beta`) kept working correctly.
+- The component listens to `resize` and `orientationchange` to update this on the fly.
+
 ### Scrolling Behavior
 - The deck list screen is scrollable.
 - During active play, the game screen sets `document.body` overflow to **hidden** to avoid accidental swipes and keep focus on the card.
